@@ -230,13 +230,13 @@ export const instruments = [
 ];
 
 export const prizes = [
-  { label: "Thailand · 450 lots", image: "/images/prize-thailand.png" },
-  { label: "$1,000 Voucher", image: "/images/prize-voucher-1000.jpg" },
-  { label: "Pipze Cap", image: "/images/prize-cap.png" },
-  { label: "Polo T-Shirt", image: "/images/prize-tshirt.png" },
-  { label: "$100 Voucher", image: "/images/prize-voucher-100.jpg" },
-  { label: "Goa · 250 lots", image: "/images/prize-goa.png" },
-];
+  { label: "Thailand · 450 lots", art: "thailand" },
+  { label: "$1,000 Voucher", art: "voucher-1000" },
+  { label: "Pipze Cap", art: "cap" },
+  { label: "Polo T-Shirt", art: "polo" },
+  { label: "$100 Voucher", art: "voucher-100" },
+  { label: "Goa · 250 lots", art: "goa" },
+] as const;
 
 export const stpFeatures = [
   { title: "Direct Market Access", text: "Your trades go straight to the market no middleman involved.", icon: "/images/stp-direct.svg" },

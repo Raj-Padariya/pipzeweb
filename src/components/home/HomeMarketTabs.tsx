@@ -1,29 +1,135 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { instruments, links } from "@/content/site";
+import { MarketArt, MarketIcon, type MarketKey } from "./MarketArt";
 
-// Local market page, button label and illustration for each instrument (keyed by `instruments[].title`).
-const marketMeta: Record<string, { label: string; href: string; visual: string }> = {
-  "Currency Exchange Trading": { label: "Trade Forex", href: "/forex-markets/currency-pairs", visual: "/images/instruments/forex.png" },
-  "Global Indices": { label: "Trade Indices", href: "/forex-markets/indices", visual: "/images/instruments/indices.png" },
-  Metals: { label: "Trade Metals", href: "/gold-trading-in-forex-XAUUSD", visual: "/images/instruments/metals.png" },
-  Energies: { label: "Trade Energies", href: "/forex-markets/commodities", visual: "/images/instruments/energy.png" },
-  "CFD Futures": { label: "Trade Futures", href: "/forex-trading/instruments", visual: "/images/instruments/shares.png" },
-  Cryptocurrency: { label: "Trade Crypto", href: "/forex-trading/instruments", visual: "/images/instruments/crypto.png" },
+type MarketMeta = { key: MarketKey; label: string; href: string; tags: string[] };
+
+// Local market page, button label, artwork and the instruments named in its copy (keyed by `instruments[].title`).
+const marketMeta: Record<string, MarketMeta> = {
+  "Currency Exchange Trading": {
+    key: "forex",
+    label: "Trade Forex",
+    href: "/forex-markets/currency-pairs",
+    tags: ["120+ Pairs", "Majors", "Minors", "Exotics"],
+  },
+  "Global Indices": { key: "indices", label: "Trade Indices", href: "/forex-markets/indices", tags: ["US30", "NASDAQ100", "GER40"] },
+  Metals: { key: "metals", label: "Trade Metals", href: "/gold-trading-in-forex-XAUUSD", tags: ["XAUUSD", "XAGUSD", "From 0.01 Lot"] },
+  Energies: { key: "energies", label: "Trade Energies", href: "/forex-markets/commodities", tags: ["WTI Crude", "Brent Crude", "Natural Gas"] },
+  "CFD Futures": { key: "futures", label: "Trade Futures", href: "/forex-trading/instruments", tags: ["Indices", "Commodities", "Flexible Leverage"] },
+  Cryptocurrency: { key: "crypto", label: "Trade Crypto", href: "/forex-trading/instruments", tags: ["Bitcoin", "Ethereum", "24/7"] },
 };
+
+function ArrowIcon({ className }: { className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function HomeMarketTabs() {
   const [active, setActive] = useState(0);
+  const tabListRef = useRef<HTMLDivElement>(null);
   const item = instruments[active];
   const meta = marketMeta[item.title];
+  const count = instruments.length;
+
+  // On small screens the tabs are a horizontal scroller; keep the active one visible without scrolling the page vertically.
+  useEffect(() => {
+    const list = tabListRef.current;
+    const tab = document.getElementById(`market-tab-${active}`);
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    // The tablist is `relative`, so it is the tab's offsetParent.
+    list.scrollTo({ left: tab.offsetLeft - 16, behavior: "smooth" });
+  }, [active]);
+
+  const showNext = () => setActive((current) => (current + 1) % count);
+
+  const handleTabKeys = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (active + step + count) % count;
+    setActive(next);
+    document.getElementById(`market-tab-${next}`)?.focus();
+  };
 
   return (
-    <div className="mt-12 grid gap-4 lg:grid-cols-[22rem_1fr] lg:gap-6">
-      <div role="tablist" aria-label="Markets" aria-orientation="vertical" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
+    // Hovering or focusing anywhere in the block pauses the auto-rotation (the progress bar's animation drives it).
+    <div className="group/markets mt-12 flex flex-col lg:block">
+      <article
+        id="market-panel"
+        role="tabpanel"
+        aria-labelledby={`market-tab-${active}`}
+        className="theme-dark relative isolate overflow-hidden rounded-[2rem] bg-brand-950 lg:pb-16"
+      >
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_80%_at_75%_45%,black,transparent)] bg-[size:44px_44px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(34rem_26rem_at_78%_45%,rgb(133_71_194/0.5),transparent_70%),radial-gradient(22rem_16rem_at_0%_0%,rgb(253_206_42/0.1),transparent_70%),radial-gradient(30rem_14rem_at_30%_110%,rgb(95_37_158/0.45),transparent_70%)]" />
+        </div>
+
+        <div key={item.title} className="grid gap-6 p-6 [animation:platform-shot-in_.45s_ease-out_both] sm:p-10 md:grid-cols-[1.1fr_0.9fr] md:items-center lg:px-14 lg:pt-14 lg:pb-8">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pr-3 pl-1 text-xs font-semibold tracking-wide text-white/80 uppercase">
+              <span className="grid size-6 place-items-center rounded-full bg-gold-400 text-brand-950">
+                {meta && <MarketIcon market={meta.key} className="size-3.5" />}
+              </span>
+              True STP Market
+            </span>
+            <h3 className="mt-5 max-w-xl text-3xl leading-[1.1] font-bold text-white sm:text-4xl lg:text-5xl">{item.title}</h3>
+            <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-white/75 sm:text-base">{item.text}</p>
+
+            {meta && (
+              <ul aria-label="Popular to trade" className="mt-6 flex flex-wrap gap-2">
+                {meta.tags.map((tag) => (
+                  <li key={tag} className="rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-semibold text-white">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {meta && (
+                <a
+                  href={meta.href}
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-gold-400 px-6 text-sm font-bold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                >
+                  {meta.label}
+                  <ArrowIcon className="size-3.5" />
+                </a>
+              )}
+              <a
+                href={links.register}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+              >
+                Open Live Account
+              </a>
+            </div>
+          </div>
+
+          {meta && (
+            <div className="relative mx-auto w-full max-w-sm md:max-w-md">
+              <MarketArt market={meta.key} className="h-auto w-full animate-card-float drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] motion-reduce:animate-none" />
+            </div>
+          )}
+        </div>
+      </article>
+
+      <div
+        ref={tabListRef}
+        role="tablist"
+        aria-label="Markets"
+        onKeyDown={handleTabKeys}
+        className="no-scrollbar relative z-10 order-first -mx-4 mb-4 flex gap-3 overflow-x-auto px-4 pt-1 pb-3 lg:mx-6 lg:-mt-12 lg:mb-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0"
+      >
         {instruments.map((market, i) => {
           const selected = i === active;
+          const key = marketMeta[market.title]?.key;
           return (
             <button
               key={market.title}
@@ -32,103 +138,40 @@ export function HomeMarketTabs() {
               id={`market-tab-${i}`}
               aria-selected={selected}
               aria-controls="market-panel"
+              tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex min-h-12 shrink-0 items-center gap-3 rounded-2xl border px-4 py-2.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:min-h-[3.6rem] lg:px-4 ${
+              className={`group relative flex min-w-[10.5rem] shrink-0 flex-col items-start gap-3 overflow-hidden rounded-2xl border p-4 text-left transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:min-w-0 ${
                 selected
-                  ? "border-brand-950 bg-brand-950 text-white shadow-[0_18px_40px_-22px_rgb(20_8_34/0.8)]"
-                  : "border-line bg-white text-ink hover:border-brand-700/30 hover:bg-brand-700/[0.03]"
+                  ? "border-brand-700 bg-brand-700 text-white shadow-[0_20px_40px_-18px_rgb(95_37_158/0.8)] lg:-translate-y-1"
+                  : "border-line bg-white text-ink shadow-[0_14px_34px_-24px_rgb(20_8_34/0.5)] hover:-translate-y-1 hover:border-brand-700/30"
               }`}
             >
-              <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${selected ? "bg-white" : "bg-surface-muted"}`}>
-                <Image src={market.icon} alt="" width={24} height={24} className="size-6 object-contain" />
+              <span className="flex w-full items-center justify-between">
+                <span
+                  className={`grid size-10 place-items-center rounded-xl transition ${
+                    selected ? "bg-gold-400 text-brand-950" : "bg-brand-700/10 text-brand-700 group-hover:bg-brand-700 group-hover:text-white"
+                  }`}
+                >
+                  {key && <MarketIcon market={key} className="size-5" />}
+                </span>
+                <ArrowIcon
+                  className={`size-4 transition ${selected ? "text-gold-400" : "text-muted group-hover:translate-x-0.5 group-hover:text-brand-700"}`}
+                />
               </span>
-              <span className="text-sm font-semibold whitespace-nowrap lg:flex-1 lg:text-base">{market.title}</span>
-              <svg
-                aria-hidden
-                viewBox="0 0 16 16"
-                className={`hidden size-4 shrink-0 transition lg:block ${selected ? "text-gold-400" : "text-muted group-hover:translate-x-0.5"}`}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <span className="text-sm leading-snug font-semibold">{market.title}</span>
+
+              {selected && (
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
+                  <span
+                    onAnimationEnd={showNext}
+                    className="block h-full origin-left animate-market-progress bg-gold-400 group-hover/markets:[animation-play-state:paused] group-focus-within/markets:[animation-play-state:paused] motion-reduce:hidden"
+                  />
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-
-      <article
-        key={item.title}
-        id="market-panel"
-        role="tabpanel"
-        aria-labelledby={`market-tab-${active}`}
-        className="theme-dark relative isolate grid overflow-hidden rounded-[2rem] bg-brand-950 [animation:platform-shot-in_.45s_ease-out_both] md:grid-cols-[1.1fr_0.9fr]"
-      >
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(36rem_24rem_at_100%_100%,rgb(95_37_158/0.6),transparent_70%),radial-gradient(20rem_16rem_at_0%_0%,rgb(253_206_42/0.08),transparent_70%)]" />
-
-        <div className="flex flex-col p-6 sm:p-8">
-          <h3 className="text-2xl leading-tight font-bold text-white sm:text-3xl">{item.title}</h3>
-          <p className="mt-3 max-w-md flex-1 text-sm leading-relaxed text-white/70 sm:text-[0.95rem]">{item.text}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {meta && (
-              <a
-                href={meta.href}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-gold-400 px-5 text-sm font-bold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-              >
-                {meta.label}
-                <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            )}
-            <a
-              href={links.register}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-            >
-              Open Live Account
-            </a>
-          </div>
-        </div>
-
-        {/* 3D stage: a glossy sphere, a tilted orbit ring and the illustration extruded with stacked shadows, swaying in perspective. */}
-        {meta && (
-          <div className="relative grid place-items-center px-6 pt-2 pb-10 [perspective:900px] md:p-8">
-            <div className="relative aspect-square w-full max-w-[10rem] md:max-w-[14rem]">
-              <div
-                aria-hidden
-                className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_26%,rgb(255_255_255/0.2),rgb(133_71_194/0.28)_38%,rgb(20_8_34/0.3)_72%)] shadow-[inset_-14px_-18px_40px_rgb(0_0_0/0.5),inset_10px_12px_30px_rgb(255_255_255/0.06),0_30px_60px_-28px_rgb(133_71_194/0.9)] ring-1 ring-white/10"
-              />
-              <div aria-hidden className="absolute -inset-[10%] [transform:rotateX(72deg)]">
-                <div className="relative size-full animate-[hero-orbit_9s_linear_infinite] rounded-full border-2 border-dashed border-gold-400/45 motion-reduce:animate-none">
-                  <span className="absolute top-0 left-1/2 size-3 -translate-1/2 rounded-full bg-gold-400 shadow-[0_0_12px_3px_rgb(253_206_42/0.8)]" />
-                </div>
-              </div>
-              <div aria-hidden className="absolute -bottom-7 left-1/2 h-4 w-2/3 -translate-x-1/2 rounded-[50%] bg-black/70 blur-md" />
-
-              <div className="absolute inset-[12%] animate-icon-sway [transform-style:preserve-3d] motion-reduce:animate-none">
-                <Image
-                  src={meta.visual}
-                  alt=""
-                  fill
-                  sizes="224px"
-                  className="object-contain [filter:brightness(1.7)_drop-shadow(0_1px_0_#7c3aed)_drop-shadow(0_2px_0_#6d28d9)_drop-shadow(0_3px_0_#5b21b6)_drop-shadow(0_4px_0_#4c1d95)_drop-shadow(0_18px_16px_rgb(0_0_0/0.55))]"
-                />
-                {/* Glint masked to the illustration's own shape. */}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 overflow-hidden [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]"
-                  style={{ maskImage: `url(${meta.visual})` }}
-                >
-                  <span className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/50 to-transparent motion-reduce:hidden" />
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </article>
     </div>
   );
 }

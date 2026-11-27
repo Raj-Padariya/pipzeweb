@@ -8,6 +8,8 @@ import { Section } from "@/components/ui/Section";
 
 const REVEAL_AT = 0.45;
 const BRUSH_RADIUS = 22;
+const COIN_FLIGHT_MS = 420;
+const AUTO_SCRATCH_MS = 1700;
 
 const drops = ["8 AM", "8 PM"];
 
@@ -54,6 +56,14 @@ function ArrowIcon() {
   );
 }
 
+function Coin({ className }: { className: string }) {
+  return (
+    <span className={`grid place-items-center rounded-full bg-gradient-to-br from-white via-gold-300 to-gold-500 font-display leading-none font-extrabold text-brand-800 shadow-[0_8px_16px_rgb(0_0_0/0.45),inset_0_-3px_0_rgb(166_122_5/0.6)] ring-2 ring-white/80 ${className}`}>
+      $
+    </span>
+  );
+}
+
 // Foil shavings: fall with gravity, spin and fade. Coordinates are CSS px; the canvas is drawn at device ratio.
 function drawFlakes(canvas: HTMLCanvasElement, flakes: Flake[]) {
   const ctx = canvas.getContext("2d");
@@ -85,6 +95,8 @@ function ScratchCard() {
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
   const flakes = useRef<Flake[]>([]);
   const frame = useRef(0);
+  const scratchFrame = useRef(0);
+  const autoTimer = useRef(0);
   const [drop, setDrop] = useState(0);
   const [touched, setTouched] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -137,7 +149,11 @@ function ScratchCard() {
 
   useEffect(() => {
     paintFoil();
-    return () => cancelAnimationFrame(frame.current);
+    return () => {
+      cancelAnimationFrame(frame.current);
+      cancelAnimationFrame(scratchFrame.current);
+      window.clearTimeout(autoTimer.current);
+    };
   }, [paintFoil]);
 
   const runFlakes = () => {
@@ -156,11 +172,11 @@ function ScratchCard() {
     frame.current = requestAnimationFrame(step);
   };
 
-  const moveCoin = (x: number, y: number, tilted: boolean) => {
+  const moveCoin = (x: number, y: number, tilted: boolean, wobble = 0) => {
     const coin = coinRef.current;
     if (!coin) return;
     coin.style.opacity = "1";
-    coin.style.transform = `translate(${x}px, ${y}px) rotate(${tilted ? -24 : 0}deg)`;
+    coin.style.transform = `translate(${x}px, ${y}px) rotate(${tilted ? -24 + wobble : 0}deg)`;
   };
 
   // Scratch a continuous stroke (canvas-local px) from the last point, rough up its edge and shed foil flakes.
@@ -223,41 +239,60 @@ function ScratchCard() {
     checkProgress();
   };
 
-  // "Tap to scratch": the coin sweeps the foil in a zig-zag, then the prize is revealed.
+  // "Tap to scratch": the coin flies up from the button into the card, then scratches it in loose hand-like sweeps.
   const autoScratch = () => {
     const canvas = canvasRef.current;
     if (!canvas || revealed || autoScratching) return;
     const { width, height } = canvas.getBoundingClientRect();
     const points: { x: number; y: number }[] = [];
-    const rows = 5;
+    const rows = 6;
     for (let row = 0; row < rows; row += 1) {
-      const y = height * (0.12 + row * 0.19);
-      for (let s = 0; s <= 16; s += 1) {
-        const t = s / 16;
-        points.push({ x: width * (0.06 + 0.88 * (row % 2 === 0 ? t : 1 - t)), y: y + Math.sin(t * Math.PI * 2) * 8 });
+      const top = height * (0.1 + row * 0.16);
+      for (let s = 0; s <= 14; s += 1) {
+        const t = s / 14;
+        points.push({
+          x: width * (0.05 + 0.9 * (row % 2 === 0 ? t : 1 - t)),
+          y: top + t * height * 0.08 + Math.sin(t * Math.PI * 3) * 6 + (Math.random() - 0.5) * 4,
+        });
       }
     }
 
     setAutoScratching(true);
     setTouched(true);
     lastPoint.current = null;
-    let index = 0;
-    const step = () => {
-      for (const point of points.slice(index, index + 2)) {
-        moveCoin(point.x, point.y, true);
-        scratchAt(point.x, point.y);
-      }
-      index += 2;
-      if (index < points.length) {
-        requestAnimationFrame(step);
-        return;
-      }
-      lastPoint.current = null;
-      if (coinRef.current) coinRef.current.style.opacity = "0";
-      setAutoScratching(false);
-      setRevealed(true);
-    };
-    requestAnimationFrame(step);
+
+    const coin = coinRef.current;
+    const first = points[0];
+    if (coin) {
+      coin.style.transition = "none";
+      coin.style.opacity = "1";
+      coin.style.transform = `translate(${width / 2}px, ${height + 60}px) rotate(0deg) scale(0.6)`;
+      // Commit the start position so the flight below actually transitions.
+      coin.getBoundingClientRect();
+      coin.style.transition = `transform ${COIN_FLIGHT_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms`;
+      coin.style.transform = `translate(${first.x}px, ${first.y}px) rotate(-24deg)`;
+    }
+
+    autoTimer.current = window.setTimeout(() => {
+      if (coin) coin.style.transition = "opacity 200ms";
+      const start = performance.now();
+      let index = 0;
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / AUTO_SCRATCH_MS);
+        const target = Math.floor(progress * (points.length - 1));
+        for (; index <= target; index += 1) scratchAt(points[index].x, points[index].y);
+        moveCoin(points[target].x, points[target].y, true, Math.sin(now / 55) * 12);
+        if (progress < 1) {
+          scratchFrame.current = requestAnimationFrame(step);
+          return;
+        }
+        lastPoint.current = null;
+        if (coin) coin.style.opacity = "0";
+        setAutoScratching(false);
+        setRevealed(true);
+      };
+      scratchFrame.current = requestAnimationFrame(step);
+    }, COIN_FLIGHT_MS);
   };
 
   const resetFoil = () => {
@@ -278,16 +313,36 @@ function ScratchCard() {
         <div aria-hidden className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_at_0%_0%,rgb(95_37_158/0.07)_0_1px,transparent_1px_18px)]" />
 
         <div className="relative flex items-center justify-between gap-3">
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-brand-700 uppercase">Promotion rewards</p>
-          <div className="flex rounded-full bg-brand-950 p-1" role="group" aria-label="Daily card">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-brand-950 text-gold-400 shadow-[0_8px_18px_-8px_rgb(31_10_56/0.8)]">
+              <GiftIcon className="size-5" />
+              <span aria-hidden className="absolute -top-1 -right-1 grid size-3 place-items-center">
+                <span className="absolute inset-0 animate-ping rounded-full bg-gold-400/70 motion-reduce:hidden" />
+                <span className="relative size-2.5 rounded-full bg-gold-400 ring-2 ring-[#efe5fb]" />
+              </span>
+            </span>
+            <div className="min-w-0 leading-tight">
+              <p className="truncate font-display text-sm font-bold text-brand-950 sm:text-base">Daily scratch card</p>
+              <p className="truncate text-xs font-medium text-brand-700/80">Promotion rewards</p>
+            </div>
+          </div>
+          <div className="relative grid shrink-0 grid-cols-2 rounded-full bg-white/70 p-1 shadow-[inset_0_1px_3px_rgb(31_10_56/0.12)] ring-1 ring-brand-950/10" role="group" aria-label="Daily card">
+            <span
+              aria-hidden
+              className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-950 shadow-[0_6px_14px_-6px_rgb(31_10_56/0.9)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+              style={{ transform: `translateX(${drop * 100}%)` }}
+            />
             {drops.map((time, i) => (
               <button
                 key={time}
                 type="button"
                 aria-pressed={i === drop}
                 onClick={() => pickDrop(i)}
-                className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 ${i === drop ? "bg-gold-400 text-brand-950" : "text-white/70 hover:text-white"}`}
+                className={`relative flex items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-3 ${i === drop ? "text-gold-400" : "text-brand-700 hover:text-brand-950"}`}
               >
+                <svg viewBox="0 0 24 24" className="hidden size-3.5 sm:block" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {i === 0 ? <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" /> : <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />}
+                </svg>
                 {time}
               </button>
             ))}
@@ -296,9 +351,12 @@ function ScratchCard() {
 
         <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-gradient-to-br from-[#fff8dc] via-white to-[#ece2fa] shadow-[inset_0_2px_10px_rgb(31_10_56/0.15)]">
           {/* Prize under the foil. */}
-          <div aria-hidden className="absolute -inset-1/2 animate-hero-orbit bg-[repeating-conic-gradient(rgb(253_206_42/0.16)_0_8deg,transparent_8deg_16deg)] [animation-duration:40s] motion-reduce:animate-none" />
-          <div className={`relative grid size-full place-items-center text-center transition-transform duration-700 ${revealed ? "scale-110" : "scale-95"}`}>
-            <div>
+          <div
+            aria-hidden
+            className={`absolute -inset-1/2 animate-hero-orbit bg-[repeating-conic-gradient(rgb(253_206_42/0.16)_0_8deg,transparent_8deg_16deg)] transition-opacity duration-700 [animation-duration:40s] motion-reduce:animate-none ${revealed ? "opacity-100" : "opacity-60"}`}
+          />
+          <div className="relative grid size-full place-items-center text-center">
+            <div key={revealed ? `won-${drop}` : "hidden"} className={revealed ? "animate-prize-pop motion-reduce:animate-none" : "scale-95"}>
               <p className="text-[11px] font-semibold tracking-[0.3em] text-brand-700 uppercase">Up to</p>
               <p className="bg-gradient-to-b from-brand-500 to-brand-950 bg-clip-text font-display text-6xl leading-none font-extrabold text-transparent drop-shadow-[0_6px_16px_rgb(253_206_42/0.45)] sm:text-8xl">$50</p>
               <p className="mt-2 text-sm font-medium text-brand-950/70">Free trading credit · {drops[drop]}</p>
@@ -308,7 +366,7 @@ function ScratchCard() {
           <canvas
             ref={canvasRef}
             aria-label={`Scratch the ${drops[drop]} card to reveal your trading credit`}
-            className={`absolute inset-0 size-full touch-none transition-opacity duration-700 ${revealed ? "pointer-events-none opacity-0" : "cursor-none opacity-100"}`}
+            className={`absolute inset-0 size-full touch-none transition-[opacity,transform,filter] duration-700 ${revealed ? "pointer-events-none scale-110 opacity-0 blur-sm" : "cursor-none opacity-100"}`}
             onPointerDown={(e) => {
               if (autoScratching) return;
               drawing.current = true;
@@ -335,6 +393,13 @@ function ScratchCard() {
             }}
           />
 
+          {revealed && (
+            <span
+              key={`flash-${drop}`}
+              aria-hidden
+              className="pointer-events-none absolute inset-0 animate-scratch-flash bg-[radial-gradient(circle_at_50%_50%,rgb(255_255_255/0.95),rgb(253_206_42/0.45)_40%,transparent_72%)] motion-reduce:hidden"
+            />
+          )}
           {!revealed && (
             <>
               {glints.map((g) => (
@@ -345,18 +410,19 @@ function ScratchCard() {
                   style={{ top: g.top, left: g.left, animationDelay: g.delay }}
                 />
               ))}
-              <span aria-hidden className={`pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 transition-opacity duration-500 ${touched ? "opacity-0" : "opacity-100"}`}>
-                <span className="absolute inset-0 animate-ping-slow rounded-full ring-2 ring-gold-400/50 motion-reduce:hidden" />
-                <span className="grid size-24 animate-float place-items-center rounded-full bg-brand-950/85 text-white/85 shadow-[0_12px_30px_rgb(0_0_0/0.45)] ring-1 ring-white/10 motion-reduce:animate-none">
-                  <GiftIcon className="size-9" />
+              {/* Idle demo: a coin swipes back and forth over a faint scratched streak. */}
+              <span aria-hidden className={`pointer-events-none absolute top-1/2 left-1/2 transition-opacity duration-500 ${touched ? "opacity-0" : "opacity-100"}`}>
+                <span className="absolute top-0 left-0 h-7 w-36 -translate-1/2 rounded-full bg-white/10 blur-[3px]" />
+                <span className="block animate-scratch-hint motion-reduce:animate-none">
+                  <Coin className="size-14 -translate-1/2 text-2xl" />
                 </span>
               </span>
               <span aria-hidden className="pointer-events-none absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand-950/85 px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white ring-1 ring-white/15">
                 <GiftIcon className="size-3.5" />
                 Scratch to reveal
               </span>
-              <span ref={coinRef} aria-hidden className="pointer-events-none absolute top-0 left-0 opacity-0 transition-opacity duration-200">
-                <span className="block size-11 -translate-1/2 rounded-full bg-gradient-to-br from-white via-gold-300 to-gold-500 shadow-[0_8px_16px_rgb(0_0_0/0.45),inset_0_-3px_0_rgb(166_122_5/0.6)] ring-2 ring-white/80" />
+              <span ref={coinRef} aria-hidden className="pointer-events-none absolute top-0 left-0 z-10 opacity-0 transition-opacity duration-200">
+                <Coin className="size-11 -translate-1/2 text-lg" />
               </span>
             </>
           )}
@@ -390,11 +456,38 @@ function ScratchCard() {
               type="button"
               onClick={autoScratch}
               disabled={autoScratching}
-              className="group/tap flex w-full items-center justify-between rounded-full bg-brand-950 py-2 pr-2 pl-6 font-semibold text-white shadow-[0_14px_30px_-14px_rgb(31_10_56/0.9)] transition hover:bg-[#2c1248] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-wait"
+              className={`group/tap relative isolate block w-full overflow-hidden rounded-full bg-brand-700/40 p-[2px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 disabled:cursor-wait ${autoScratching ? "" : "animate-tap-ring motion-reduce:animate-none"}`}
             >
-              {autoScratching ? "Scratching…" : "Tap to scratch"}
-              <span className="grid size-10 place-items-center rounded-full bg-white/90 text-brand-950 transition-transform group-hover/tap:translate-x-0.5">
-                <ArrowIcon />
+              {/* A light runs round the border while the button waits to be tapped. */}
+              {!autoScratching && (
+                <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[130%] -translate-1/2 animate-tap-border bg-[conic-gradient(transparent_0deg_250deg,#fdce2a_320deg,#fff6c8_345deg,transparent_360deg)] motion-reduce:hidden" />
+              )}
+              <span className="relative flex items-center justify-between overflow-hidden rounded-full bg-brand-950 py-2 pr-2 pl-6 transition-colors group-hover/tap:bg-[#2c1248]">
+                {!autoScratching && (
+                  <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/20 to-transparent motion-reduce:hidden" />
+                )}
+                <span className="relative font-semibold text-white">{autoScratching ? "Scratching…" : "Tap to scratch"}</span>
+                <span className="relative flex items-center gap-3">
+                  {!autoScratching && (
+                    <span aria-hidden className="flex text-gold-400">
+                      {["0s", "0.15s", "0.3s"].map((delay) => (
+                        <svg key={delay} viewBox="0 0 24 24" className="-mx-1 size-4 animate-tap-chevron motion-reduce:animate-none" style={{ animationDelay: delay }} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M9 6l6 6-6 6" />
+                        </svg>
+                      ))}
+                    </span>
+                  )}
+                  {/* The coin leaves its slot and flies into the card while it scratches. */}
+                  {autoScratching ? (
+                    <span aria-hidden className="size-10 rounded-full border-2 border-dashed border-white/30" />
+                  ) : (
+                    <span aria-hidden className="[perspective:400px]">
+                      <span className="block animate-tap-coin motion-reduce:animate-none">
+                        <Coin className="size-10 text-lg transition-transform group-hover/tap:scale-110" />
+                      </span>
+                    </span>
+                  )}
+                </span>
               </span>
             </button>
           )}
@@ -416,20 +509,38 @@ function ScratchCard() {
   );
 }
 
+// Promo facts, straight from the offer copy.
+const facts = [
+  { value: "$50", label: "Credit up to" },
+  { value: "2× Daily", label: "8 AM & 8 PM" },
+  { value: "$0", label: "Deposit needed" },
+];
+
 export function ScratchWin() {
   const perks = prizes.map((p) => p.label);
   return (
     <Section tone="dark" glow="center" className="pb-0 sm:pb-0">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="flex flex-col items-start gap-6">
-          <span className="text-base font-semibold tracking-wide text-gold-400 sm:text-lg">Lucky Promotion · No Deposit · Daily Credit</span>
-          <h2 className="font-display text-[2.2rem] leading-[1.05] font-bold text-ink sm:text-6xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-gold-400">
+            <GiftIcon className="size-4" />
+            Lucky Promotion · No Deposit · Daily Credit
+          </span>
+          <h2 className="font-display text-[2.2rem] leading-[1.05] font-bold text-balance text-ink sm:text-5xl xl:text-[3.5rem]">
             2 Free Cards Every Day!
             <span className="mt-3 block bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">Scratch &amp; Win Trading Credit.</span>
           </h2>
           <p className="max-w-lg text-base leading-relaxed text-muted sm:text-lg">
             Scratch &amp; win up to $50 free trading credit daily at 8 AM &amp; 8 PM. No deposit required start trading before you fund your account!
           </p>
+          <dl className="grid w-full max-w-lg grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse gap-1 px-4 py-3 sm:px-5">
+                <dt className="text-xs text-muted sm:text-sm">{fact.label}</dt>
+                <dd className="font-display text-lg font-bold text-white sm:text-2xl">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={links.scratchAndWin} variant="primary" className="rounded-full">
               Start Scratching Now

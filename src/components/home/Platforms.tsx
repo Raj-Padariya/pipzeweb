@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PlatformScene } from "./PlatformScene";
 
 
 // Products from the copy: forex, indices, commodities, shares, ETFs, bonds.
@@ -63,28 +64,17 @@ export function Platforms() {
       />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
-        {/* Device stage: Pipze's real multi-device render floating over a spotlight, with a shine masked to the devices. */}
+        {/* Device stage: a lighter card with a spotlight falling on the drawn platform scene, so it pops against the dark section. */}
         <Reveal className="h-full">
-          <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#120b1d] p-7 sm:p-9">
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(34rem_20rem_at_50%_78%,rgb(95_37_158/0.55),transparent_70%),radial-gradient(20rem_14rem_at_0%_0%,rgb(253_206_42/0.1),transparent_70%)]" />
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-white/55 uppercase">PipPro · MetaTrader 5 · Web Trader</p>
+          <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(180deg,#2e1a4d_0%,#1f1236_60%,#170d29_100%)] p-7 sm:p-9">
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(30rem_18rem_at_50%_0%,rgb(176_136_238/0.35),transparent_70%),radial-gradient(28rem_12rem_at_50%_92%,rgb(253_206_42/0.14),transparent_70%)]" />
+            <div aria-hidden className="absolute top-0 left-1/2 -z-10 h-full w-[80%] -translate-x-1/2 bg-[linear-gradient(180deg,rgb(255_255_255/0.1),transparent_75%)] [clip-path:polygon(38%_0,62%_0,100%_100%,0_100%)]" />
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-white/60 uppercase">PipPro · MetaTrader 5 · Web Trader</p>
             <h3 className="mt-2 max-w-sm font-display text-2xl leading-snug font-bold text-white sm:text-[1.7rem]">
               The industry-standard platforms, connected to Pipze.
             </h3>
-            <div className="relative -mx-3 mt-auto pt-10 sm:-mx-5">
-              <div aria-hidden className="absolute inset-x-12 -bottom-2 h-10 rounded-[50%] bg-black/70 blur-xl" />
-              <div className="relative aspect-[2220/1198] animate-bob motion-reduce:animate-none">
-                <Image
-                  src="/images/platform.webp"
-                  alt="Pipze trading platform on desktop, laptop, tablet and phone"
-                  fill
-                  sizes="(min-width: 1024px) 36rem, 92vw"
-                  className="object-contain drop-shadow-[0_24px_30px_rgb(0_0_0/0.5)]"
-                />
-                <div aria-hidden className="absolute inset-0 overflow-hidden [mask-image:url(/images/platform.webp)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]">
-                  <span className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/30 to-transparent motion-reduce:hidden" />
-                </div>
-              </div>
+            <div className="relative -mx-4 mt-auto pt-8 sm:-mx-6">
+              <PlatformScene className="h-auto w-full drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)]" />
             </div>
           </div>
         </Reveal>
@@ -155,50 +145,76 @@ export function Platforms() {
             </div>
           </Reveal>
 
+          {/* MetaTrader 5 and Web Trader share one card, half each, split by a divider. */}
           <Reveal delay={100}>
-            <article className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-6 transition duration-300 hover:border-gold-400/40 hover:bg-white/[0.05] sm:p-7">
-              <div className="flex items-start justify-between gap-3">
+            <article className="grid overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] sm:grid-cols-2">
+              <div className="flex flex-col p-5 sm:p-6">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white ring-4 ring-white/10 transition group-hover:ring-gold-400/30">
-                    <Image src="/images/markets/forex/mt5.png" alt="MetaTrader 5 logo" width={36} height={34} className="h-8 w-auto" />
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white ring-4 ring-white/10">
+                    <Image src="/images/markets/forex/mt5.png" alt="MetaTrader 5 logo" width={36} height={34} className="h-7 w-auto" />
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-bold text-white">MetaTrader 5</h3>
+                    <h3 className="font-display text-lg font-bold text-white">MetaTrader 5</h3>
                     <p className="text-xs text-white/55">Desktop &amp; mobile</p>
                   </div>
                 </div>
-                <span className="rounded-full border border-white/15 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-white/70 uppercase">Advanced</span>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">The world&apos;s most advanced multi-asset platform, with Pipze pricing and execution.</p>
+                <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+                  {mt5Downloads.map((a) => (
+                    <a
+                      key={a.label}
+                      href={a.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`MetaTrader 5 for ${a.label}`}
+                      className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white transition hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                    >
+                      {osIcons[a.label]}
+                      {a.label}
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-white/70">
-                Experience the world&apos;s most advanced multi-asset platform, with Pipze pricing and execution.
-              </p>
-
-              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {mt5Downloads.map((a) => (
+              <div className="flex flex-col border-t border-white/10 p-5 sm:border-t-0 sm:border-l sm:p-6">
+                <div className="flex items-center gap-3">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 text-gold-400 ring-4 ring-white/10">
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+                      <path d="M2.5 8.5h19" />
+                      <path d="M7 17v-4M10.5 17v-6M14 17v-3M17.5 17v-5" strokeWidth="2" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-white">Web Trader</h3>
+                    <p className="text-xs text-white/55">No download needed</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">Trade directly from charts in any modern browser, with no plugins or downloads required.</p>
+                <div className="mt-auto pt-4">
                   <a
-                    key={a.label}
-                    href={a.href}
+                    href={links.webTrader}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`MetaTrader 5 for ${a.label}`}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                    className="inline-flex min-h-[calc(5rem+0.5rem)] w-full flex-col items-center justify-center gap-1 rounded-xl bg-gold-400 px-4 text-sm font-semibold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
                   >
-                    {osIcons[a.label]}
-                    {a.label}
+                    <span className="inline-flex items-center gap-2">
+                      Launch Web Trader
+                      <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                    <span className="text-xs font-medium text-brand-950/70">Opens in your browser</span>
                   </a>
-                ))}
+                </div>
               </div>
             </article>
           </Reveal>
 
           {/* CTAs sit in the space left under the platform cards, so they add no height to the section. */}
-          <Reveal delay={200} className="mt-auto flex flex-wrap items-center gap-3 lg:pb-1">
+          <Reveal delay={300} className="mt-auto flex flex-wrap items-center gap-3 lg:pb-1">
             <ButtonLink href={links.register} className="rounded-full">
               Sign up Now
-            </ButtonLink>
-            <ButtonLink href={links.webTrader} variant="outline" className="rounded-full">
-              Launch Web Trader
             </ButtonLink>
             <ButtonLink href="/forex-trading-platforms/overview" variant="outline" className="rounded-full">
               Explore platforms

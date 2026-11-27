@@ -68,6 +68,16 @@
   --animate-stp-hit: stp-hit 4s ease-out infinite;
   --animate-lp-hit: lp-hit 16s ease-out infinite;
   --animate-icon-sway: icon-sway 6s ease-in-out infinite;
+  --animate-market-progress: market-progress 7s linear both;
+  --animate-scratch-hint: scratch-hint 2.4s ease-in-out infinite;
+  --animate-tap-coin: tap-coin 2.6s ease-in-out infinite;
+  --animate-tap-ring: tap-ring 2s ease-out infinite;
+  --animate-tap-border: tap-border 3s linear infinite;
+  --animate-tap-chevron: tap-chevron 1.2s ease-in-out infinite;
+  --animate-field-fill: field-fill 0.9s ease-out both;
+  --animate-id-scan: id-scan 1.8s ease-in-out infinite;
+  --animate-scratch-flash: scratch-flash 0.9s ease-out both;
+  --animate-prize-pop: prize-pop 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
 
   /* Launch-countdown digits: the new one crashes in from above, the old one falls out below.
      No filter: blur here — inside the clipped digit slots Chrome paints a blurred glyph as a solid coloured box. */
@@ -130,6 +140,57 @@
   }
   /* STP order routing, one 4s cycle: BUY is pressed, a packet drops into the STP node, the node lights,
      then one liquidity provider fills it (lp-hit runs 16s with a 4s delay per provider, so they take turns). */
+  @keyframes market-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  /* Scratch card: idle coin demo-swipes the foil, the tap button's coin wiggles, the prize pops and the card flashes on reveal. */
+  @keyframes scratch-hint {
+    0%, 100% { transform: translate(-46px, 6px) rotate(-26deg); }
+    50% { transform: translate(46px, -6px) rotate(14deg); }
+  }
+  /* Tap-to-scratch button: coin hops and flips, a gold ring pulses out, a light runs round the border, chevrons point at the coin. */
+  @keyframes tap-coin {
+    0%, 55%, 100% { transform: translateY(0) rotateY(0deg); }
+    65% { transform: translateY(-7px) rotateY(180deg); }
+    75% { transform: translateY(0) rotateY(360deg); }
+    82% { transform: translateY(-2px) rotateY(360deg); }
+    90% { transform: translateY(0) rotateY(360deg); }
+  }
+  /* Start-trading phone: form fields fill in one after another; a scan line sweeps the ID card. */
+  @keyframes field-fill {
+    from { width: 0; }
+    to { width: var(--fill, 60%); }
+  }
+  @keyframes id-scan {
+    0%, 100% { top: 8%; }
+    50% { top: 88%; }
+  }
+  @keyframes tap-ring {
+    0% { box-shadow: 0 0 0 0 rgb(253 206 42 / 0.55); }
+    70%, 100% { box-shadow: 0 0 0 16px rgb(253 206 42 / 0); }
+  }
+  @keyframes tap-border {
+    to { rotate: 360deg; }
+  }
+  @keyframes tap-chevron {
+    0%, 100% { opacity: 0.15; translate: 0 0; }
+    50% { opacity: 1; translate: 3px 0; }
+  }
+  @keyframes scratch-flash {
+    0% { opacity: 0; }
+    25% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+  @keyframes prize-pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
   /* Market illustration turns gently in 3D, as if floating on its sphere. */
   @keyframes icon-sway {
     0%, 100% { transform: rotateY(-18deg) rotateX(8deg) translateY(0); }
@@ -282,6 +343,16 @@
   to { transform: scaleX(1); }
 }
 
+/* Home start steps: the stopwatch arc for the current step fills (pathLength=100) while its pointer sweeps along it. */
+@keyframes dial-fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dial-turn {
+  from { transform: rotate(var(--from)); }
+  to { transform: rotate(var(--to)); }
+}
+
 @keyframes platform-shot-in {
   from { opacity: 0; transform: translateY(12px) scale(0.97); }
   to { opacity: 1; transform: none; }
@@ -300,6 +371,51 @@
 @keyframes marquee-y {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }
+}
+
+/* Hero promo cards spring up into place. */
+@keyframes promo-pop {
+  0% { opacity: 0; transform: translateY(36px) scale(0.75) rotate(-10deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* Hero: headline words, copy and CTAs rise in one after another. */
+@keyframes promo-text-in {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero: the trader rises out of the horizon glow. */
+@keyframes hero-trader-in {
+  0% { opacity: 0; transform: translateY(70px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Hero backdrop: the 72px grid drifts one cell diagonally per cycle, so the loop is seamless. */
+@keyframes hero-grid-pan {
+  from { background-position: 0 0; }
+  to { background-position: 72px 72px; }
+}
+
+/* Hero backdrop: aurora glows wander by (--dx, --dy) and back. */
+@keyframes hero-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(var(--dx), var(--dy)) scale(1.15); }
+}
+
+/* Hero backdrop: a slanted light beam crosses the hero, then rests off-screen. */
+@keyframes hero-beam {
+  0% { transform: translateX(-20vw) rotate(18deg); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translateX(120vw) rotate(18deg); opacity: 1; }
+  56%, 100% { transform: translateX(120vw) rotate(18deg); opacity: 0; }
+}
+
+/* Hero backdrop: embers float up and fade. */
+@keyframes hero-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-70vh); opacity: 0; }
 }
 
 /* Liquidity Providers: a gold band (a quarter of the wall's height) scans from above the wall to below it. */
@@ -420,19 +536,39 @@ h3 {
   border-color: rgb(253 206 42 / 0.4);
 }
 
-/* Gold hand-drawn underline under a highlighted hero phrase. */
-.underline-swoosh {
+/* Highlighted hero word: dark text on a slanted gold marker block that swipes in from the left (replaces the old underline). */
+.hero-mark {
   position: relative;
+  isolation: isolate;
   white-space: nowrap;
+  color: var(--color-brand-950);
+  padding: 0 0.16em;
+  margin: 0 0.06em;
 }
-.underline-swoosh::after {
+.hero-mark::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.08em;
-  height: 0.16em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 120 2, 198 6' stroke='%23fdce2a' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  inset: 0.12em -0.04em 0.02em;
+  z-index: -1;
+  border-radius: 0.16em;
+  background: linear-gradient(100deg, var(--color-gold-300), var(--color-gold-400) 45%, var(--color-gold-500));
+  box-shadow: 0 0.1em 0 rgb(0 0 0 / 0.3), 0 0.4em 0.9em -0.25em rgb(253 206 42 / 0.5);
+  transform: skewX(-10deg) rotate(-2deg);
+  transform-origin: left center;
+  animation: hero-mark-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s both;
+}
+@keyframes hero-mark-in {
+  from {
+    transform: skewX(-10deg) rotate(-2deg) scaleX(0);
+  }
+  to {
+    transform: skewX(-10deg) rotate(-2deg) scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark::before {
+    animation: none;
+  }
 }
 
 /* Outline pill used above section headings. */

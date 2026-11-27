@@ -2,6 +2,7 @@ import { links, securityPoints } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { SecurityVaultArt } from "./SecurityVaultArt";
 
 // Isometric lattice (a triangular grid seen as stacked cubes) around the centre of a 600x600 board.
 const CENTER = 300;
@@ -225,17 +226,17 @@ export function FundSecurity() {
       </div>
 
       <Reveal className="relative mx-auto aspect-square w-full max-w-xl">
-        <Lattice />
-        <h2 className="absolute inset-0 flex flex-col justify-center font-display text-5xl leading-[1.05] font-light tracking-tight text-ink [text-shadow:0_0_30px_rgb(22_11_38/0.95)] sm:text-7xl lg:text-[5.25rem]">
-          <span className="-ml-2 sm:-ml-6">Security</span>
-          <span className="ml-[22%]">
-            of <span className="text-accent">Funds</span>
-          </span>
-        </h2>
+        <div aria-hidden className="absolute inset-0 opacity-60">
+          <Lattice />
+        </div>
+        <SecurityVaultArt className="relative h-full w-full drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
       </Reveal>
 
-      <Reveal delay={120} className="flex flex-col items-start">
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand-700/15 bg-white px-4 py-2 text-xs font-medium text-brand-800 shadow-sm">
+      <Reveal delay={120} className="flex flex-col items-start max-lg:order-first">
+        <h2 className="font-display text-5xl leading-[1.05] font-light tracking-tight text-ink sm:text-6xl">
+          Security of <span className="text-accent">Funds</span>
+        </h2>
+        <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-700/15 bg-white px-4 py-2 text-xs font-medium text-brand-800 shadow-sm">
           <svg aria-hidden viewBox="0 0 20 20" className="size-4 text-brand-700" fill="currentColor">
             <path d="M10 1.5 3 4.5v5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9v-5l-7-3Z" />
           </svg>

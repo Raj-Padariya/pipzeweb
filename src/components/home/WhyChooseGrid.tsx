@@ -59,9 +59,12 @@ export function WhyChooseGrid() {
         />
         <div aria-live="polite" className="relative flex h-full flex-col items-center justify-center overflow-hidden rounded-[calc(1.75rem-1px)] bg-[radial-gradient(28rem_20rem_at_50%_30%,rgb(95_37_158/0.75),#140822_75%)] px-6 py-10 text-center sm:px-10">
           <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle,rgb(255_255_255/0.07)_1px,transparent_1px)] bg-[size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]" />
-          <span className="relative rounded-full bg-white px-5 py-2 shadow-[0_0_40px_-6px_rgb(253_206_42/0.7)]">
-            <Image src="/images/logo-dark.svg" alt="Pipze" width={166} height={40} className="h-6 w-auto" />
-          </span>
+          {/* Light logo straight on the dark card (as in the footer), with a soft glow and a gold rule instead of a white pill. */}
+          <div className="relative flex flex-col items-center">
+            <span aria-hidden className="absolute top-1/2 left-1/2 h-12 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-400/30 blur-2xl" />
+            <Image src="/images/logo.svg" alt="Pipze" width={183} height={44} className="relative h-8 w-auto drop-shadow-[0_4px_18px_rgb(176_136_238/0.45)] sm:h-9" />
+            <span aria-hidden className="relative mt-4 h-px w-24 bg-gradient-to-r from-transparent via-gold-400/80 to-transparent" />
+          </div>
 
           <div key={item.title} className="relative mt-7 flex animate-pass-in flex-col items-center motion-reduce:animate-none">
             {badge ? (

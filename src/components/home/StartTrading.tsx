@@ -4,58 +4,75 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
+// Where each step chip floats around the phones from lg up (below that they form a plain list).
+const CHIP_SLOTS = ["lg:top-[2%] lg:-left-10", "lg:top-[30%] lg:-right-8", "lg:bottom-[8%] lg:-left-16"];
+const CHIP_DELAYS = ["0s", "1.2s", "2.4s"];
+
 export function StartTrading() {
   return (
     <Section tone="light">
       <Reveal>
-        <div className="on-brand relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-950 via-brand-900 to-brand-700 p-7 ring-1 ring-gold-400/30 sm:p-10 lg:p-14">
-          <div aria-hidden className="absolute -top-40 -right-32 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(253_206_42/0.18),transparent)]" />
-          <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
-            <div className="flex flex-col items-start gap-6">
+        {/* A gold card breaks the run of dark purple sections; overflow-clip (not hidden) so nothing can scroll the card sideways. */}
+        <div className="relative isolate overflow-clip rounded-[2.5rem] bg-[linear-gradient(135deg,#ffe887_0%,#fdce2a_45%,#f0ae0b_100%)] px-7 pt-10 shadow-[0_40px_80px_-40px_rgb(176_122_6/0.7)] ring-1 ring-black/5 sm:px-12 sm:pt-12 lg:px-14 lg:pt-14">
+          <div aria-hidden className="absolute -top-32 -left-24 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.65),transparent)]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.14)_0_2px,transparent_2px_22px)] [mask-image:linear-gradient(90deg,transparent_30%,#000)]" />
+
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+            <div className="flex flex-col items-start gap-6 lg:pb-14">
               <span className="eyebrow">Get Started</span>
-              <h2 className="font-display text-3xl leading-[1.1] font-bold text-white sm:text-5xl">
-                Start Trading with a <span className="text-gold-400">Pipze Account</span> Today.
+              <h2 className="font-display text-3xl leading-[1.1] font-bold text-brand-950 sm:text-5xl">
+                Start Trading with a <span className="text-brand-700">Pipze Account</span> Today.
               </h2>
-              <p className="text-base leading-relaxed text-white/75">
+              <p className="max-w-xl text-base leading-relaxed text-brand-950/75">
                 Trade with confidence on a secure and transparent platform. Designed for traders who value speed, reliability, and control.
               </p>
               <div className="flex flex-wrap gap-3">
-                <ButtonLink href={links.register} className="rounded-full">
+                <ButtonLink href={links.register} variant="white" className="rounded-full shadow-[0_14px_30px_-14px_rgb(26_12_51/0.6)]">
                   Open Live Account
                 </ButtonLink>
-                <ButtonLink href={links.mt5Apk} variant="outline-light" className="rounded-full border-white/30 text-white hover:border-white/60 hover:bg-white/10">
+                <ButtonLink href={links.mt5Apk} variant="outline-light" className="rounded-full border-brand-950/30 text-brand-950 hover:border-brand-950/60 hover:bg-brand-950/5">
                   Download MT5 APK
                 </ButtonLink>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-gold-400">
+                <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-brand-950">
                   <Image src="/images/markets/shared/google-play.png" alt="Get it on Google Play" width={378} height={112} className="h-11 w-auto" />
                 </a>
-                <a href={links.mt5Ios} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-gold-400">
+                <a href={links.mt5Ios} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-brand-950">
                   <Image src="/images/markets/shared/app-store.png" alt="Download on the App Store" width={378} height={112} className="h-11 w-auto" />
                 </a>
               </div>
             </div>
-            <Image
-              src="/images/markets/shared/footer-cta-mockup.png"
-              alt="Pipze app on two phones"
-              width={652}
-              height={424}
-              className="mx-auto h-auto w-full max-w-lg drop-shadow-2xl transition-transform duration-500 hover:-translate-y-2"
-            />
-          </div>
 
-          <ol className="mt-10 grid gap-3 border-t border-white/12 pt-8 md:grid-cols-3">
-            {accountSteps.map((step, i) => (
-              <li key={step.title} className="flex gap-4 rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/12">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-base font-bold text-brand-950">{i + 1}</span>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-white">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/75">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+            {/* Phones rise out of a dark portal and sit flush on the card's bottom edge. */}
+            <div className="relative self-end max-lg:order-last lg:col-start-2 lg:row-start-1">
+              <div aria-hidden className="absolute -bottom-[45%] left-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 rounded-full bg-brand-950 shadow-[0_0_0_14px_rgb(26_12_51/0.12),0_0_0_30px_rgb(26_12_51/0.06)]" />
+              <div aria-hidden className="absolute -bottom-[52%] left-1/2 -z-10 aspect-square w-[110%] -translate-x-1/2 animate-[spin_40s_linear_infinite] rounded-full border-2 border-dashed border-brand-950/20 motion-reduce:animate-none" />
+              <Image
+                src="/images/markets/shared/footer-cta-mockup.png"
+                alt="Pipze app on two phones"
+                width={652}
+                height={424}
+                className="relative mx-auto block h-auto w-full max-w-[30rem] drop-shadow-[0_-14px_40px_rgb(26_12_51/0.35)]"
+              />
+            </div>
+
+            <ol className="grid gap-3 sm:grid-cols-3 lg:pointer-events-none lg:relative lg:col-start-2 lg:row-start-1 lg:block">
+              {accountSteps.map((step, i) => (
+                <li
+                  key={step.title}
+                  className={`flex gap-3 rounded-2xl bg-white/85 p-4 shadow-[0_20px_40px_-22px_rgb(26_12_51/0.55)] ring-1 ring-black/5 backdrop-blur lg:absolute lg:w-56 lg:p-3.5 lg:animate-bob lg:motion-reduce:animate-none ${CHIP_SLOTS[i] ?? ""}`}
+                  style={{ animationDelay: CHIP_DELAYS[i] }}
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-950 font-display text-sm font-bold text-gold-400">{i + 1}</span>
+                  <div>
+                    <h3 className="font-display text-base font-bold text-brand-950">{step.title}</h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-brand-950/70">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Reveal>
     </Section>

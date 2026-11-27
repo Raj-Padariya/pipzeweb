@@ -1,17 +1,51 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { footerColumns, legalLinks, links, socials } from "@/content/site";
 import { StoreBadges } from "@/components/platform/StoreBadges";
-import { FooterExplorer } from "./FooterExplorer";
 
-const socialIcons: Record<(typeof socials)[number]["label"], string> = {
-  Facebook: "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z",
-  Instagram:
-    "M12 7.4A4.6 4.6 0 1 0 12 16.6 4.6 4.6 0 0 0 12 7.4Zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.8-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 3c-2.4 0-2.7 0-3.7.1C5.2 3.2 3.2 5.2 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.1 2.1 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.1-.1 5.1-2.1 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7c-.1-3.1-2.1-5.1-5.2-5.2C14.7 3 14.4 3 12 3Z",
-  YouTube: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z",
-  LinkedIn: "M6.9 8.8H3.6V20h3.3V8.8ZM5.3 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM20.4 13.8c0-3-1.6-5.2-4.6-5.2-1.4 0-2.4.8-2.8 1.5V8.8H9.8V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.9 1.7 1.9 3V20h3.3v-6.2Z",
-  Pinterest:
-    "M12 2.5a9.5 9.5 0 0 0-3.5 18.3c-.1-.8-.2-2 0-2.8l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.3-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A9.5 9.5 0 1 0 12 2.5Z",
-  X: "M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.2 4.7H5.4l11.3 14.5Z",
+// Official brand marks in their brand colours (paths from Simple Icons, CC0), shown on white circles.
+const socialLogos: Record<(typeof socials)[number]["label"], ReactNode> = {
+  Facebook: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="#0866FF">
+      <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+    </svg>
+  ),
+  Instagram: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5.5">
+      <defs>
+        <radialGradient id="footer-instagram" cx="0.3" cy="1.05" r="1.25">
+          <stop offset="0" stopColor="#FFD600" />
+          <stop offset="0.25" stopColor="#FF7A00" />
+          <stop offset="0.5" stopColor="#FF0069" />
+          <stop offset="0.75" stopColor="#D300C5" />
+          <stop offset="1" stopColor="#7638FA" />
+        </radialGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#footer-instagram)" strokeWidth="2.2" />
+      <circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#footer-instagram)" strokeWidth="2.2" />
+      <circle cx="17.4" cy="6.6" r="1.35" fill="url(#footer-instagram)" />
+    </svg>
+  ),
+  YouTube: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="#FF0000">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  ),
+  LinkedIn: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="#0A66C2">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  ),
+  Pinterest: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="#E60023">
+      <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+    </svg>
+  ),
+  X: (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-4.5" fill="#000000">
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  ),
 };
 
 const contacts = [
@@ -61,59 +95,88 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer className="theme-dark relative isolate overflow-hidden bg-brand-950 text-ink">
-      <div aria-hidden className="dark-wash absolute inset-0 -z-10" />
+    <footer className="theme-dark relative isolate overflow-hidden bg-brand-900 text-ink">
+      {/* The shared .dark-wash only glows at the corners; on a footer this tall the middle went near-black, so it gets a lighter base and a mid glow. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_36rem_at_0%_0%,rgb(133_71_194/0.4),transparent_65%),radial-gradient(70rem_40rem_at_50%_50%,rgb(110_51_176/0.22),transparent_70%),radial-gradient(52rem_32rem_at_100%_100%,rgb(133_71_194/0.32),transparent_65%),linear-gradient(180deg,#2b1450,#241142)]"
+      />
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
-        {/* Logo + tagline row */}
-        <div className="mb-12 flex flex-col gap-6 border-b border-line pb-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-            <Image src="/images/logo.svg" alt="Pipze" width={183} height={44} className="h-10 w-auto self-start" />
-            <p className="max-w-md text-sm leading-relaxed text-muted sm:border-l sm:border-line sm:pl-8">
+        {/* Brand on the left; socials and app badges stacked on the right */}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <Image src="/images/logo.svg" alt="Pipze" width={183} height={44} className="h-10 w-auto" />
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
               Move forward confidently and trade like a pro. Pipze brings you a modern trading platform that simplifies forex trading.
             </p>
           </div>
-          <StoreBadges />
+          <div className="flex flex-col gap-6 lg:items-end">
+            <div className="flex flex-col gap-3 lg:items-end">
+              <p className={`${eyebrow} text-gold-400`}>Follow us</p>
+              <ul className="flex flex-wrap gap-2.5" aria-label="Follow Pipze">
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      className="grid size-11 place-items-center rounded-full bg-white shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] transition hover:-translate-y-1 hover:shadow-[0_14px_26px_-10px_rgb(253_206_42/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                    >
+                      {socialLogos[s.label]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-3 lg:items-end">
+              <p className={`${eyebrow} text-gold-400`}>Get the app</p>
+              <StoreBadges />
+            </div>
+          </div>
         </div>
 
-        <section aria-labelledby="footer-support" className="relative isolate overflow-hidden rounded-[2rem] p-6 text-white sm:p-10">
-          <div aria-hidden className="absolute inset-0 -z-10">
-            <div className="brand-panel h-full" />
-          </div>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:items-center lg:gap-12">
+        {/* Support panel in the footer's own dark palette: heading + chat on the left, contact channels in a 2x2 grid on the right */}
+        <section
+          aria-labelledby="footer-support"
+          className="relative isolate mt-12 overflow-clip rounded-[1.75rem] border border-white/10 bg-[linear-gradient(135deg,rgb(255_255_255/0.07),rgb(255_255_255/0.02))] p-6 sm:p-8 lg:p-10"
+        >
+          <div aria-hidden className="absolute -top-24 -left-16 -z-10 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(133_71_194/0.45),transparent)]" />
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] lg:items-center lg:gap-12">
             <div>
-              <p className={`${eyebrow} text-gold-300`}>Support</p>
-              <h2 id="footer-support" className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">
+              <p className={`${eyebrow} text-gold-400`}>Support</p>
+              <h2 id="footer-support" className="mt-3 font-display text-3xl leading-tight font-bold text-ink">
                 Get in touch with <span className="text-gold-400">Pipze</span>.
               </h2>
               <a
                 href={links.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-brand-950 transition hover:-translate-y-0.5 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 text-sm font-semibold text-brand-950 shadow-[0_10px_24px_-12px_rgb(253_206_42/0.9)] transition hover:-translate-y-0.5 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
               >
                 Chat With Us
                 <StrokeIcon d={ARROW_UP_RIGHT} className="size-4" />
               </a>
             </div>
 
-            <ul className="grid gap-2 sm:grid-cols-2">
+            <ul className="grid gap-3 sm:grid-cols-2">
               {contacts.map((c) => (
                 <li key={c.title}>
                   <a
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group flex h-full items-start gap-4 rounded-2xl p-4 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
+                    className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5 transition hover:border-white/20 hover:bg-white/[0.09] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-gold-300 ring-1 ring-white/15 transition group-hover:bg-gold-400 group-hover:text-brand-950">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-400/12 text-gold-400 transition group-hover:bg-gold-400 group-hover:text-brand-950">
                       <StrokeIcon d={c.icon} className="size-4.5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-1.5 font-display font-semibold">
+                      <span className="flex items-center justify-between gap-2 font-display font-semibold text-ink">
                         {c.title}
-                        <StrokeIcon d={ARROW_UP_RIGHT} className="size-3.5 text-white/50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-300" />
+                        <StrokeIcon d={ARROW_UP_RIGHT} className="size-4 shrink-0 text-white/35 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-400" />
                       </span>
-                      <span className="mt-0.5 block text-sm leading-snug text-white/70">{c.text}</span>
+                      <span className="mt-1 block text-sm leading-snug text-muted">{c.text}</span>
                     </span>
                   </a>
                 </li>
@@ -122,73 +185,75 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-14">
-          <div>
-            <p className={`${eyebrow} text-gold-400`}>More follow via</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="grid size-10 place-items-center rounded-full border border-white/15 text-ink transition hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-gold-400"
-                  >
-                    <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="currentColor">
-                      <path d={socialIcons[s.label]} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <p className={`${eyebrow} mt-8 text-gold-400`}>Reach Us</p>
-            <ul className="mt-3 space-y-4">
-              {addresses.map((a) => (
-                <li key={a.title} className="flex gap-3 text-sm">
-                  <StrokeIcon d={PIN} className="mt-0.5 size-4.5 shrink-0 text-gold-500" />
-                  <p className="leading-relaxed text-muted">
-                    <span className="block font-semibold text-ink">{a.title}</span>
-                    {a.text}
-                  </p>
-                </li>
-              ))}
-            </ul>
+        {/* Sitemap: every menu visible at once from md up, accordions on phones */}
+        <nav aria-label="Footer" className="mt-16">
+          <div className="hidden gap-x-8 gap-y-12 md:grid md:grid-cols-3 lg:grid-cols-5">
+            {footerColumns.map((col) => (
+              <div key={col.title}>
+                <h3 className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <span aria-hidden className="h-3.5 w-1 rounded-full bg-gold-400" />
+                  {col.href ? (
+                    <a href={col.href} className="transition-colors hover:text-gold-400">
+                      {col.title}
+                    </a>
+                  ) : (
+                    col.title
+                  )}
+                </h3>
+                <ul className="mt-4 space-y-2.5 border-l border-white/10 pl-3">
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href} className="block text-sm leading-snug text-muted transition hover:translate-x-0.5 hover:text-white">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          <nav aria-label="Footer">
-            <div className="hidden md:block">
-              <FooterExplorer />
-            </div>
+          <div className="divide-y divide-line border-y border-line md:hidden">
+            {footerColumns.map((col) => (
+              <details key={col.title} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-display text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  {col.title}
+                  <StrokeIcon d="m6 9 6 6 6-6" className="size-4 text-gold-400 transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5">
+                  {col.href && (
+                    <li className="col-span-2">
+                      <a href={col.href} className="text-sm font-semibold text-gold-400">
+                        {col.title} &rarr;
+                      </a>
+                    </li>
+                  )}
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href} className="text-sm text-muted hover:text-gold-400">
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </nav>
 
-            <div className="divide-y divide-line border-y border-line md:hidden">
-              {footerColumns.map((col) => (
-                <details key={col.title} className="group">
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-4 font-display text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
-                    {col.title}
-                    <StrokeIcon d="m6 9 6 6 6-6" className="size-4 text-gold-400 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-5">
-                    {col.href && (
-                      <li className="col-span-2">
-                        <a href={col.href} className="text-sm font-semibold text-gold-400">
-                          {col.title} &rarr;
-                        </a>
-                      </li>
-                    )}
-                    {col.links.map((l) => (
-                      <li key={l.label}>
-                        <a href={l.href} className="text-sm text-muted hover:text-gold-400">
-                          {l.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
+        {/* Addresses */}
+        <div className="mt-14 grid gap-3 md:grid-cols-2">
+          {addresses.map((a) => (
+            <div key={a.title} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold-400/15 text-gold-400">
+                <StrokeIcon d={PIN} className="size-4.5" />
+              </span>
+              <p className="text-sm leading-relaxed text-muted">
+                <span className="block font-display font-semibold text-ink">{a.title}</span>
+                {a.text}
+              </p>
             </div>
-          </nav>
+          ))}
         </div>
 
         <section aria-labelledby="footer-risk" className="mt-14 border-t border-line pt-8">
@@ -235,6 +300,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+
 
       <a
         href={links.whatsapp}

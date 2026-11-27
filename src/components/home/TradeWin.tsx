@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { PrizeArt } from "./PrizeArt";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { links, prizes } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
@@ -103,13 +103,9 @@ function RewardPicker() {
                 </span>
               ))}
               <div key={prize.label} className="relative animate-pass-in motion-reduce:animate-none">
-                <Image
-                  src={prize.image}
-                  alt={prize.label}
-                  width={420}
-                  height={420}
-                  className="aspect-square w-40 -rotate-3 animate-float rounded-[1.25rem] bg-white object-cover shadow-[0_24px_40px_-16px_rgb(26_12_51/0.7)] ring-4 ring-white motion-reduce:animate-none sm:w-44"
-                />
+                <div role="img" aria-label={prize.label} className="aspect-square w-40 -rotate-3 animate-float overflow-hidden rounded-[1.25rem] shadow-[0_24px_40px_-16px_rgb(26_12_51/0.7)] ring-4 ring-white motion-reduce:animate-none sm:w-44">
+                  <PrizeArt art={prize.art} className="size-full" />
+                </div>
               </div>
             </div>
 
@@ -154,7 +150,9 @@ function RewardPicker() {
               {selected && autoplay && (
                 <span key={active} aria-hidden className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gold-400 motion-reduce:hidden" style={{ animation: `row-progress ${CYCLE_MS}ms linear both` }} />
               )}
-              <Image src={item.image} alt="" width={96} height={96} className={`size-11 shrink-0 rounded-xl object-cover transition ${selected ? "ring-2 ring-gold-400" : "opacity-75"}`} />
+              <span className={`size-11 shrink-0 overflow-hidden rounded-xl transition ${selected ? "ring-2 ring-gold-400" : "opacity-75 ring-1 ring-white/10"}`}>
+                <PrizeArt art={item.art} className="size-full" />
+              </span>
               <span className={`min-w-0 text-xs leading-tight font-semibold sm:text-sm ${selected ? "text-white" : "text-white/65"}`}>{item.label}</span>
             </button>
           );

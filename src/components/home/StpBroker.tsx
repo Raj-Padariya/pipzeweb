@@ -8,6 +8,35 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpreadCountdown } from "./SpreadCountdown";
 
 const providers = liquidityProviders.slice(0, 4);
+
+const featureIconProps = { "aria-hidden": true, viewBox: "0 0 32 32", className: "relative size-7", fill: "none", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+// Drawn icons for the three STP features, keyed by title: purple line work with one gold accent each.
+const featureIcons: Record<string, React.ReactNode> = {
+  "Direct Market Access": (
+    <svg {...featureIconProps}>
+      <circle cx="6" cy="22" r="3" stroke="#5f259e" />
+      <path d="M9 22h6l9-12" stroke="#5f259e" />
+      <path d="M19 10h5v5" stroke="#fdce2a" />
+      <path d="M22 22h6M25 19v6" stroke="#5f259e" strokeOpacity="0.45" />
+    </svg>
+  ),
+  "Fast & Smooth Execution": (
+    <svg {...featureIconProps}>
+      <circle cx="17" cy="18" r="10" stroke="#5f259e" />
+      <path d="M14 4h6M17 4v4M25 9l2-2" stroke="#5f259e" />
+      <path d="M18 12l-4 7h5l-2 5" stroke="#fdce2a" />
+      <path d="M2 14h3M1 19h4M2 24h3" stroke="#5f259e" strokeOpacity="0.45" />
+    </svg>
+  ),
+  "Better Pricing & Low Spreads": (
+    <svg {...featureIconProps}>
+      <path d="M4 15V5h10l14 14-10 10L4 15Z" stroke="#5f259e" />
+      <circle cx="9.5" cy="10.5" r="2" stroke="#5f259e" />
+      <path d="M16 14v9M12.5 19.5 16 23l3.5-3.5" stroke="#fdce2a" />
+    </svg>
+  ),
+};
 // Providers sit on the orbit at 45°, 135°, 225° and 315° (percent of the square board; orbit radius 38%).
 const orbitSpots = [
   { x: 76.9, y: 23.1 },
@@ -163,7 +192,7 @@ export function StpBroker() {
           <Reveal key={feature.title} delay={i * 80} className="h-full">
             <article className="group flex h-full flex-col rounded-[1.5rem] border border-line bg-surface-muted p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-700/30 hover:bg-white hover:shadow-[0_20px_40px_-28px_rgb(95_37_158/0.6)] sm:p-7">
               <IconMedal tone="brand">
-                <Image src={feature.icon} alt="" width={28} height={28} className="relative size-7 object-contain" />
+                {featureIcons[feature.title]}
               </IconMedal>
               <h3 className="mt-6 font-display text-xl font-bold text-ink">{feature.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{feature.text}</p>
