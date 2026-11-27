@@ -162,7 +162,8 @@ export function Hero() {
             <div className="absolute top-[44%] left-1/2 size-[20rem] -translate-1/2 [transform:rotateZ(-22deg)_rotateX(70deg)] sm:size-[28rem]">
               <OrbitRing className="size-full border-white/15" duration="10s" reverse />
             </div>
-            <div className="absolute -inset-x-[20%] top-[70%] h-[80%] rounded-[50%] border-t border-gold-400/60 bg-[radial-gradient(ellipse_at_50%_0%,rgb(133_71_194/0.6),transparent_55%)] shadow-[0_-30px_120px_-30px_rgb(253_206_42/0.5)]" />
+            {/* Wider than the viewport so the horizon arc runs edge to edge instead of showing its ends; the section's overflow-clip trims it. */}
+            <div className="absolute top-[70%] left-1/2 h-full w-[120vw] -translate-x-1/2 rounded-[50%] border-t border-gold-400/60 bg-[radial-gradient(ellipse_at_50%_0%,rgb(133_71_194/0.6),transparent_55%)] shadow-[0_-30px_120px_-30px_rgb(253_206_42/0.5)]" />
           </div>
 
           <div className={`relative mx-auto h-[22rem] w-full max-w-[38rem] sm:h-[28rem] xl:absolute xl:inset-x-0 xl:bottom-0 xl:h-full [animation:hero-trader-in_1.1s_cubic-bezier(.2,.8,.2,1)_.4s_both] ${STILL}`}>

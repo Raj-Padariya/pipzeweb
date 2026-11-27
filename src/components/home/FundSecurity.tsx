@@ -214,22 +214,22 @@ export function FundSecurity() {
   const protectionHasHighlight = protectionPoint.startsWith(HIGHLIGHT);
 
   return (
-    <Section tone="dark" glow="none" containerClassName="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+    <Section tone="dark" glow="none" containerClassName="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
       {/* Section-wide backdrop: the lattice (with its pulses and twinkling nodes) continues across the whole section and fades out
           towards the edges, while a soft light sits behind the copy column. Spans the full viewport width; the section clips the overflow. */}
       <div aria-hidden className="pointer-events-none absolute -inset-y-24 left-1/2 -z-10 w-screen -translate-x-1/2">
-        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_95%_60%_at_50%_30%,transparent_10%,#000_28%,rgb(0_0_0/0.55)_62%,transparent_90%)] lg:[mask-image:radial-gradient(ellipse_75%_100%_at_33%_50%,transparent_12%,#000_28%,rgb(0_0_0/0.6)_64%,transparent_92%)]">
+        <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_95%_60%_at_50%_30%,transparent_10%,#000_28%,rgb(0_0_0/0.55)_62%,transparent_90%)] lg:[mask-image:radial-gradient(ellipse_75%_100%_at_67%_50%,transparent_12%,#000_28%,rgb(0_0_0/0.6)_64%,transparent_92%)]">
           <SectionLattice />
         </div>
-        <div className="absolute inset-0 bg-[radial-gradient(36rem_26rem_at_50%_78%,rgb(133_71_194/0.3),transparent_70%),radial-gradient(18rem_14rem_at_58%_68%,rgb(253_206_42/0.08),transparent_70%)] lg:bg-[radial-gradient(40rem_30rem_at_72%_48%,rgb(133_71_194/0.32),transparent_70%),radial-gradient(20rem_16rem_at_78%_34%,rgb(253_206_42/0.1),transparent_70%)]" />
-        <div className="absolute inset-0 animate-pulse bg-[radial-gradient(22rem_18rem_at_72%_48%,rgb(170_120_230/0.14),transparent_70%)] [animation-duration:5s] motion-reduce:animate-none max-lg:hidden" />
+        <div className="absolute inset-0 bg-[radial-gradient(36rem_26rem_at_50%_78%,rgb(133_71_194/0.3),transparent_70%),radial-gradient(18rem_14rem_at_58%_68%,rgb(253_206_42/0.08),transparent_70%)] lg:bg-[radial-gradient(40rem_30rem_at_28%_48%,rgb(133_71_194/0.32),transparent_70%),radial-gradient(20rem_16rem_at_22%_34%,rgb(253_206_42/0.1),transparent_70%)]" />
+        <div className="absolute inset-0 animate-pulse bg-[radial-gradient(22rem_18rem_at_28%_48%,rgb(170_120_230/0.14),transparent_70%)] [animation-duration:5s] motion-reduce:animate-none max-lg:hidden" />
       </div>
 
-      <Reveal className="relative mx-auto aspect-square w-full max-w-xl">
+      <Reveal className="relative mx-auto aspect-square w-full max-w-xl lg:order-last">
         <div aria-hidden className="absolute inset-0 opacity-60">
           <Lattice />
         </div>
-        <SecurityVaultArt className="relative h-full w-full drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
+        <SecurityVaultArt className="relative h-full w-full" />
       </Reveal>
 
       <Reveal delay={120} className="flex flex-col items-start max-lg:order-first">

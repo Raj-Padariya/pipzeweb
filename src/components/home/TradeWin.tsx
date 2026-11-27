@@ -62,8 +62,7 @@ function RewardPicker() {
 
   return (
     <div>
-      {/* Drop shadow sits on the wrapper so the ticket's notch mask does not clip it. */}
-      <div className="[filter:drop-shadow(0_30px_50px_rgb(253_206_42/0.22))]">
+      <div>
         <div
           id="reward-stage"
           role="tabpanel"

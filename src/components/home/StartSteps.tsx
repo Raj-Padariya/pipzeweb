@@ -82,7 +82,7 @@ function Stopwatch({ active, playing, running, onStepEnd }: DialProps) {
   return (
     <div className="relative mx-auto w-full max-w-[19rem]">
       <div aria-hidden className="absolute top-[55%] left-1/2 -z-10 aspect-square w-[125%] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(133_71_194/0.55),transparent)]" />
-      <svg viewBox="0 -26 240 266" className="w-full overflow-visible drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" aria-hidden>
+      <svg viewBox="0 -26 240 266" className="w-full overflow-visible" aria-hidden>
         <defs>
           <linearGradient id="sw-bezel" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#7a68a0" />
@@ -193,14 +193,14 @@ function Onboarding() {
     <div ref={rootRef} className="relative isolate overflow-hidden rounded-[2rem] bg-brand-950 p-6 shadow-[0_40px_80px_-40px_rgb(26_12_51/0.8)] sm:p-10 lg:p-12">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(34rem_24rem_at_15%_40%,rgb(110_51_176/0.5),transparent_70%),radial-gradient(30rem_18rem_at_100%_0%,rgb(253_206_42/0.1),transparent_70%),radial-gradient(28rem_20rem_at_90%_100%,rgb(133_71_194/0.35),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(34rem_24rem_at_85%_40%,rgb(110_51_176/0.5),transparent_70%),radial-gradient(30rem_18rem_at_0%_0%,rgb(253_206_42/0.1),transparent_70%),radial-gradient(28rem_20rem_at_10%_100%,rgb(133_71_194/0.35),transparent_70%)]"
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(circle,rgb(255_255_255/0.06)_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
 
-      <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <Stopwatch active={active} playing={playing} running={inView} onStepEnd={() => setActive((a) => (a + 1) % STEP_COUNT)} />
 
-        <div>
+        <div className="lg:order-first">
           <p className="text-[11px] font-semibold tracking-[0.2em] text-white/55 uppercase">From sign up to first trade</p>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2" aria-label="Steps to start trading">
             {startSteps.map((step, i) => {

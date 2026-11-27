@@ -87,8 +87,8 @@ export function SecurityVaultArt({ className }: { className?: string }) {
         <path d={SHIELD} fill="url(#sv-gold)" />
         <path d={SHIELD} transform="translate(200 190) scale(0.8) translate(-200 -190)" fill="#7a4f00" opacity="0.55" />
         <path d={SHIELD} transform="translate(200 192) scale(0.78) translate(-200 -192)" fill="url(#sv-face)" />
-        {/* Gloss */}
-        <path d="M200 74 C234 92 262 98 282 98 V140 C240 128 190 150 120 190 V98 C140 98 168 92 200 74 Z" fill="#ffffff" opacity="0.18" />
+        {/* Crisp rim light on the purple face (a translucent gloss wash read as blur) */}
+        <path d={SHIELD} transform="translate(200 192) scale(0.78) translate(-200 -192)" fill="none" stroke="#c9a6f5" strokeOpacity="0.7" strokeWidth="2" vectorEffect="non-scaling-stroke" />
 
         {/* Padlock */}
         <path d="M174 182 V160 a26 26 0 0 1 52 0 V182" fill="none" stroke="#5c5470" strokeWidth="13" strokeLinecap="round" transform="translate(2 3)" />

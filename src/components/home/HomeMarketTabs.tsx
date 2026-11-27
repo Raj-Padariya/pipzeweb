@@ -114,7 +114,8 @@ export function HomeMarketTabs() {
 
           {meta && (
             <div className="relative mx-auto w-full max-w-sm md:max-w-md">
-              <MarketArt market={meta.key} className="h-auto w-full animate-card-float drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] motion-reduce:animate-none" />
+              {/* No CSS drop-shadow here: a filter on a floating SVG gets rasterised to a bitmap and renders soft. The art draws its own shadow. */}
+              <MarketArt market={meta.key} className="h-auto w-full animate-card-float motion-reduce:animate-none" />
             </div>
           )}
         </div>

@@ -74,7 +74,7 @@ export function Platforms() {
               The industry-standard platforms, connected to Pipze.
             </h3>
             <div className="relative -mx-4 mt-auto pt-8 sm:-mx-6">
-              <PlatformScene className="h-auto w-full drop-shadow-[0_20px_40px_rgb(0_0_0/0.45)]" />
+              <PlatformScene className="h-auto w-full" />
             </div>
           </div>
         </Reveal>

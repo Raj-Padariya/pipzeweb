@@ -12,33 +12,34 @@ export function StartTrading() {
   return (
     <Section tone="light">
       <Reveal>
-        {/* A gold card breaks the run of dark purple sections; overflow-clip (not hidden) so nothing can scroll the card sideways. */}
-        <div className="relative isolate overflow-clip rounded-[2.5rem] bg-[linear-gradient(135deg,#ffe887_0%,#fdce2a_45%,#f0ae0b_100%)] px-7 pt-10 shadow-[0_40px_80px_-40px_rgb(176_122_6/0.7)] ring-1 ring-black/5 sm:px-12 sm:pt-12 lg:px-14 lg:pt-14">
-          <div aria-hidden className="absolute -top-32 -left-24 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.65),transparent)]" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.14)_0_2px,transparent_2px_22px)] [mask-image:linear-gradient(90deg,transparent_30%,#000)]" />
+        {/* Brand-purple card on the light section; overflow-clip (not hidden) so nothing can scroll the card sideways. */}
+        <div className="relative isolate overflow-clip rounded-[2.5rem] bg-[linear-gradient(135deg,#8547c2_0%,#5f259e_45%,#3d1766_100%)] px-7 pt-10 shadow-[0_40px_80px_-40px_rgb(61_23_102/0.8)] ring-1 ring-white/10 sm:px-12 sm:pt-12 lg:px-14 lg:pt-14">
+          <div aria-hidden className="absolute -top-32 -left-24 -z-10 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.18),transparent)]" />
+          <div aria-hidden className="absolute -right-20 -bottom-40 -z-10 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(253_206_42/0.18),transparent)]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.05)_0_2px,transparent_2px_22px)] [mask-image:linear-gradient(90deg,transparent_30%,#000)]" />
 
           <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
             <div className="flex flex-col items-start gap-6 lg:pb-14">
               <span className="eyebrow">Get Started</span>
-              <h2 className="font-display text-3xl leading-[1.1] font-bold text-brand-950 sm:text-5xl">
-                Start Trading with a <span className="text-brand-700">Pipze Account</span> Today.
+              <h2 className="font-display text-3xl leading-[1.1] font-bold text-white sm:text-5xl">
+                Start Trading with a <span className="text-gold-400">Pipze Account</span> Today.
               </h2>
-              <p className="max-w-xl text-base leading-relaxed text-brand-950/75">
+              <p className="max-w-xl text-base leading-relaxed text-white/80">
                 Trade with confidence on a secure and transparent platform. Designed for traders who value speed, reliability, and control.
               </p>
               <div className="flex flex-wrap gap-3">
-                <ButtonLink href={links.register} variant="white" className="rounded-full shadow-[0_14px_30px_-14px_rgb(26_12_51/0.6)]">
+                <ButtonLink href={links.register} variant="white" className="rounded-full shadow-[0_14px_30px_-14px_rgb(0_0_0/0.6)]">
                   Open Live Account
                 </ButtonLink>
-                <ButtonLink href={links.mt5Apk} variant="outline-light" className="rounded-full border-brand-950/30 text-brand-950 hover:border-brand-950/60 hover:bg-brand-950/5">
+                <ButtonLink href={links.mt5Apk} variant="outline-light" className="rounded-full border-white/35 text-white hover:border-white/70 hover:bg-white/10">
                   Download MT5 APK
                 </ButtonLink>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-brand-950">
+                <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-gold-400">
                   <Image src="/images/markets/shared/google-play.png" alt="Get it on Google Play" width={378} height={112} className="h-11 w-auto" />
                 </a>
-                <a href={links.mt5Ios} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-brand-950">
+                <a href={links.mt5Ios} target="_blank" rel="noopener noreferrer" className="rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-gold-400">
                   <Image src="/images/markets/shared/app-store.png" alt="Download on the App Store" width={378} height={112} className="h-11 w-auto" />
                 </a>
               </div>
@@ -46,8 +47,8 @@ export function StartTrading() {
 
             {/* Phones rise out of a dark portal and sit flush on the card's bottom edge. */}
             <div className="relative self-end max-lg:order-last lg:col-start-2 lg:row-start-1">
-              <div aria-hidden className="absolute -bottom-[45%] left-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 rounded-full bg-brand-950 shadow-[0_0_0_14px_rgb(26_12_51/0.12),0_0_0_30px_rgb(26_12_51/0.06)]" />
-              <div aria-hidden className="absolute -bottom-[52%] left-1/2 -z-10 aspect-square w-[110%] -translate-x-1/2 animate-[spin_40s_linear_infinite] rounded-full border-2 border-dashed border-brand-950/20 motion-reduce:animate-none" />
+              <div aria-hidden className="absolute -bottom-[45%] left-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 rounded-full bg-brand-950 shadow-[0_0_0_14px_rgb(255_255_255/0.06),0_0_0_30px_rgb(255_255_255/0.03)]" />
+              <div aria-hidden className="absolute -bottom-[52%] left-1/2 -z-10 aspect-square w-[110%] -translate-x-1/2 animate-[spin_40s_linear_infinite] rounded-full border-2 border-dashed border-gold-400/30 motion-reduce:animate-none" />
               <Image
                 src="/images/markets/shared/footer-cta-mockup.png"
                 alt="Pipze app on two phones"
