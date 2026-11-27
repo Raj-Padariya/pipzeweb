@@ -278,7 +278,8 @@ function ScratchCard() {
       const start = performance.now();
       let index = 0;
       const step = (now: number) => {
-        const progress = Math.min(1, (now - start) / AUTO_SCRATCH_MS);
+        // rAF's timestamp is the frame start, which can precede `start`; a negative progress would index points[-1].
+        const progress = Math.min(1, Math.max(0, (now - start) / AUTO_SCRATCH_MS));
         const target = Math.floor(progress * (points.length - 1));
         for (; index <= target; index += 1) scratchAt(points[index].x, points[index].y);
         moveCoin(points[target].x, points[target].y, true, Math.sin(now / 55) * 12);
