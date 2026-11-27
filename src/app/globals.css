@@ -1,26 +1,477 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Brand purple + gold are taken from the Pipze logo (#5F259E / #FDCE2A). */
+  --color-brand-950: #140822;
+  --color-brand-900: #22103a;
+  --color-brand-800: #3d1766;
+  --color-brand-700: #5f259e;
+  --color-brand-600: #6e33b0;
+  --color-brand-500: #8547c2;
+  --color-brand-400: #b088ee;
+  --color-brand-300: #d4b3f5;
+  --color-gold-300: #fee48a;
+  --color-gold-400: #fdce2a;
+  --color-gold-500: #f5bf12;
+
+  /* Light page surfaces by default; .theme-dark (below) swaps these for the dark set. muted stays above 7:1 on both. */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f3fb;
+  --color-line: #160b261a;
+  --color-ink: #160b26;
+  --color-muted: #574d6b;
+  --color-up: #34d399;
+  --color-down: #fb7185;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ping-slow: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-flash-up: flash-up 0.9s ease-out;
+  --animate-flash-down: flash-down 0.9s ease-out;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-hero-orbit: hero-orbit 20s linear infinite;
+  --animate-reel-glint: reel-glint 6s ease-in-out infinite;
+  --animate-trace: trace 3.4s ease-in-out infinite;
+
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-candle-rise: candle-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-candle-live: candle-live 2.6s ease-in-out 1.4s infinite;
+  --animate-draw: draw 2.2s ease-out 0.9s both;
+
+  --animate-confetti: confetti 1.4s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+  --animate-pass-in: pass-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-text-shine: text-shine 4.5s ease-in-out infinite;
+  --animate-flow-dash: flow-dash 1.4s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-perk-marquee: perk-marquee 32s linear infinite;
+  --animate-draw-line: draw-line 2.4s ease-out both;
+  --animate-card-hit: card-hit 4s ease-out infinite both;
+  --animate-badge-pop: badge-pop 4s ease-out infinite both;
+  --animate-card-float: card-float 8s ease-in-out infinite;
+  --animate-card-sheen: card-sheen 9s ease-in-out 1s infinite;
+  --animate-mote: mote 10s linear infinite;
+  --animate-sweep-line: sweep-line 7s ease-in-out 1.5s infinite;
+  --animate-ring-ping: ring-ping 2.4s ease-out infinite;
+  --animate-dot-pulse: dot-pulse 2.4s ease-out infinite;
+  --animate-icon-nudge: icon-nudge 3.4s ease-in-out infinite;
+  --animate-check-glow: check-glow 3.2s ease-in-out infinite;
+  --animate-digit-in: digit-in 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  --animate-digit-out: digit-out 0.34s cubic-bezier(0.5, 0, 0.75, 0) both;
+  --animate-spread-land: spread-land 0.9s ease-out both;
+
+  /* Spread counter, launch-countdown style: the new digit crashes in from above, the old one falls out below. */
+  @keyframes digit-in {
+    0% { transform: translateY(-110%) scale(1.35); opacity: 0; filter: blur(6px); }
+    100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  }
+  @keyframes digit-out {
+    0% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+    100% { transform: translateY(110%) scale(0.7); opacity: 0; filter: blur(4px); }
+  }
+  @keyframes spread-land {
+    0% { transform: scale(1); text-shadow: 0 0 0 rgb(253 206 42 / 0); }
+    30% { transform: scale(1.14); text-shadow: 0 0 28px rgb(253 206 42 / 0.9); }
+    100% { transform: scale(1); text-shadow: 0 0 14px rgb(253 206 42 / 0.35); }
+  }
+
+  /* IB gold card: slow float, a light sheen every 9s, and gold dust rising through the spotlight. */
+  @keyframes card-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(-0.5deg); }
+  }
+  @keyframes card-sheen {
+    0% { transform: translateX(-130%); }
+    20%, 100% { transform: translateX(130%); }
+  }
+  @keyframes mote {
+    0% { opacity: 0; transform: translate(0, 0); }
+    12% { opacity: 0.85; }
+    80% { opacity: 0.45; }
+    100% { opacity: 0; transform: translate(24px, -440px); }
+  }
+  /* A short light runs along a panel's top border, then rests. */
+  @keyframes sweep-line {
+    0% { left: -40%; }
+    45%, 100% { left: 110%; }
+  }
+  @keyframes ring-ping {
+    0% { opacity: 0.9; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+  @keyframes dot-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(253 206 42 / 0.6); }
+    100% { box-shadow: 0 0 0 12px rgb(253 206 42 / 0); }
+  }
+  @keyframes icon-nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes check-glow {
+    0%, 100% { filter: none; }
+    50% { filter: drop-shadow(0 0 4px rgb(253 206 42 / 0.9)); }
+  }
+
+  /* A card lights up the moment a connector pulse reaches it, then fades over the rest of the 4s cycle. */
+  @keyframes card-hit {
+    0% { opacity: 1; }
+    30%, 100% { opacity: 0; }
+  }
+  @keyframes badge-pop {
+    0% { transform: scale(1.12); box-shadow: 0 0 26px -2px rgb(253 206 42 / 0.9); }
+    25%, 100% { transform: scale(1); box-shadow: 0 0 18px -6px rgb(253 206 42 / 0.6); }
+  }
+
+  /* Dashes travel along connector lines (paths use strokeDasharray="6 6"). */
+  @keyframes flow-dash {
+    to { stroke-dashoffset: -24; }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(var(--bob-rotate, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--bob-rotate, 0deg)); }
+  }
+  /* The track holds the list twice, so shifting it by half loops seamlessly. */
+  @keyframes perk-marquee {
+    to { transform: translateX(-50%); }
+  }
+  /* For paths with pathLength="1" and strokeDasharray="1". */
+  @keyframes draw-line {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* A coloured highlight (the middle of a 200%-wide gradient) runs left to right through clipped text, then rests. */
+  @keyframes text-shine {
+    0% { background-position: 200% 0; }
+    60%, 100% { background-position: -100% 0; }
+  }
+
+  /* Panels slide up into place when a tab changes. */
+  @keyframes pass-in {
+    0% { transform: translateY(18px) scale(0.98); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  /* Scratch card: confetti bursts on reveal. */
+  @keyframes confetti {
+    0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); opacity: 0; }
+  }
+
+  @keyframes reel-glint {
+    0%, 78% { transform: translateX(-150%) skewX(-14deg); }
+    100% { transform: translateX(480%) skewX(-14deg); }
+  }
+
+  /* Slow full turn (bonus sunburst / bulb chase). */
+  @keyframes hero-orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes flash-up {
+    from { background-color: rgb(52 211 153 / 0.22); }
+    to { background-color: transparent; }
+  }
+  @keyframes flash-down {
+    from { background-color: rgb(251 113 133 / 0.22); }
+    to { background-color: transparent; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.55); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Fund security lattice: a short gold dash runs along an edge (pathLength=1), then rests. */
+  @keyframes trace {
+    0% { stroke-dashoffset: 0.25; opacity: 0; }
+    8% { opacity: 1; }
+    45% { stroke-dashoffset: -1; opacity: 1; }
+    50%, 100% { stroke-dashoffset: -1; opacity: 0; }
+  }
+  /* Hero market art: candles grow up from their base, the price line draws, the last candle keeps ticking. */
+  @keyframes candle-rise {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes candle-live {
+    0%, 100% { transform: scaleY(1); }
+    30% { transform: scaleY(1.25); }
+    60% { transform: scaleY(0.85); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes drift {
+    0% { opacity: 0; transform: translateY(0); }
+    25% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateY(-48px); }
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Platform hero switcher: tab timer bar + mockup entrance. */
+@keyframes platform-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes qr-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5rem);
+  }
+}
+
+/* Home: a feature row's timer bar fills before the next row becomes active. */
+@keyframes row-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes platform-shot-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+:root {
+  --glass-bg: linear-gradient(180deg, #ffffff, #faf8fd);
+  --glass-border: rgb(22 11 38 / 0.08);
+  --glass-shadow: 0 1px 2px rgb(22 11 38 / 0.04), 0 10px 30px -14px rgb(95 37 158 / 0.22);
+  --accent-gradient: linear-gradient(100deg, var(--color-brand-700) 0%, var(--color-brand-500) 35%, var(--color-gold-500) 65%, var(--color-brand-700) 100%);
+  --section-glow: rgb(133 71 194 / 0.1);
+}
+
+/* Dark sections (Hero, Award band, Fund security, Footer, Header): every token-based utility inside flips back to the dark palette. */
+.theme-dark {
+  --color-surface: #06030b;
+  --color-surface-muted: #0c0716;
+  --color-line: #ffffff17;
+  --color-ink: #f5f1fb;
+  --color-muted: #a49bb5;
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --accent-gradient: linear-gradient(100deg, var(--color-gold-400) 0%, var(--color-gold-300) 30%, var(--color-brand-400) 65%, var(--color-gold-400) 100%);
+  --section-glow: rgb(95 37 158 / 0.4);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+::selection {
+  background: rgb(253 206 42 / 0.85);
+  color: var(--color-brand-950);
+}
+
+/* Scroll-reveal: Reveal.tsx adds .is-visible when the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-variant="left"] { transform: translateX(-40px); }
+.reveal[data-variant="right"] { transform: translateX(40px); }
+.reveal[data-variant="zoom"] { transform: scale(0.94); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Glass card. No backdrop-filter: cards sit on near-solid dark surfaces, so the blur was invisible but cost a full repaint per card on every scroll frame. */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Kept as solid colours: the client asked for a simpler, easy-to-read look (pipzefunded.com style). */
+.text-fade {
+  color: var(--color-ink);
+}
+
+.text-accent {
+  color: var(--color-brand-700);
+}
+.theme-dark .text-accent,
+.on-brand .text-accent {
+  color: var(--color-gold-400);
+}
+
+/* Section titles: any <span> inside is the highlighted phrase (a CSS rule, because the Tailwind variant can't target a plain class). */
+.section-title span {
+  color: var(--color-brand-700);
+}
+.on-brand .section-title span,
+.theme-dark .section-title span {
+  color: var(--color-gold-400);
+}
+
+/* Home light bands: faint square grid behind the hero (fades out toward the left). */
+.grid-paper {
+  background-image:
+    linear-gradient(rgb(95 37 158 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(95 37 158 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+
+/* Dark band card: thin light border on a barely lifted surface. */
+.band-card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1.5rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.band-card:hover {
+  border-color: rgb(253 206 42 / 0.4);
+}
+
+/* Gold hand-drawn underline under a highlighted hero phrase. */
+.underline-swoosh {
+  position: relative;
+  white-space: nowrap;
+}
+.underline-swoosh::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 50 3, 120 2, 198 6' stroke='%23fdce2a' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+/* Outline pill used above section headings. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brand-700);
+}
+.on-brand .eyebrow {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+/* Plain white card with a soft border — the default container on the simple theme. */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(22 11 38 / 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgb(95 37 158 / 0.25);
+  box-shadow: 0 14px 30px -18px rgb(95 37 158 / 0.35);
+}
+
+/* Rounded purple panel (hero, tables, CTA). */
+.brand-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #5f259e 0%, #4a1a80 55%, #3d1766 100%);
+}
+.brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+/* Mouse-following glow; Spotlight.tsx sets --mx / --my. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(133 71 194 / 0.28), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+
+
+/* Blur-free glow: a radial gradient looks the same as a blurred blob but costs nothing to paint. */
+.glow {
+  background: radial-gradient(closest-side, var(--glow-color, rgb(95 37 158 / 0.35)), transparent);
+  pointer-events: none;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; filter: none; }
 }
