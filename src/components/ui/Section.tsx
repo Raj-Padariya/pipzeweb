@@ -21,7 +21,7 @@ type SectionProps = {
 export function Section({ children, tone = "light", id, className = "", containerClassName = "", glow = "none" }: SectionProps) {
   // overflow-clip (not hidden) so position:sticky scenes inside a section still pin to the viewport.
   return (
-    <section id={id} className={`relative isolate overflow-clip py-20 sm:py-24 ${tones[tone]} ${className}`}>
+    <section id={id} data-tone={tone} className={`relative isolate overflow-clip py-16 sm:py-20 ${tones[tone]} ${className}`}>
       {tone === "dark" && <div aria-hidden className="dark-wash absolute inset-0 -z-20" />}
       {glow === "top" && (
         <div aria-hidden className="glow absolute -top-72 left-1/2 -z-10 h-[36rem] w-[min(80rem,140%)] -translate-x-1/2 [--glow-color:var(--section-glow)]" />

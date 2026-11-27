@@ -358,6 +358,12 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Two back-to-back sections on the same surface would stack both paddings into one huge gap; keep only the upper section's. */
+section[data-tone="light"] + section[data-tone="light"],
+section[data-tone="muted"] + section[data-tone="muted"] {
+  padding-top: 0;
+}
+
 /* Dark sections and footer: a deep purple base lit by soft violet glows (and a faint gold one) so they never read as flat black. */
 .dark-wash {
   background:
