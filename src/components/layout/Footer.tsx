@@ -301,7 +301,6 @@ export function Footer() {
         </div>
       </div>
 
-
       <a
         href={links.whatsapp}
         target="_blank"

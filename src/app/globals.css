@@ -6,6 +6,9 @@
 }
 
 @theme {
+  /* Site container width: max-w-7xl is the one page container (header, sections, footer), widened from Tailwind's 80rem. */
+  --container-7xl: 88rem;
+
   /* Brand purple + gold are taken from the Pipze logo (#5F259E / #FDCE2A). */
   --color-brand-950: #140822;
   --color-brand-900: #22103a;

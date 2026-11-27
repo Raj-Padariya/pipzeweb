@@ -139,17 +139,6 @@ export function Hero() {
           >
             Try Free Demo
           </ButtonLink>
-          <a
-            href={links.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-          >
-            <span aria-hidden className="grid size-7 place-items-center rounded-full bg-[#25d366]">
-              <Image src="/images/whatsapp.svg" alt="" width={16} height={16} className="size-4" />
-            </span>
-            Chat With Us
-          </a>
         </div>
 
         {/* Stage: the trader rises out of a glowing horizon, orbits circle behind him, promo cards float on both sides. */}

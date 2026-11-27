@@ -41,19 +41,40 @@ export function Header() {
       {/* Utility bar: collapses away once the page scrolls. */}
       <div className={`grid bg-brand-950 transition-[grid-template-rows] duration-300 max-md:hidden ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
         <div className="overflow-hidden">
-          <div className="flex h-10 items-center justify-between px-6 text-xs text-white/70 lg:px-10 2xl:px-14">
+          {/* Same container as the header bar below, plus the bar's own 16px inset, so its text starts under the logo and ends under the CTA. */}
+          <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-8 text-xs text-white/70 sm:px-10 lg:px-12">
             <div className="flex items-center gap-6">
               <span className="flex items-center gap-2 font-semibold text-white">
-                <span className="size-1.5 rounded-full bg-gold-400" />
+                <svg aria-hidden viewBox="0 0 20 20" className="size-4 text-gold-400" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="10" cy="10" r="7.5" />
+                  <path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5c-2.2-2.1-3.2-4.6-3.2-7.5s1-5.4 3.2-7.5Z" />
+                </svg>
                 Trade the World with Pipze
               </span>
-              <a href={links.helpCenter} className="transition hover:text-gold-400">Contact Support</a>
-              <a href="/forex-deposits-withdrawals" className="transition hover:text-gold-400">Fund your Account</a>
+              <a href={links.helpCenter} className="flex items-center gap-1.5 transition hover:text-gold-400">
+                <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 11V9.5a6 6 0 0 1 12 0V11" />
+                  <rect x="3" y="10.5" width="3.2" height="5" rx="1.2" />
+                  <rect x="13.8" y="10.5" width="3.2" height="5" rx="1.2" />
+                  <path d="M15.4 15.5c0 1.4-1.6 2-4 2" />
+                </svg>
+                Contact Support
+              </a>
+              <a href="/forex-deposits-withdrawals" className="flex items-center gap-1.5 transition hover:text-gold-400">
+                <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 6.5A2 2 0 0 1 5 4.5h9.5v3" />
+                  <rect x="3" y="6.5" width="14" height="9.5" rx="2" />
+                  <path d="M13 11.25h1.5" />
+                </svg>
+                Fund your Account
+              </a>
             </div>
             <div className="flex items-center gap-5">
-              <a href={links.phone} className="transition hover:text-gold-400">+1 719 563 9171</a>
-              <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3 py-1 font-semibold text-white transition hover:border-gold-400 hover:text-gold-400">
-                WhatsApp
+              <a href={links.phone} className="flex items-center gap-1.5 transition hover:text-gold-400">
+                <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6.6 3.5H4.5a1 1 0 0 0-1 1.1c.5 6.3 5.6 11.4 11.9 11.9a1 1 0 0 0 1.1-1v-2.1a1 1 0 0 0-.8-1l-2.3-.5a1 1 0 0 0-1 .3l-1 1.1a10 10 0 0 1-3.8-3.8l1.1-1a1 1 0 0 0 .3-1l-.5-2.3a1 1 0 0 0-1-.7Z" />
+                </svg>
+                +1 719 563 9171
               </a>
             </div>
           </div>
@@ -75,18 +96,20 @@ export function Header() {
         </div>
       </div>
 
-      <div className="px-3 pt-3 sm:px-4 lg:px-6" onMouseLeave={() => setOpenMenu(null)}>
+      {/* Same width and side gutters as the page container (Section: max-w-7xl px-4/6/8) so the bar lines up with the content below. */}
+      <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8" onMouseLeave={() => setOpenMenu(null)}>
+        {/* p-2.5 gives the CTA / menu button an equal 10px on top, right and bottom; the logo gets the same 16px all round. */}
         <div
-          className={`mx-auto flex h-16 max-w-[90rem] items-center gap-3 rounded-2xl border bg-white px-4 transition-[box-shadow,border-color] duration-300 sm:px-5 2xl:gap-6 2xl:px-8 ${
+          className={`flex items-center gap-3 rounded-2xl border bg-white p-2.5 transition-[box-shadow,border-color] duration-300 ${
             solid ? "border-line shadow-[0_14px_34px_-18px_rgb(22_11_38/0.45)]" : "border-white shadow-[0_10px_30px_-20px_rgb(22_11_38/0.35)]"
           }`}
         >
-          <a href={links.home} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700" aria-label="Pipze home">
-            <Image src="/images/logo-dark.svg" alt="Pipze" width={166} height={40} priority className="h-8 w-auto 2xl:h-9" />
+          <a href={links.home} className="ml-1.5 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700" aria-label="Pipze home">
+            <Image src="/images/logo-dark.svg" alt="Pipze" width={166} height={40} priority className="h-8 w-auto" />
           </a>
 
           <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center">
               {nav.map((group) => {
                 const isOpen = openMenu === group.label;
                 return (
@@ -96,7 +119,7 @@ export function Header() {
                       aria-expanded={isOpen}
                       onClick={() => setOpenMenu(isOpen ? null : group.label)}
                       onFocus={() => setOpenMenu(group.label)}
-                      className={`flex min-h-10 items-center gap-1 rounded-lg px-2 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-brand-700 2xl:px-3 2xl:text-sm ${
+                      className={`flex min-h-10 items-center gap-1 rounded-lg px-1.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-brand-700 ${
                         isOpen ? "text-brand-700" : "text-ink/75 hover:text-ink"
                       }`}
                     >
@@ -114,7 +137,7 @@ export function Header() {
               href={links.login}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-ink transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 xl:px-3 2xl:px-4"
+              className="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-ink transition hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 xl:px-2"
             >
               Client Login
             </a>
@@ -122,7 +145,7 @@ export function Header() {
               href={links.register}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/open inline-flex min-h-11 items-center gap-2 rounded-full bg-gold-400 px-5 text-sm font-bold whitespace-nowrap text-brand-950 shadow-[0_10px_24px_-12px_rgb(245_191_18/0.9)] transition hover:bg-gold-500 active:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 2xl:px-6"
+              className="group/open inline-flex min-h-11 items-center gap-2 rounded-full bg-gold-400 px-5 text-sm font-bold whitespace-nowrap text-brand-950 shadow-[0_10px_24px_-12px_rgb(245_191_18/0.9)] transition hover:bg-gold-500 active:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 xl:px-4"
             >
               Open Live Account
               <svg aria-hidden viewBox="0 0 20 20" className="size-4 transition group-hover/open:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -283,7 +306,7 @@ export function Header() {
           }`}
         >
           <div className="flex h-18 items-center justify-between bg-brand-700 px-5">
-            <Image src="/images/logo.svg" alt="Pipze" width={150} height={36} className="h-9 w-auto" />
+            <Image src="/images/logo-on-purple.svg" alt="Pipze" width={150} height={36} className="h-9 w-auto" />
             <button
               type="button"
               aria-label="Close menu"
