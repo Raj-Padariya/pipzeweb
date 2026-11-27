@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { accounts, links } from "@/content/site";
+import { RollingAmount } from "./RollingAmount";
 
 // Local account pages; Pro has no page of its own, so it points at the accounts overview.
 const accountPages: Record<string, string> = {
@@ -14,6 +15,7 @@ const accountPages: Record<string, string> = {
 };
 
 const HEADLINE_SPECS = ["Spread", "Commission", "Maximum Leverage"];
+const CYCLE_MS = 5000;
 
 const specValue = (specs: readonly (readonly [string, string])[], label: string) => specs.find(([l]) => l === label)?.[1];
 
@@ -38,6 +40,15 @@ const CORNER_GLOW = {
 
 export function HomeAccountTabs() {
   const [active, setActive] = useState(defaultIndex);
+  // Accounts take turns in the spotlight until the visitor picks one or points at the section.
+  const [autoplay, setAutoplay] = useState(true);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!autoplay || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % accounts.length), CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [autoplay, paused]);
   const strokeId = `account-stroke-${useId().replace(/:/g, "")}`;
   const account = accounts[active];
   const recommended = account.recommended === true;
@@ -46,7 +57,7 @@ export function HomeAccountTabs() {
   const detailSpecs = account.specs.filter(([label]) => label !== "Minimum Deposits" && !HEADLINE_SPECS.includes(label));
 
   return (
-    <div className="mt-12">
+    <div className="mt-10" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <div role="tablist" aria-label="Account types" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {accounts.map((a, i) => {
           const selected = i === active;
@@ -58,12 +69,15 @@ export function HomeAccountTabs() {
               id={`account-tab-${i}`}
               aria-selected={selected}
               aria-controls="account-panel"
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setAutoplay(false);
+                setActive(i);
+              }}
               className={`group relative flex min-h-[5.5rem] flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left transition duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
                 selected
                   ? a.recommended
-                    ? "border-gold-400 bg-brand-950 text-white shadow-[0_18px_40px_-18px_rgb(253_206_42/0.7)]"
-                    : "border-brand-700 bg-brand-700 text-white shadow-[0_18px_36px_-20px_rgb(95_37_158/0.9)]"
+                    ? "-translate-y-1 border-gold-400 bg-brand-950 text-white shadow-[0_22px_44px_-16px_rgb(253_206_42/0.8)] ring-4 ring-gold-400/25 hover:-translate-y-1"
+                    : "-translate-y-1 border-brand-700 bg-brand-700 text-white shadow-[0_22px_40px_-18px_rgb(95_37_158/0.95)] ring-4 ring-brand-700/20 hover:-translate-y-1"
                   : "border-line bg-white text-ink hover:border-brand-700/40 hover:shadow-[0_14px_30px_-22px_rgb(95_37_158/0.6)]"
               }`}
             >
@@ -89,6 +103,14 @@ export function HomeAccountTabs() {
               <span className={`relative text-xs ${selected ? "text-white/80" : "text-muted"}`}>
                 From {specValue(a.specs, "Minimum Deposits")} · Spread {specValue(a.specs, "Spread")?.replace(/^From /, "")}
               </span>
+              {selected && autoplay && (
+                <span
+                  key={`${active}-${paused}`}
+                  aria-hidden
+                  className={`absolute bottom-0 left-0 h-1 w-full origin-left motion-reduce:hidden ${a.recommended ? "bg-gold-400" : "bg-gold-300"}`}
+                  style={{ animation: `row-progress ${CYCLE_MS}ms linear ${paused ? "paused" : "running"} both` }}
+                />
+              )}
             </button>
           );
         })}
@@ -115,38 +137,18 @@ export function HomeAccountTabs() {
         >
           <div aria-hidden className={`absolute inset-0 -z-10 ${CORNER_GLOW[tone]}`} />
 
-          {/* Outlined account name in the top-right corner; a coloured highlight sweeps along its stroke. */}
-          <svg aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 w-full overflow-visible select-none sm:h-40">
-            <defs>
-              <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor={recommended ? "rgb(253 206 42 / 0.22)" : "rgb(176 136 238 / 0.18)"} />
-                <stop offset="0.4" stopColor={recommended ? "rgb(253 206 42 / 0.35)" : "rgb(133 71 194 / 0.6)"} />
-                <stop offset="0.5" stopColor={recommended ? "#fee48a" : "#fdce2a"} />
-                <stop offset="0.6" stopColor={recommended ? "rgb(253 206 42 / 0.35)" : "rgb(133 71 194 / 0.6)"} />
-                <stop offset="1" stopColor={recommended ? "rgb(253 206 42 / 0.22)" : "rgb(176 136 238 / 0.18)"} />
-                <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="4s" repeatCount="indefinite" />
-              </linearGradient>
-            </defs>
-            <text
-              x="98%"
-              y="-0.12em"
-              textAnchor="end"
-              dominantBaseline="hanging"
-              fill="none"
-              stroke={`url(#${strokeId})`}
-              strokeWidth="1.5"
-              className="font-display text-[7rem] font-extrabold drop-shadow-[0_0_10px_rgb(253_206_42/0.25)] sm:text-[10rem]"
-            >
-              {account.name}
-            </text>
-          </svg>
-
           {/* Glint that sweeps across the whole panel every few seconds. */}
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <span className={`absolute inset-y-0 left-0 w-1/4 animate-reel-glint bg-gradient-to-r from-transparent to-transparent ${recommended ? "via-gold-300/15" : "via-white/[0.07]"}`} />
           </div>
 
-          <div className="flex flex-col p-7 sm:p-10 lg:border-r lg:border-white/10">
+          {/* Light streak down the right edge, like a glare on the panel's rim. */}
+          <div aria-hidden className="pointer-events-none absolute inset-y-10 right-0 -z-10 w-24 animate-pulse motion-reduce:animate-none">
+            <span className={`absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent to-transparent ${recommended ? "via-gold-300" : "via-brand-300"}`} />
+            <span className={`absolute inset-y-[15%] right-0 w-16 bg-gradient-to-b from-transparent to-transparent blur-2xl ${recommended ? "via-gold-400/30" : "via-brand-500/40"}`} />
+          </div>
+
+          <div className="@container flex flex-col p-7 sm:p-8 lg:border-r lg:border-white/10 lg:pb-7">
             {recommended ? (
               <p className="inline-flex w-fit items-center gap-2 rounded-full bg-gold-400/10 px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-gold-400 uppercase shadow-[0_0_28px_-4px_rgb(253_206_42/0.55)] ring-1 ring-gold-400/60">
                 <span className="relative flex size-2">
@@ -158,7 +160,7 @@ export function HomeAccountTabs() {
             ) : (
               <p className="text-sm font-semibold tracking-[0.16em] text-gold-400 uppercase">Account type</p>
             )}
-            <h3 className="mt-4 text-4xl font-bold [animation:fadeIn_.6s_.05s_ease-out_both] sm:text-5xl">
+            <h3 className="mt-3 text-4xl font-bold [animation:fadeIn_.6s_.05s_ease-out_both] sm:text-5xl">
               <span
                 className={`animate-text-shine bg-[length:200%_100%] bg-clip-text text-transparent ${
                   recommended
@@ -169,18 +171,15 @@ export function HomeAccountTabs() {
                 {account.name}
               </span>
             </h3>
-            <p className="mt-3 max-w-sm text-base leading-relaxed text-white/70 [animation:fadeIn_.6s_.12s_ease-out_both]">{account.tagline}</p>
+            <p className="mt-2 max-w-sm text-base leading-relaxed text-white/70 [animation:fadeIn_.6s_.12s_ease-out_both]">{account.tagline}</p>
 
-            <p className="mt-8 text-sm text-white/60">Minimum deposit</p>
-            <p
-              className={`font-display text-6xl leading-none font-bold [animation:fadeIn_.6s_.2s_ease-out_both] sm:text-7xl ${
-                recommended ? "bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent" : "text-white"
-              }`}
-            >
-              {specValue(account.specs, "Minimum Deposits")}
-            </p>
+            <p className="mt-5 text-sm text-white/60">Minimum deposit</p>
+            <RollingAmount
+              value={specValue(account.specs, "Minimum Deposits") ?? ""}
+              className={`font-display text-5xl leading-none font-bold sm:text-6xl ${recommended ? "text-gold-400" : "text-white"}`}
+            />
 
-            <dl className="mt-8 grid grid-cols-3 gap-3">
+            <dl className="mt-5 grid grid-cols-3 gap-3">
               {headline.map(([label, value], i) => (
                 <div
                   key={label}
@@ -193,7 +192,53 @@ export function HomeAccountTabs() {
               ))}
             </dl>
 
-            <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+            {/* Outlined account name along the bottom-left, sized to the column so long names still fit. */}
+            <svg
+              aria-hidden
+              className="pointer-events-none mt-auto hidden h-[0.8em] w-full shrink-0 overflow-visible pt-0 select-none lg:block"
+              style={{ fontSize: `min(7rem, ${(100 / (0.66 * account.name.length)).toFixed(1)}cqw)` }}
+            >
+              <defs>
+                <linearGradient id={strokeId} x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor={recommended ? "rgb(253 206 42 / 0.22)" : "rgb(176 136 238 / 0.18)"} />
+                  <stop offset="0.4" stopColor={recommended ? "rgb(253 206 42 / 0.35)" : "rgb(133 71 194 / 0.6)"} />
+                  <stop offset="0.5" stopColor={recommended ? "#fee48a" : "#fdce2a"} />
+                  <stop offset="0.6" stopColor={recommended ? "rgb(253 206 42 / 0.35)" : "rgb(133 71 194 / 0.6)"} />
+                  <stop offset="1" stopColor={recommended ? "rgb(253 206 42 / 0.22)" : "rgb(176 136 238 / 0.18)"} />
+                  <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="4s" repeatCount="indefinite" />
+                </linearGradient>
+              </defs>
+              <text
+                x="0"
+                y="0.76em"
+                fill="none"
+                stroke={`url(#${strokeId})`}
+                strokeWidth="2"
+                className="font-display font-extrabold drop-shadow-[0_0_12px_rgb(253_206_42/0.35)]"
+              >
+                {account.name}
+              </text>
+            </svg>
+          </div>
+
+          <div className="flex flex-col border-t border-white/10 lg:border-t-0">
+            <dl className="grid content-start pt-4 sm:grid-cols-2 lg:pt-6">
+              {detailSpecs.map(([label, value], i) => (
+                <div
+                  key={label}
+                  className="animate-pass-in border-b border-white/10 px-7 py-3 transition-colors duration-300 hover:bg-white/[0.04] sm:px-8 sm:odd:border-r sm:last:odd:col-span-2 sm:last:odd:border-r-0"
+                  style={{ animationDelay: `${150 + i * 55}ms` }}
+                >
+                  <dt className="text-[11px] tracking-wide text-white/60 uppercase">{label}</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-white sm:text-[0.95rem]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-auto flex flex-wrap gap-3 px-7 py-6 sm:px-8">
+              <span className="relative inline-flex">
+                {/* Pool of light under the button's bottom edge. */}
+                <span aria-hidden className="pointer-events-none absolute inset-x-3 -bottom-3 h-5 animate-pulse rounded-full bg-gold-300/70 blur-xl motion-reduce:animate-none" />
               <a
                 href={links.register}
                 target="_blank"
@@ -206,6 +251,7 @@ export function HomeAccountTabs() {
                   <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
+              </span>
               <a
                 href={accountPages[account.name] ?? "/forex-trading-accounts/overview"}
                 className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
@@ -214,19 +260,6 @@ export function HomeAccountTabs() {
               </a>
             </div>
           </div>
-
-          <dl className="grid content-start border-t border-white/10 sm:grid-cols-2 lg:border-t-0">
-            {detailSpecs.map(([label, value], i) => (
-              <div
-                key={label}
-                className="animate-pass-in border-b border-white/10 px-7 py-5 transition-colors duration-300 last:border-b-0 hover:bg-white/[0.04] sm:px-8 sm:odd:border-r sm:last:odd:col-span-2 sm:last:odd:border-r-0"
-                style={{ animationDelay: `${150 + i * 55}ms` }}
-              >
-                <dt className="text-xs tracking-wide text-white/60 uppercase">{label}</dt>
-                <dd className="mt-1.5 text-base font-semibold text-white">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </article>
       </div>
     </div>

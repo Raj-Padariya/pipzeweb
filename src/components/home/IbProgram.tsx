@@ -74,7 +74,7 @@ export function IbProgram() {
               </div>
               <p className="relative mt-12 flex items-center gap-4 text-[10px] font-semibold tracking-[0.3em] text-white/45 uppercase">
                 <span aria-hidden className="h-px w-10 bg-white/20" />
-                <span className="hidden sm:inline">Move to tilt ·</span> Tap to flip
+                Tap to flip
                 <span aria-hidden className="h-px w-10 bg-white/20" />
               </p>
             </div>

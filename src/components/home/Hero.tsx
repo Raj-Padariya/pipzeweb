@@ -2,7 +2,7 @@ import Image from "next/image";
 import { links, whyChoose } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroPromoSlider } from "./HeroPromoSlider";
-import { HeroMarketStrip } from "./HeroMarketStrip";
+
 
 const stats = [
   { label: "Currency pairs", value: "120+" },
@@ -68,7 +68,7 @@ export function Hero() {
       </div>
 
       <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:mt-20 lg:px-8">
-        <HeroMarketStrip />
+
 
         <dl className="mt-10 grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
           {stats.map((stat, i) => (

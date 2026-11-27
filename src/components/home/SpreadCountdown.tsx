@@ -76,7 +76,7 @@ export function SpreadCountdown() {
 }
 
 // One digit slot: the new value crashes in from above while the previous one falls out below, clipped to the slot.
-function RollingDigit({ value }: { value: number }) {
+export function RollingDigit({ value }: { value: number }) {
   const [slot, setSlot] = useState({ value, previous: null as number | null, change: 0 });
   if (slot.value !== value) {
     setSlot({ value, previous: slot.value, change: slot.change + 1 });

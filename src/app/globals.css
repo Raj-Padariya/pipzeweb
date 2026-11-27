@@ -63,20 +63,27 @@
   --animate-digit-in: digit-in 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
   --animate-digit-out: digit-out 0.34s cubic-bezier(0.5, 0, 0.75, 0) both;
   --animate-spread-land: spread-land 0.9s ease-out both;
+  --animate-stp-press: stp-press 4s ease-out infinite;
+  --animate-stp-packet: stp-packet 4s ease-in infinite;
+  --animate-stp-hit: stp-hit 4s ease-out infinite;
+  --animate-lp-hit: lp-hit 16s ease-out infinite;
+  --animate-icon-sway: icon-sway 6s ease-in-out infinite;
 
-  /* Spread counter, launch-countdown style: the new digit crashes in from above, the old one falls out below. */
+  /* Launch-countdown digits: the new one crashes in from above, the old one falls out below.
+     No filter: blur here — inside the clipped digit slots Chrome paints a blurred glyph as a solid coloured box. */
   @keyframes digit-in {
-    0% { transform: translateY(-110%) scale(1.35); opacity: 0; filter: blur(6px); }
-    100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+    0% { transform: translateY(-110%) scale(1.35); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
   }
   @keyframes digit-out {
-    0% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
-    100% { transform: translateY(110%) scale(0.7); opacity: 0; filter: blur(4px); }
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(110%) scale(0.7); opacity: 0; }
   }
+  /* drop-shadow on the wrapper, not text-shadow: each digit slot clips its own overflow, which cut the glow into boxes. */
   @keyframes spread-land {
-    0% { transform: scale(1); text-shadow: 0 0 0 rgb(253 206 42 / 0); }
-    30% { transform: scale(1.14); text-shadow: 0 0 28px rgb(253 206 42 / 0.9); }
-    100% { transform: scale(1); text-shadow: 0 0 14px rgb(253 206 42 / 0.35); }
+    0% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(253 206 42 / 0)); }
+    30% { transform: scale(1.14); filter: drop-shadow(0 0 18px rgb(253 206 42 / 0.9)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 10px rgb(253 206 42 / 0.35)); }
   }
 
   /* IB gold card: slow float, a light sheen every 9s, and gold dust rising through the spotlight. */
@@ -120,6 +127,33 @@
   @keyframes card-hit {
     0% { opacity: 1; }
     30%, 100% { opacity: 0; }
+  }
+  /* STP order routing, one 4s cycle: BUY is pressed, a packet drops into the STP node, the node lights,
+     then one liquidity provider fills it (lp-hit runs 16s with a 4s delay per provider, so they take turns). */
+  /* Market illustration turns gently in 3D, as if floating on its sphere. */
+  @keyframes icon-sway {
+    0%, 100% { transform: rotateY(-18deg) rotateX(8deg) translateY(0); }
+    50% { transform: rotateY(18deg) rotateX(-4deg) translateY(-6px); }
+  }
+  @keyframes stp-press {
+    0% { opacity: 0.9; }
+    12%, 100% { opacity: 0; }
+  }
+  @keyframes stp-packet {
+    0% { top: 0; opacity: 0; }
+    5% { opacity: 1; }
+    22% { top: 100%; opacity: 1; }
+    25%, 100% { top: 100%; opacity: 0; }
+  }
+  @keyframes stp-hit {
+    0%, 21% { opacity: 0; }
+    25% { opacity: 1; }
+    55%, 100% { opacity: 0; }
+  }
+  @keyframes lp-hit {
+    0%, 6% { opacity: 0; }
+    7.5% { opacity: 1; }
+    17%, 100% { opacity: 0; }
   }
   @keyframes badge-pop {
     0% { transform: scale(1.12); box-shadow: 0 0 26px -2px rgb(253 206 42 / 0.9); }
@@ -251,6 +285,27 @@
 @keyframes platform-shot-in {
   from { opacity: 0; transform: translateY(12px) scale(0.97); }
   to { opacity: 1; transform: none; }
+}
+
+/* Dark sections and footer: a deep purple base lit by soft violet glows (and a faint gold one) so they never read as flat black. */
+.dark-wash {
+  background:
+    radial-gradient(60rem 36rem at 0% 0%, rgb(110 51 176 / 0.42), transparent 65%),
+    radial-gradient(52rem 32rem at 100% 100%, rgb(133 71 194 / 0.32), transparent 65%),
+    radial-gradient(36rem 22rem at 85% 8%, rgb(253 206 42 / 0.07), transparent 60%),
+    linear-gradient(180deg, #200e3b, #180a2e);
+}
+
+/* Vertical logo columns (Liquidity Providers): content is doubled, so -50% loops seamlessly. */
+@keyframes marquee-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+/* Liquidity Providers: a gold band (a quarter of the wall's height) scans from above the wall to below it. */
+@keyframes lp-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(400%); }
 }
 
 :root {

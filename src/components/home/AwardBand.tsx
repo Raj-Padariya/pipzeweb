@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -22,94 +22,91 @@ const stats = [
   { value: "99.9", accent: "%", label: "Client satisfaction" },
 ];
 
-function Arrow({ dir }: { dir: "left" | "right" }) {
-  return (
-    <svg aria-hidden viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d={dir === "left" ? "M12 5 7 10l5 5" : "m8 5 5 5-5 5"} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const CYCLE_MS = 2800;
 
 export function AwardBand() {
   const [active, setActive] = useState(0);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Cards take turns lighting up until the visitor picks one.
+  const [autoplay, setAutoplay] = useState(true);
 
-  const select = (index: number) => {
-    const next = (index + awards.length) % awards.length;
-    setActive(next);
-    cardRefs.current[next]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (!autoplay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % awards.length), CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [autoplay]);
 
   return (
-    <Section tone="dark" glow="center">
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading
-          label="Award-winning broker"
-          title={
-            <>
-              Awarded For <span>Fastest Withdrawals Processing</span> in forex trading market easy deposit, instant access!
-            </>
-          }
-          text="No delays, no confusion. Simple, straightforward, and quickest deposits & withdrawals. Fund your trading account with a click via wire transfer or credit card."
-        />
-        <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label="Previous award"
-            onClick={() => select(active - 1)}
-            className="grid size-12 place-items-center rounded-full border border-white/20 text-ink transition hover:border-gold-400 hover:text-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-          >
-            <Arrow dir="left" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next award"
-            onClick={() => select(active + 1)}
-            className="grid size-12 place-items-center rounded-full bg-gold-400 text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-          >
-            <Arrow dir="right" />
-          </button>
-        </div>
-      </div>
+    <Section tone="light">
+      <SectionHeading
+        label="Award-winning broker"
+        title={
+          <>
+            Awarded For <span>Fastest Withdrawals Processing</span> in forex trading market easy deposit, instant access!
+          </>
+        }
+        text="No delays, no confusion. Simple, straightforward, and quickest deposits & withdrawals. Fund your trading account with a click via wire transfer or credit card."
+      />
 
       <Reveal delay={120}>
-        <div className="no-scrollbar -mx-4 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {awards.map(({ src, name }, i) => {
             const selected = i === active;
             return (
               <button
                 key={src}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
                 type="button"
                 aria-pressed={selected}
                 aria-label={`Withdraw with ${name}`}
-                onClick={() => select(i)}
-                className={`flex w-64 shrink-0 snap-center flex-col items-center rounded-[1.75rem] p-6 text-center transition duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 lg:w-auto ${
+                onClick={() => {
+                  setAutoplay(false);
+                  setActive(i);
+                }}
+                className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl border bg-white p-3 text-left transition duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:gap-4 sm:p-4 ${
                   selected
-                    ? "bg-gradient-to-b from-brand-700 to-brand-900 ring-2 ring-gold-400 lg:-translate-y-2"
-                    : "border border-white/10 bg-white/[0.04] hover:border-white/25"
+                    ? "-translate-y-1 border-gold-400 shadow-[0_18px_40px_-22px_rgb(95_37_158/0.55)]"
+                    : "border-line hover:border-brand-700/30"
                 }`}
               >
-                <span className="grid h-44 w-full place-items-center">
-                  <Image src={src} alt="" width={160} height={160} className={`h-auto max-h-40 w-auto max-w-36 object-contain transition duration-500 ${selected ? "scale-105" : "opacity-70"}`} />
+                {/* Progress bar along the bottom while this card is the highlighted one. */}
+                {selected && autoplay && (
+                  <span
+                    aria-hidden
+                    key={active}
+                    className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gold-400 motion-reduce:hidden"
+                    style={{ animation: `row-progress ${CYCLE_MS}ms linear both` }}
+                  />
+                )}
+                <span
+                  className={`relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl transition duration-500 sm:size-14 ${
+                    selected ? "bg-gradient-to-br from-brand-600 to-brand-900" : "bg-brand-950/90"
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className={`absolute inset-y-0 -left-full w-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-[left] duration-700 ${selected ? "left-full" : ""}`}
+                  />
+                  <Image src={src} alt="" width={56} height={56} className={`relative h-auto max-h-8 w-auto max-w-10 object-contain transition duration-500 sm:max-h-9 sm:max-w-12 ${selected ? "scale-110" : "opacity-80"}`} />
                 </span>
-                <span className={`mt-4 text-xs font-bold tracking-[0.18em] uppercase ${selected ? "text-gold-400" : "text-muted"}`}>Fast withdrawals via</span>
-                <span className="mt-1 font-display text-lg font-bold text-ink">{name}</span>
+                <span className="min-w-0">
+                  <span className={`block text-[10px] font-bold tracking-[0.16em] uppercase ${selected ? "text-brand-700" : "text-muted"}`}>Fast withdrawals via</span>
+                  <span className="mt-0.5 block font-display text-sm font-bold text-ink sm:text-base">{name}</span>
+                </span>
               </button>
             );
           })}
         </div>
       </Reveal>
 
-      <dl className="mt-14 grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
+      <dl className="mt-10 grid grid-cols-2 rounded-2xl border border-line bg-surface-muted lg:grid-cols-4">
         {stats.map((stat, i) => (
-          <div key={stat.label} className={`flex flex-col-reverse py-8 pr-4 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-8" : ""} ${i % 2 === 1 ? "max-lg:border-l max-lg:border-white/10 max-lg:pl-4" : ""}`}>
-            <dt className="mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">{stat.label}</dt>
-            <dd className="font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+          <div
+            key={stat.label}
+            className={`flex flex-col-reverse justify-end px-5 py-6 sm:px-6 ${i > 0 ? "lg:border-l lg:border-line" : ""} ${i % 2 === 1 ? "max-lg:border-l max-lg:border-line" : ""} ${i > 1 ? "max-lg:border-t max-lg:border-line" : ""}`}
+          >
+            <dt className="mt-1 max-w-[16rem] text-sm leading-relaxed text-muted">{stat.label}</dt>
+            <dd className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               {stat.value}
-              <span className="text-gold-400">{stat.accent}</span>
+              <span className="text-brand-700">{stat.accent}</span>
             </dd>
           </div>
         ))}

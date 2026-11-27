@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local editor notes and helper scripts; git-excluded, not part of the site.
+    ".tenaxcode/**",
+    ".tenaxcode-worktrees/**",
   ]),
 ]);
 

@@ -61,7 +61,8 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer className="theme-dark relative overflow-hidden bg-brand-950 text-ink">
+    <footer className="theme-dark relative isolate overflow-hidden bg-brand-950 text-ink">
+      <div aria-hidden className="dark-wash absolute inset-0 -z-10" />
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         {/* Logo + tagline row */}
         <div className="mb-12 flex flex-col gap-6 border-b border-line pb-10 lg:flex-row lg:items-center lg:justify-between">

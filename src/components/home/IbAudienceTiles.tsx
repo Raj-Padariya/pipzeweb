@@ -1,6 +1,7 @@
 "use client";
 
 import type { PointerEvent, ReactNode } from "react";
+import { IconMedal } from "@/components/ui/IconMedal";
 
 type PartnerKind = "person" | "chart" | "building" | "tools";
 
@@ -93,16 +94,11 @@ export function IbAudienceTiles() {
           />
 
           <div className="flex items-start justify-between">
-            <span className="relative grid size-14 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_28%,rgb(255_220_130/0.2),rgb(253_206_42/0.04)_55%,transparent_75%)] bg-[#110f17] text-gold-300 shadow-[inset_0_0_0_1px_rgb(253_206_42/0.35),0_0_24px_-6px_rgb(253_206_42/0.45)] transition duration-500 group-hover:-translate-y-[3px] group-hover:shadow-[inset_0_0_0_1px_rgb(253_206_42/0.7),0_0_34px_rgb(253_206_42/0.28),0_14px_34px_rgb(0_0_0/0.45)]">
-              {/* A bright arc orbits the medal rim; brighter on hover. */}
-              <span
-                aria-hidden
-                className="absolute -inset-[5px] animate-[hero-orbit_6s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,rgb(255_233_179/0.95)_330deg,transparent_360deg)] opacity-55 transition-opacity duration-500 [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1px))] group-hover:opacity-100 motion-reduce:animate-none"
-              />
+            <IconMedal>
               <svg aria-hidden viewBox="0 0 24 24" className={`size-6 motion-reduce:animate-none ${iconMotion[tile.kind]}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d={iconPaths[tile.kind]} />
               </svg>
-            </span>
+            </IconMedal>
             <span className="text-xs font-semibold tracking-[0.2em] text-gold-400/70">{String(i + 1).padStart(2, "0")}</span>
           </div>
 

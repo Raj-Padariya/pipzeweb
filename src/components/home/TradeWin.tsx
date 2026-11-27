@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { links, prizes } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { CountUp } from "@/components/ui/CountUp";
@@ -15,61 +15,126 @@ const stats = [
   { value: 60, prefix: "", suffix: "d", label: "Voucher validity" },
 ];
 
-// Rewards: the chosen prize on a purple card, all prizes in a list beside it.
+const CYCLE_MS = 3600;
+
+// Sparkles around the prize: position (percent of the stage) and twinkle offset.
+const sparkles = [
+  { x: 6, y: 14, size: 14, delay: 0 },
+  { x: 88, y: 8, size: 18, delay: 0.8 },
+  { x: 94, y: 70, size: 12, delay: 1.6 },
+  { x: 2, y: 78, size: 16, delay: 2.2 },
+];
+
+function Sparkle({ size }: { size: number }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+      <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+    </svg>
+  );
+}
+
+// Rewards as a golden ticket: the chosen prize on the ticket, every prize in a row beneath it. The row plays on its own
+// until the visitor picks a prize.
 function RewardPicker() {
   const [active, setActive] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
   const prize = prizes[active];
+
+  useEffect(() => {
+    if (!autoplay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % prizes.length), CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [autoplay]);
+
+  const pick = (index: number) => {
+    setAutoplay(false);
+    setActive(index);
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
     const target = (active + step + prizes.length) % prizes.length;
-    setActive(target);
+    pick(target);
     document.getElementById(`reward-tab-${target}`)?.focus();
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
-      <div
-        id="reward-stage"
-        role="tabpanel"
-        aria-labelledby={`reward-tab-${active}`}
-        className="on-brand flex flex-col rounded-[2rem] bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 p-6 ring-1 ring-gold-400/30 sm:p-8 lg:col-span-7"
-      >
-        <div className="flex items-center justify-between gap-3">
-          <span className="eyebrow">
-            Reward {active + 1} of {prizes.length}
+    <div>
+      {/* Drop shadow sits on the wrapper so the ticket's notch mask does not clip it. */}
+      <div className="[filter:drop-shadow(0_30px_50px_rgb(253_206_42/0.22))]">
+        <div
+          id="reward-stage"
+          role="tabpanel"
+          aria-labelledby={`reward-tab-${active}`}
+          className="relative isolate grid overflow-hidden rounded-[1.75rem] bg-[linear-gradient(115deg,#f6d466_0%,#fdce2a_28%,#d6a321_52%,#fde38a_74%,#e0ac22_100%)] text-brand-950 sm:grid-cols-[9rem_1fr] sm:[mask-composite:intersect] sm:[mask-image:radial-gradient(circle_at_9rem_0,transparent_16px,#000_17px),radial-gradient(circle_at_9rem_100%,transparent_16px,#000_17px)]"
+        >
+          {/* Foil sheen sweeping across the ticket. */}
+          <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <span className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/45 to-transparent motion-reduce:hidden" />
           </span>
-          <span className="text-sm font-semibold text-gold-400">Trade &amp; Win</span>
-        </div>
-        <div key={prize.label} className="mt-6 grid animate-pass-in items-center gap-6 sm:grid-cols-[auto_1fr] motion-reduce:animate-none">
-          <Image
-            src={prize.image}
-            alt={prize.label}
-            width={420}
-            height={420}
-            className="aspect-square w-full max-w-[16rem] rounded-[1.5rem] bg-white object-cover"
-          />
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-white/60 uppercase">You can win</p>
-            <p className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">{prize.label}</p>
+          <span aria-hidden className="absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.07)_0_2px,transparent_2px_14px)]" />
+
+          {/* Stub */}
+          <div className="flex items-center justify-between gap-4 border-b-2 border-dashed border-brand-950/25 p-5 sm:flex-col sm:items-start sm:border-r-2 sm:border-b-0 sm:p-6">
+            <div>
+              <p className="text-[10px] font-extrabold tracking-[0.22em] uppercase">Trade &amp; Win</p>
+              <p className="mt-1 font-display text-4xl leading-none font-black tabular-nums">
+                {String(active + 1).padStart(2, "0")}
+                <span className="text-lg text-brand-950/50">/{String(prizes.length).padStart(2, "0")}</span>
+              </p>
+              <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-brand-950/60 uppercase">Reward</p>
+            </div>
+            <span aria-hidden className="h-10 w-24 bg-[repeating-linear-gradient(90deg,#1a0c33_0_2px,transparent_2px_4px,#1a0c33_4px_5px,transparent_5px_8px,#1a0c33_8px_11px,transparent_11px_13px)] opacity-75 sm:h-12 sm:w-full" />
+          </div>
+
+          {/* Prize */}
+          <div className="grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[auto_1fr]">
+            <div className="relative mx-auto grid size-56 place-items-center sm:size-60">
+              <span
+                aria-hidden
+                className="absolute inset-0 animate-[hero-orbit_28s_linear_infinite] rounded-full bg-[repeating-conic-gradient(from_0deg,rgb(255_255_255/0.55)_0deg_7deg,transparent_7deg_18deg)] [mask-image:radial-gradient(circle,#000_25%,transparent_70%)] motion-reduce:animate-none"
+              />
+              <span aria-hidden className="absolute inset-[18%] rounded-full bg-white/50 blur-2xl" />
+              {sparkles.map((s) => (
+                <span key={`${s.x}-${s.y}`} aria-hidden className="absolute animate-twinkle text-white motion-reduce:animate-none" style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.delay}s` }}>
+                  <Sparkle size={s.size} />
+                </span>
+              ))}
+              <div key={prize.label} className="relative animate-pass-in motion-reduce:animate-none">
+                <Image
+                  src={prize.image}
+                  alt={prize.label}
+                  width={420}
+                  height={420}
+                  className="aspect-square w-40 -rotate-3 animate-float rounded-[1.25rem] bg-white object-cover shadow-[0_24px_40px_-16px_rgb(26_12_51/0.7)] ring-4 ring-white motion-reduce:animate-none sm:w-44"
+                />
+              </div>
+            </div>
+
+            <div key={`text-${prize.label}`} className="animate-pass-in text-center motion-reduce:animate-none md:text-left">
+              <p className="inline-flex items-center gap-2 rounded-full bg-brand-950 px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-gold-400 uppercase">
+                <span className="size-1.5 animate-pulse rounded-full bg-gold-400" />
+                You can win
+              </p>
+              <p className="mt-3 font-display text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">{prize.label}</p>
+              <dl className="mt-6 grid grid-cols-3 gap-2">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="flex flex-col-reverse rounded-xl bg-brand-950/90 px-2 py-3 text-center sm:px-3">
+                    <dt className="mt-1 text-[11px] leading-tight text-white/70">{stat.label}</dt>
+                    <dd>
+                      <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} className="block font-display text-xl font-bold text-gold-400 sm:text-2xl" />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
-        {/* Indicative-figure strip */}
-        <dl className="mt-8 grid grid-cols-3 divide-x divide-white/12 rounded-2xl bg-brand-950/50 py-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse px-3 text-center sm:px-4">
-              <dt className="mt-1 text-xs text-white/70">{stat.label}</dt>
-              <dd>
-                <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} className="block font-display text-2xl font-bold text-gold-400 sm:text-3xl" />
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
-      <div role="tablist" aria-label="Trade & Win rewards" aria-orientation="vertical" onKeyDown={onKeyDown} className="grid grid-cols-1 gap-1 self-start rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-2 lg:col-span-5">
+      <div role="tablist" aria-label="Trade & Win rewards" onKeyDown={onKeyDown} className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
         {prizes.map((item, i) => {
           const selected = i === active;
           return (
@@ -81,18 +146,16 @@ function RewardPicker() {
               aria-selected={selected}
               aria-controls="reward-stage"
               tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`flex items-center gap-4 rounded-2xl p-2.5 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
-                selected ? "bg-white/10 ring-1 ring-gold-400/40" : "hover:bg-white/[0.06]"
+              onClick={() => pick(i)}
+              className={`relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl border p-2.5 text-center transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 sm:flex-row sm:text-left ${
+                selected ? "-translate-y-1 border-gold-400 bg-gold-400/10" : "border-white/10 bg-white/[0.04] hover:border-white/25"
               }`}
             >
-              <Image src={item.image} alt="" width={96} height={96} className="size-12 shrink-0 rounded-xl object-cover" />
-              <span className={`min-w-0 text-sm font-semibold sm:text-base ${selected ? "text-ink" : "text-muted"}`}>{item.label}</span>
-              <span aria-hidden className={`ml-auto grid size-7 shrink-0 place-items-center rounded-full ${selected ? "bg-gold-400 text-brand-950" : "text-brand-700"}`}>
-                <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 3.5 10.5 8 6 12.5" />
-                </svg>
-              </span>
+              {selected && autoplay && (
+                <span key={active} aria-hidden className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gold-400 motion-reduce:hidden" style={{ animation: `row-progress ${CYCLE_MS}ms linear both` }} />
+              )}
+              <Image src={item.image} alt="" width={96} height={96} className={`size-11 shrink-0 rounded-xl object-cover transition ${selected ? "ring-2 ring-gold-400" : "opacity-75"}`} />
+              <span className={`min-w-0 text-xs leading-tight font-semibold sm:text-sm ${selected ? "text-white" : "text-white/65"}`}>{item.label}</span>
             </button>
           );
         })}
