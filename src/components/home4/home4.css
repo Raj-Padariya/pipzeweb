@@ -1,0 +1,154 @@
+/* Home v4: light card layout with highlighted words, toggle pills and notched cards. */
+
+.h4-mark {
+  background-image: linear-gradient(var(--color-gold-400), var(--color-gold-400));
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: h4-mark 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--h4-delay, 0.3s) forwards;
+}
+@keyframes h4-mark {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@supports (animation-timeline: view()) {
+  .h4-mark-view {
+    animation-delay: 0s;
+    animation-timeline: view();
+    animation-range: entry 30% cover 40%;
+  }
+}
+
+.h4-knob {
+  animation: h4-knob 3.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes h4-knob {
+  0%,
+  38% {
+    transform: translateX(0);
+  }
+  50%,
+  88% {
+    transform: translateX(var(--h4-travel, 0.85em));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.h4-float {
+  animation: h4-float 6s ease-in-out infinite;
+}
+@keyframes h4-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.h4-marquee {
+  animation: h4-marquee 38s linear infinite;
+}
+@keyframes h4-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.h4-spin {
+  animation: h4-spin 36s linear infinite;
+}
+.h4-spin-rev {
+  animation: h4-spin 36s linear infinite reverse;
+}
+@keyframes h4-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.h4-dot {
+  animation: h4-dot 1.2s ease-in-out infinite;
+}
+@keyframes h4-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.h4-shimmer {
+  background: linear-gradient(90deg, #ece6f5 25%, #f8f5fc 50%, #ece6f5 75%) 0 0 / 200% 100%;
+  animation: h4-shimmer 1.8s linear infinite;
+}
+@keyframes h4-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.h4-ring {
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--h4-to, 0);
+  animation: h4-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+@keyframes h4-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+.h4-progress {
+  transform-origin: left;
+  animation: h4-progress var(--h4-duration, 5.5s) linear both;
+}
+@keyframes h4-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.h4-swap {
+  animation: h4-swap 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes h4-swap {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+.h4-no-scrollbar {
+  scrollbar-width: none;
+}
+.h4-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h4-mark {
+    animation: none;
+    background-size: 100% 100%;
+  }
+  .h4-knob,
+  .h4-float,
+  .h4-marquee,
+  .h4-spin,
+  .h4-spin-rev,
+  .h4-dot,
+  .h4-shimmer,
+  .h4-ring,
+  .h4-progress,
+  .h4-swap {
+    animation: none;
+  }
+}
