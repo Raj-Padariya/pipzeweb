@@ -1,15 +1,13 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { links } from "@/content/site";
-import { ButtonLink } from "@/components/ui/Button";
+
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PlatformScene } from "./PlatformScene";
 
 
-// Products from the copy: forex, indices, commodities, shares, ETFs, bonds.
-const products = ["Forex", "Indices", "Commodities", "Shares", "ETFs", "Bonds"];
+
 
 const countries = ["Latin America", "Thailand", "Philippines", "China", "India", "Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia", "United Arab Emirates", "and beyond"];
 
@@ -49,10 +47,77 @@ const mt5Downloads = [
   { label: "macOS", href: links.mt5Mac },
 ];
 
+const arrowUpRight = (
+  <svg aria-hidden viewBox="0 0 24 24" className="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
+
+type CardTone = "dark" | "light";
+
+type PlatformCardProps = {
+  id: string;
+  tone?: CardTone;
+  image: string;
+  imageAlt: string;
+  className: string;
+  imageBox: string;
+  imageFit?: string;
+  ribbonClass?: string;
+  children: ReactNode;
+};
+
+// Soft 3D-looking ribbons behind the art, the way XM's promo tiles have a sculpted backdrop instead of a flat fill.
+export function Ribbons({ id, tone, className }: { id: string; tone: CardTone; className: string }) {
+  const [from, to] = tone === "dark" ? ["rgb(176 136 238 / 0.5)", "rgb(95 37 158 / 0)"] : ["rgb(255 255 255 / 0.95)", "rgb(212 179 245 / 0)"];
+  const [edgeFrom, edgeTo] = tone === "dark" ? ["rgb(212 179 245 / 0.35)", "rgb(212 179 245 / 0)"] : ["rgb(176 136 238 / 0.35)", "rgb(176 136 238 / 0)"];
+  return (
+    <svg aria-hidden viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none absolute -z-10 [mask-image:linear-gradient(to_right,transparent,black_45%)] ${className}`}>
+      <defs>
+        <linearGradient id={`${id}-fill`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor={to} />
+          <stop offset="0.55" stopColor={from} />
+          <stop offset="1" stopColor={to} />
+        </linearGradient>
+        <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={edgeFrom} />
+          <stop offset="1" stopColor={edgeTo} />
+        </linearGradient>
+      </defs>
+      <g className="blur-[5px]">
+        <path d="M-40 330 C 60 170, 150 330, 250 170 S 400 20, 460 -40" fill="none" stroke={`url(#${id}-fill)`} strokeWidth="90" strokeLinecap="round" />
+        <path d="M60 360 C 150 230, 260 330, 330 200 S 430 110, 470 90" fill="none" stroke={`url(#${id}-fill)`} strokeWidth="46" strokeLinecap="round" opacity="0.7" />
+      </g>
+      <path d="M-40 300 C 60 140, 150 300, 250 140 S 400 -10, 460 -70" fill="none" stroke={`url(#${id}-edge)`} strokeWidth="2" />
+    </svg>
+  );
+}
+
+// Promo tile: bold copy on the left, a large cut-out that bleeds off the card edge on the right over sculpted ribbons (on phones the art drops below the copy).
+function PlatformCard({ id, tone = "dark", image, imageAlt, className, imageBox, imageFit = "object-center", ribbonClass = "inset-0 h-full w-full", children }: PlatformCardProps) {
+  const toneClass = tone === "dark" ? "text-white shadow-[0_24px_60px_-28px_rgb(61_23_102/0.55)]" : "text-brand-900 ring-1 ring-brand-300/40";
+  return (
+    <article className={`relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] sm:min-h-[19rem] ${toneClass} ${className}`}>
+      <Ribbons id={id} tone={tone} className={ribbonClass} />
+      <div className="relative z-10 flex flex-1 flex-col p-7 sm:max-w-[56%] sm:p-8">{children}</div>
+      <div className={`relative mx-7 h-60 sm:absolute sm:m-0 sm:h-auto ${imageBox}`}>
+        <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 90vw" className={`object-contain drop-shadow-[0_22px_32px_rgb(20_6_40/0.35)] ${imageFit}`} />
+      </div>
+    </article>
+  );
+}
+
+const cardTitle = "font-display text-[2rem] leading-tight font-bold tracking-tight";
+const cardText = "mt-3 text-[0.95rem] leading-relaxed font-medium text-white/85";
+const linkBase = "group/link inline-flex w-fit items-center gap-2 font-semibold text-white transition hover:text-gold-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400";
+const cardLink = `${linkBase} mt-auto pt-7`;
+const lightLink = "group/link inline-flex w-fit items-center gap-2 font-semibold text-brand-700 transition hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500";
+
 export function Platforms() {
   return (
-    <Section tone="dark" glow="top">
+    <Section tone="muted">
       <SectionHeading
+        align="center"
         label="Trading Platforms"
         eyebrow="Best Forex Broker, Trusted Globally"
         title={
@@ -63,195 +128,121 @@ export function Platforms() {
         text="For a truly world-class trading experience"
       />
 
-      <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
-        {/* Device stage: a lighter card with a spotlight falling on the drawn platform scene, so it pops against the dark section. */}
+      <div className="mt-12 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         <Reveal className="h-full">
-          <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(180deg,#2e1a4d_0%,#1f1236_60%,#170d29_100%)] p-7 sm:p-9">
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(30rem_18rem_at_50%_0%,rgb(176_136_238/0.35),transparent_70%),radial-gradient(28rem_12rem_at_50%_92%,rgb(253_206_42/0.14),transparent_70%)]" />
-            <div aria-hidden className="absolute top-0 left-1/2 -z-10 h-full w-[80%] -translate-x-1/2 bg-[linear-gradient(180deg,rgb(255_255_255/0.1),transparent_75%)] [clip-path:polygon(38%_0,62%_0,100%_100%,0_100%)]" />
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-white/60 uppercase">PipPro · MetaTrader 5 · Web Trader</p>
-            <h3 className="mt-2 max-w-sm font-display text-2xl leading-snug font-bold text-white sm:text-[1.7rem]">
-              The industry-standard platforms, connected to Pipze.
-            </h3>
-            <div className="relative -mx-4 mt-auto pt-8 sm:-mx-6">
-              <PlatformScene className="h-auto w-full" />
-            </div>
-          </div>
+          <PlatformCard
+            id="pf-pippro"
+            image="/images/home/platforms/pippro-man.png"
+            imageAlt="Smiling trader pointing at his phone"
+            imageBox="sm:top-5 sm:right-6 sm:-bottom-24 sm:w-[44%]"
+            imageFit="object-top"
+            className="bg-[linear-gradient(120deg,#2a0f50_0%,#3d1766_45%,#5f259e_100%)]"
+          >
+            <h3 className={cardTitle}>PipPro App</h3>
+            <p className={cardText}>Get full access to Pipze trading on mobile. PipPro is live on Google Play, so you can trade CFDs wherever you are.</p>
+            <a
+              href={links.pipproApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get PipPro on Google Play"
+              className="mt-5 inline-flex w-fit rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+            >
+              <Image src="/images/platform/mt5-broker/google-play.png" alt="" width={162} height={48} className="h-10 w-auto" />
+            </a>
+            <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className={cardLink}>
+              Get the App {arrowUpRight}
+            </a>
+          </PlatformCard>
         </Reveal>
 
-        <div className="flex flex-col gap-5">
-          {/* PipPro is Pipze's own app, so it leads: a gold light runs round its border and its icon sits in an orbit. */}
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[1.5rem] p-px shadow-[0_30px_70px_-40px_rgb(253_206_42/0.7)]">
-              <div aria-hidden className="absolute inset-0 bg-gold-400/25" />
-              <div
-                aria-hidden
-                className="absolute top-1/2 left-1/2 -mt-[40rem] -ml-[40rem] size-[80rem] animate-[hero-orbit_6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,rgb(253_206_42/1)_60deg,transparent_120deg,transparent_180deg,rgb(133_71_194/0.9)_240deg,transparent_300deg)] motion-reduce:animate-none"
-              />
-
-              <article className="relative isolate overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#170d26] p-6 sm:p-7">
-                <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(22rem_14rem_at_0%_0%,rgb(253_206_42/0.16),transparent_70%),radial-gradient(24rem_16rem_at_100%_100%,rgb(95_37_158/0.6),transparent_70%)]" />
-                <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-                  <span className="absolute inset-y-0 left-0 w-1/4 animate-reel-glint bg-gradient-to-r from-transparent via-gold-300/10 to-transparent motion-reduce:hidden" />
-                </div>
-
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-4">
-                    <span className="relative grid size-16 shrink-0 place-items-center">
-                      <span aria-hidden className="absolute inset-0 animate-pulse rounded-2xl bg-gold-400/35 blur-xl motion-reduce:animate-none" />
-                      {/* Dashed orbit with a gold satellite circling the icon. */}
-                      <span aria-hidden className="absolute -inset-3 animate-[spin_9s_linear_infinite] rounded-full border border-dashed border-gold-400/45 motion-reduce:animate-none">
-                        <span className="absolute top-0 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-400 shadow-[0_0_10px_2px_rgb(253_206_42/0.8)]" />
-                      </span>
-                      <Image
-                        src="/images/pippro-app-icon.svg"
-                        alt="PipPro app icon"
-                        width={64}
-                        height={64}
-                        className="relative size-16 rounded-2xl shadow-[0_12px_30px_-10px_rgb(95_37_158/0.9)] ring-1 ring-white/20"
-                      />
-                    </span>
-                    <div>
-                      <p className="text-[10px] font-bold tracking-[0.18em] text-gold-400 uppercase">Pipze&apos;s own app</p>
-                      <h3 className="font-display text-2xl font-bold">
-                        <span className="animate-text-shine bg-[linear-gradient(100deg,#fff_0%,#fff_35%,#fdce2a_50%,#fff_65%,#fff_100%)] bg-[length:200%_100%] bg-clip-text text-transparent">
-                          PipPro
-                        </span>
-                      </h3>
-                      <p className="text-xs text-white/55">Pipze mobile app</p>
-                    </div>
-                  </div>
-                  <span className="flex items-center gap-1.5 rounded-full bg-up/15 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-up uppercase ring-1 ring-up/30">
-                    <span className="relative flex size-1.5">
-                      <span className="absolute inset-0 animate-ping rounded-full bg-up opacity-75" />
-                      <span className="relative size-1.5 rounded-full bg-up" />
-                    </span>
-                    Live
-                  </span>
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-white/75">PipPro is live on Google Play. Trade CFDs with ease on mobile, wherever you are.</p>
-
+        <Reveal delay={100} className="h-full">
+          <PlatformCard
+            id="pf-mt5"
+            image="/images/home/platforms/mt5-laptop.png"
+            imageAlt="3D laptop showing a candlestick chart"
+            imageBox="sm:top-12 sm:-right-16 sm:-bottom-8 sm:w-[62%]"
+            imageFit="object-left"
+            className="bg-[linear-gradient(135deg,#5f259e_0%,#4a1d80_50%,#2a0f50_100%)]"
+          >
+            <h3 className={cardTitle}>MetaTrader 5</h3>
+            <p className={cardText}>The world&apos;s most advanced multi-asset platform, with Pipze pricing and execution.</p>
+            <div className="mt-auto grid w-fit grid-cols-2 gap-x-5 gap-y-1 pt-6">
+              {mt5Downloads.map((a) => (
                 <a
-                  href={links.pipproApp}
+                  key={a.label}
+                  href={a.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Get PipPro on Google Play"
-                  className="mt-5 inline-flex rounded-xl transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-12px_rgb(253_206_42/0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                  aria-label={`MetaTrader 5 for ${a.label}`}
+                  className="inline-flex min-h-10 items-center gap-1.5 font-semibold text-white transition hover:text-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
                 >
-                  <Image src="/images/platform/mt5-broker/google-play.png" alt="" width={162} height={48} className="h-12 w-auto" />
+                  {osIcons[a.label]}
+                  {a.label}
                 </a>
-              </article>
+              ))}
             </div>
-          </Reveal>
-
-          {/* MetaTrader 5 and Web Trader share one card, half each, split by a divider. */}
-          <Reveal delay={100}>
-            <article className="grid overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] sm:grid-cols-2">
-              <div className="flex flex-col p-5 sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white ring-4 ring-white/10">
-                    <Image src="/images/markets/forex/mt5.png" alt="MetaTrader 5 logo" width={36} height={34} className="h-7 w-auto" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-white">MetaTrader 5</h3>
-                    <p className="text-xs text-white/55">Desktop &amp; mobile</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">The world&apos;s most advanced multi-asset platform, with Pipze pricing and execution.</p>
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
-                  {mt5Downloads.map((a) => (
-                    <a
-                      key={a.label}
-                      href={a.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`MetaTrader 5 for ${a.label}`}
-                      className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm font-semibold text-white transition hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-                    >
-                      {osIcons[a.label]}
-                      {a.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col border-t border-white/10 p-5 sm:border-t-0 sm:border-l sm:p-6">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-900 text-gold-400 ring-4 ring-white/10">
-                    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
-                      <path d="M2.5 8.5h19" />
-                      <path d="M7 17v-4M10.5 17v-6M14 17v-3M17.5 17v-5" strokeWidth="2" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-white">Web Trader</h3>
-                    <p className="text-xs text-white/55">No download needed</p>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-white/70">Trade directly from charts in any modern browser, with no plugins or downloads required.</p>
-                <div className="mt-auto pt-4">
-                  <a
-                    href={links.webTrader}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[calc(5rem+0.5rem)] w-full flex-col items-center justify-center gap-1 rounded-xl bg-gold-400 px-4 text-sm font-semibold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      Launch Web Trader
-                      <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </span>
-                    <span className="text-xs font-medium text-brand-950/70">Opens in your browser</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-
-          {/* CTAs sit in the space left under the platform cards, so they add no height to the section. */}
-          <Reveal delay={300} className="mt-auto flex flex-wrap items-center gap-3 lg:pb-1">
-            <ButtonLink href={links.register} className="rounded-full">
-              Sign up Now
-            </ButtonLink>
-            <ButtonLink href="/forex-trading-platforms/overview" variant="outline" className="rounded-full">
-              Explore platforms
-            </ButtonLink>
-          </Reveal>
-        </div>
+          </PlatformCard>
+        </Reveal>
       </div>
 
-      {/* Copy from the original section: products and countries, with the countries on a slow marquee. */}
-      <Reveal className="mt-5">
-        <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03]">
-          <div className="flex flex-col gap-6 p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-2xl text-sm leading-relaxed text-white/70">
-              One of the world&apos;s leading CFD brokers with over 5+ years of market experience, Pipze best forex trading platform provides traders with access to 1,000+ CFD products, including forex, indices, commodities, shares, ETFs, and even bonds.
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.75fr]">
+        <Reveal className="h-full">
+          <PlatformCard
+            id="pf-web"
+            image="/images/home/platforms/webtrader-tablet.png"
+            imageAlt="Tablet showing a trading dashboard"
+            imageBox="sm:top-[48%] sm:-right-28 sm:-bottom-10 sm:w-[74%]"
+            imageFit="object-left-top"
+            className="bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)]"
+          >
+            <h3 className={cardTitle}>Web Trader</h3>
+            <p className={cardText}>Trade directly from charts in any modern browser, with no plugins or downloads.</p>
+            <a href={links.webTrader} target="_blank" rel="noopener noreferrer" className={cardLink}>
+              Launch Web Trader {arrowUpRight}
+            </a>
+          </PlatformCard>
+        </Reveal>
+
+        <Reveal delay={100} className="h-full">
+          <PlatformCard
+            id="pf-explore"
+            tone="light"
+            image="/images/home/platforms/phone-hand-chart.png"
+            imageAlt="Hand holding a phone showing a trading chart"
+            imageBox="sm:top-8 sm:right-16 sm:-bottom-28 sm:w-[30%]"
+            imageFit="object-top"
+            className="bg-[linear-gradient(120deg,#ffffff_0%,#efe7fa_60%,#e4d6f6_100%)]"
+          >
+            <h3 className={`${cardTitle} text-brand-900`}>Explore all platforms</h3>
+            <p className="mt-3 text-[0.95rem] leading-relaxed font-medium text-brand-900/75">
+              Pipze gives traders access to <strong className="font-bold text-brand-900">1,000+ CFD products</strong>, including forex, indices, commodities, shares, ETFs, and even bonds.
             </p>
-            <div className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
-              {products.map((product) => (
-                <span key={product} className="rounded-full bg-white/[0.08] px-3.5 py-1.5 text-sm font-semibold text-white">
-                  {product}
-                </span>
-              ))}
+            <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-2 pt-7">
+              <a href={links.register} className={lightLink}>
+                Sign up Now {arrowUpRight}
+              </a>
+              <a href="/forex-trading-platforms/overview" className={lightLink}>
+                Explore platforms {arrowUpRight}
+              </a>
             </div>
-          </div>
-          <div className="relative flex overflow-hidden border-t border-white/10 py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <p className="sr-only">Available in {countries.join(", ")}.</p>
-            <div aria-hidden className="flex w-max shrink-0 animate-perk-marquee items-center motion-reduce:animate-none">
-              {[...countries, ...countries].map((country, i) => (
-                <span key={i} className="flex items-center gap-4 px-4 text-xs font-semibold tracking-[0.18em] whitespace-nowrap text-gold-400/85 uppercase">
-                  <span className="size-1.5 rotate-45 bg-gold-400/70" />
-                  {country}
-                </span>
-              ))}
-            </div>
+          </PlatformCard>
+        </Reveal>
+      </div>
+
+      {/* Countries from the original section, on a slow marquee. */}
+      <Reveal className="mt-5">
+        <div className="relative flex overflow-hidden rounded-[1.5rem] border border-brand-300/50 bg-white py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <p className="sr-only">Available in {countries.join(", ")}.</p>
+          <div aria-hidden className="flex w-max shrink-0 animate-perk-marquee items-center motion-reduce:animate-none">
+            {[...countries, ...countries].map((country, i) => (
+              <span key={i} className="flex items-center gap-4 px-4 text-xs font-semibold tracking-[0.18em] whitespace-nowrap text-brand-700 uppercase">
+                <span className="size-1.5 rotate-45 bg-gold-400" />
+                {country}
+              </span>
+            ))}
           </div>
         </div>
       </Reveal>
-
     </Section>
   );
 }

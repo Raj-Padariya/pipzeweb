@@ -56,44 +56,25 @@ function Sparkle({ x, y, size = 1, delay = "0s" }: { x: number; y: number; size?
   );
 }
 
-type CoinProps = { cx: number; cy: number; r: number; tone: "gold" | "purple" | "silver"; symbol: string };
+type CoinProps = { cx: number; cy: number; r: number; tone: "gold" | "purple" | "silver"; symbol?: string; icon?: keyof typeof ICONS };
 
-function Coin({ cx, cy, r, tone, symbol }: CoinProps) {
+function Coin({ cx, cy, r, tone, symbol, icon }: CoinProps) {
   const edge = tone === "gold" ? "#b07d00" : tone === "purple" ? "#2a0f4a" : "#6f6880";
   const ink = tone === "purple" ? "#ffffff" : "#3d1766";
+  const fontSize = (symbol?.length ?? 1) > 1 ? r * 0.7 : r * 0.95;
   return (
     <g>
       <circle cx={cx} cy={cy + r * 0.14} r={r} fill={edge} />
       <circle cx={cx} cy={cy} r={r} fill={`url(#ma-${tone})`} />
       <circle cx={cx} cy={cy} r={r * 0.78} fill="none" stroke={ink} strokeOpacity="0.25" strokeWidth={r * 0.05} />
       <ellipse cx={cx - r * 0.35} cy={cy - r * 0.45} rx={r * 0.28} ry={r * 0.12} fill="#ffffff" opacity="0.35" transform={`rotate(-30 ${cx - r * 0.35} ${cy - r * 0.45})`} />
-      <text x={cx} y={cy + r * 0.04} textAnchor="middle" dominantBaseline="central" fontSize={r * 0.95} fontWeight={800} fill={ink}>
-        {symbol}
-      </text>
-    </g>
-  );
-}
-
-function Bar({ x, y, w, tone, label }: { x: number; y: number; w: number; tone: "gold" | "silver"; label: string }) {
-  const side = tone === "gold" ? "#c48f00" : "#9a93a8";
-  return (
-    <g>
-      <polygon points={`${x + 14},${y} ${x + w - 14},${y} ${x + w},${y + 20} ${x},${y + 20}`} fill={`url(#ma-${tone})`} />
-      <polygon points={`${x},${y + 20} ${x + w},${y + 20} ${x + w},${y + 50} ${x},${y + 50}`} fill={side} />
-      <polygon points={`${x},${y + 20} ${x + w},${y + 20} ${x + w},${y + 24} ${x},${y + 24}`} fill="#ffffff" opacity="0.35" />
-      <text x={x + w / 2} y={y + 37} textAnchor="middle" dominantBaseline="central" fontSize="12" fontWeight={800} fill="#3d1766" letterSpacing="1">
-        {label}
-      </text>
-    </g>
-  );
-}
-
-function Cube({ x, y, s }: { x: number; y: number; s: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <polygon points="0,-20 18,-10 0,0 -18,-10" fill="#b088ee" />
-      <polygon points="-18,-10 0,0 0,22 -18,12" fill="#5f259e" />
-      <polygon points="18,-10 0,0 0,22 18,12" fill="#3d1766" />
+      {icon ? (
+        <path d={ICONS[icon]} transform={`translate(${cx - r * 0.5} ${cy - r * 0.5}) scale(${r / 24})`} fill="none" stroke={ink} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <text x={cx} y={cy + r * 0.04} textAnchor="middle" dominantBaseline="central" fontSize={fontSize} fontWeight={800} fill={ink}>
+          {symbol}
+        </text>
+      )}
     </g>
   );
 }
@@ -106,16 +87,48 @@ function Shadow({ cx = 200, cy = 280, rx = 120 }: { cx?: number; cy?: number; rx
   return <ellipse cx={cx} cy={cy} rx={rx} ry="12" fill="#000000" opacity="0.45" />;
 }
 
-function ForexScene() {
+// 24x24 stroke icons stamped on the coins.
+const ICONS = {
+  bars: "M4 20h16M7 16v-4M12 16V8M17 16V5",
+  trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
+  flame: "M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z",
+  drop: "M12 3C9 8 6 11 6 14.5a6 6 0 0 0 12 0C18 11 15 8 12 3z",
+  bolt: "M13 2L5 14h6l-1 8 8-12h-6z",
+  hourglass: "M7 3h10M7 21h10M8 3c0 4 4 6 4 9s-4 5-4 9M16 3c0 4-4 6-4 9s4 5 4 9",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 3",
+};
+
+type Token = { tone: CoinProps["tone"]; symbol?: string; icon?: keyof typeof ICONS };
+
+function Floating({ children, dy, dur, begin = "0s" }: { children: ReactNode; dy: number; dur: string; begin?: string }) {
+  return (
+    <g>
+      <animateTransform attributeName="transform" type="translate" values={`0 0;0 ${dy};0 0`} dur={dur} begin={begin} repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" />
+      {children}
+    </g>
+  );
+}
+
+// Every market shares the forex composition: two big coins, two satellites, swap arrows and a dashed orbit.
+function CoinScene({ back, front, top, bottom }: { back: Token; front: Token; top: Token; bottom: Token }) {
   return (
     <>
       <Glow />
-      <ellipse cx="200" cy="175" rx="175" ry="58" fill="none" stroke="#fdce2a" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="4 8" transform="rotate(-12 200 175)" />
+      <ellipse cx="200" cy="175" rx="175" ry="58" fill="none" stroke="#fdce2a" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="4 8" transform="rotate(-12 200 175)" className="animate-flow-dash motion-reduce:animate-none" />
       <Shadow cy={275} rx={110} />
-      <Coin cx={155} cy={178} r={68} tone="purple" symbol="€" />
-      <Coin cx={245} cy={138} r={62} tone="gold" symbol="$" />
-      <Coin cx={82} cy={82} r={26} tone="silver" symbol="£" />
-      <Coin cx={335} cy={248} r={24} tone="gold" symbol="¥" />
+      <Floating dy={-5} dur="5s">
+        <Coin cx={155} cy={178} r={68} {...back} />
+      </Floating>
+      <Floating dy={-8} dur="4.2s" begin="0.6s">
+        <Coin cx={245} cy={138} r={62} {...front} />
+      </Floating>
+      <Floating dy={-10} dur="3.6s" begin="1.1s">
+        <Coin cx={82} cy={82} r={26} {...top} />
+      </Floating>
+      <Floating dy={-9} dur="3.9s" begin="0.3s">
+        <Coin cx={335} cy={248} r={24} {...bottom} />
+      </Floating>
       <path d="M300 52 A 70 70 0 0 1 350 118" fill="none" stroke="#fdce2a" strokeWidth="5" strokeLinecap="round" />
       <path d="M338 104 l12 16 l8 -18" fill="none" stroke="#fdce2a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M100 262 A 70 70 0 0 1 52 196" fill="none" stroke="#b088ee" strokeWidth="5" strokeLinecap="round" />
@@ -127,162 +140,20 @@ function ForexScene() {
   );
 }
 
-function IndicesScene() {
-  const candles: [number, number, number, boolean][] = [
-    [78, 196, 34, true], [108, 186, 26, false], [138, 172, 38, true], [168, 160, 30, true],
-    [198, 168, 22, false], [228, 140, 40, true], [258, 128, 30, true], [288, 104, 42, true],
-  ];
-  return (
-    <>
-      <Glow />
-      <Shadow cy={292} rx={140} />
-      <rect x="40" y="44" width="320" height="236" rx="24" fill="#ffffff" fillOpacity="0.07" stroke="#ffffff" strokeOpacity="0.18" />
-      {["#fb7185", "#fdce2a", "#34d399"].map((color, i) => (
-        <circle key={color} cx={66 + i * 16} cy="70" r="5" fill={color} fillOpacity="0.85" />
-      ))}
-      <rect x="124" y="64" width="90" height="12" rx="6" fill="#ffffff" fillOpacity="0.1" />
-      {[110, 150, 190, 230].map((y) => (
-        <line key={y} x1="60" x2="340" y1={y} y2={y} stroke="#ffffff" strokeOpacity="0.07" />
-      ))}
-      <path d="M60 236 L90 220 L120 226 L150 200 L180 192 L210 198 L240 166 L270 156 L300 128 L340 112 L340 262 L60 262 Z" fill="url(#ma-area)" />
-      {candles.map(([x, y, h, up]) => (
-        <g key={x}>
-          <line x1={x} x2={x} y1={y - 10} y2={y + h + 10} stroke={up ? "#34d399" : "#fb7185"} strokeWidth="2" />
-          <rect x={x - 7} y={y} width="14" height={h} rx="3" fill={up ? "#34d399" : "#fb7185"} />
-        </g>
-      ))}
-      <path d="M60 236 L90 220 L120 226 L150 200 L180 192 L210 198 L240 166 L270 156 L300 128 L340 112" fill="none" stroke="#fdce2a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="340" cy="112" r="14" fill="#fdce2a" fillOpacity="0.25" className="animate-twinkle [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none" />
-      <circle cx="340" cy="112" r="6" fill="#fdce2a" />
-      <g transform="translate(318 54)">
-        <circle r="22" cx="22" cy="22" fill="url(#ma-gold)" />
-        <path d="M22 32 V12 M14 20 l8 -8 l8 8" fill="none" stroke="#3d1766" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-    </>
-  );
-}
-
-function MetalsScene() {
-  return (
-    <>
-      <Glow />
-      <Shadow cy={262} rx={165} />
-      <Bar x={52} y={200} w={110} tone="gold" label="XAU 999.9" />
-      <Bar x={168} y={200} w={110} tone="gold" label="XAU 999.9" />
-      <Bar x={284} y={200} w={96} tone="silver" label="XAG 999.9" />
-      <Bar x={110} y={150} w={110} tone="gold" label="XAU 999.9" />
-      <Bar x={226} y={150} w={110} tone="silver" label="XAG 999.9" />
-      <Bar x={168} y={100} w={110} tone="gold" label="XAU 999.9" />
-      <Sparkle x={150} y={92} />
-      <Sparkle x={300} y={130} size={0.8} delay="1s" />
-      <Sparkle x={70} y={180} size={0.7} delay="2.1s" />
-      <Sparkle x={350} y={180} size={0.6} delay="0.6s" />
-    </>
-  );
-}
-
-function EnergiesScene() {
-  const flame = "M0 -62 C 18 -32 46 -10 46 22 C 46 48 26 64 0 64 C -26 64 -46 48 -46 22 C -46 0 -30 -16 -20 -26 C -18 -6 -8 4 2 4 C -2 -20 -10 -40 0 -62 Z";
-  return (
-    <>
-      <Glow />
-      <Shadow cx={190} cy={282} rx={130} />
-      <rect x="90" y="88" width="150" height="176" fill="url(#ma-barrel)" />
-      <ellipse cx="165" cy="264" rx="75" ry="18" fill="url(#ma-barrel)" />
-      <path d="M90 140 A 75 18 0 0 0 240 140" fill="none" stroke="#1b0930" strokeWidth="5" />
-      <path d="M90 214 A 75 18 0 0 0 240 214" fill="none" stroke="#1b0930" strokeWidth="5" />
-      <ellipse cx="165" cy="88" rx="75" ry="18" fill="#b088ee" />
-      <ellipse cx="165" cy="88" rx="62" ry="13" fill="#5f259e" />
-      <ellipse cx="195" cy="86" rx="11" ry="5" fill="#d4b3f5" />
-      <rect x="128" y="158" width="74" height="38" rx="10" fill="#140822" fillOpacity="0.6" />
-      <text x="165" y="177" textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight={800} fill="#fdce2a" letterSpacing="2">OIL</text>
-      <g transform="translate(300 196)">
-        <path d={flame} fill="url(#ma-gold)" />
-        <path d={flame} transform="translate(0 22) scale(0.55)" fill="#fff3c4" />
-      </g>
-      <g transform="translate(300 74)">
-        <path d="M0 -38 C 13 -17 26 -2 26 13 A 26 26 0 0 1 -26 13 C -26 -2 -13 -17 0 -38 Z" fill="url(#ma-purple)" />
-        <ellipse cx="-9" cy="10" rx="5" ry="9" fill="#ffffff" opacity="0.45" />
-      </g>
-      <Sparkle x={360} y={150} size={0.7} delay="0.8s" />
-      <Sparkle x={60} y={70} delay="1.6s" />
-    </>
-  );
-}
-
-function FuturesScene() {
-  const points: [number, number][] = [[70, 250], [140, 224], [210, 190], [280, 150], [350, 96]];
-  return (
-    <>
-      <Glow />
-      <Shadow cy={290} rx={140} />
-      <g transform="rotate(-6 150 160)">
-        <rect x="52" y="52" width="196" height="214" rx="22" fill="#ffffff" fillOpacity="0.08" stroke="#ffffff" strokeOpacity="0.18" />
-        <rect x="52" y="52" width="196" height="50" rx="22" fill="url(#ma-purple)" />
-        <rect x="52" y="80" width="196" height="22" fill="#5f259e" />
-        <text x="74" y="78" dominantBaseline="central" fontSize="13" fontWeight={800} fill="#ffffff" letterSpacing="1.5">CFD FUTURES</text>
-        {[124, 150, 176, 202].map((y, i) => (
-          <g key={y}>
-            <rect x="74" y={y} width={i % 2 ? 90 : 120} height="10" rx="5" fill="#ffffff" fillOpacity="0.18" />
-            <rect x={200} y={y} width="26" height="10" rx="5" fill={i % 2 ? "#b088ee" : "#fdce2a"} fillOpacity="0.7" />
-          </g>
-        ))}
-        <rect x="74" y="228" width="84" height="22" rx="11" fill="url(#ma-gold)" />
-      </g>
-      <path d={`M${points.map(([x, y]) => `${x} ${y}`).join(" L")}`} fill="none" stroke="#fdce2a" strokeWidth="3" strokeDasharray="6 7" strokeLinecap="round" className="animate-flow-dash motion-reduce:animate-none" />
-      {points.map(([x, y], i) => (
-        <circle key={x} cx={x} cy={y} r={i === points.length - 1 ? 9 : 5} fill={i === points.length - 1 ? "#fdce2a" : "#d4b3f5"} />
-      ))}
-      <circle cx="350" cy="96" r="18" fill="none" stroke="#fdce2a" strokeOpacity="0.5" strokeWidth="2" className="animate-twinkle [transform-box:fill-box] [transform-origin:center] motion-reduce:animate-none" />
-      <g transform="translate(318 232)">
-        <circle r="38" fill="url(#ma-silver)" />
-        <circle r="31" fill="#140822" />
-        <path d="M0 -20 V0 L13 9" fill="none" stroke="#fdce2a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <circle r="3.5" fill="#ffffff" />
-      </g>
-    </>
-  );
-}
-
-function CryptoScene() {
-  return (
-    <>
-      <Glow />
-      <Shadow cx={190} cy={284} rx={130} />
-      <path d="M78 248 L150 270 L250 262 L330 236" fill="none" stroke="#b088ee" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="4 6" />
-      <Cube x={78} y={240} s={1} />
-      <Cube x={150} y={262} s={0.8} />
-      <Cube x={250} y={256} s={0.8} />
-      <Cube x={330} y={228} s={1} />
-      <Coin cx={170} cy={150} r={84} tone="gold" symbol="₿" />
-      <g transform="translate(305 112)">
-        <polygon points="0,-58 40,8 0,30 -40,8" fill="#b088ee" />
-        <polygon points="0,-58 0,30 -40,8" fill="#8547c2" />
-        <polygon points="0,40 40,16 0,72 -40,16" fill="#5f259e" />
-        <polygon points="0,40 0,72 -40,16" fill="#3d1766" />
-      </g>
-      <Sparkle x={80} y={70} />
-      <Sparkle x={360} y={190} size={0.7} delay="1.4s" />
-      <Sparkle x={250} y={40} size={0.6} delay="0.7s" />
-    </>
-  );
-}
-
-const scenes: Record<MarketKey, () => ReactNode> = {
-  forex: ForexScene,
-  indices: IndicesScene,
-  metals: MetalsScene,
-  energies: EnergiesScene,
-  futures: FuturesScene,
-  crypto: CryptoScene,
+const sceneTokens: Record<MarketKey, Parameters<typeof CoinScene>[0]> = {
+  forex: { back: { tone: "purple", symbol: "€" }, front: { tone: "gold", symbol: "$" }, top: { tone: "silver", symbol: "£" }, bottom: { tone: "gold", symbol: "¥" } },
+  indices: { back: { tone: "purple", icon: "bars" }, front: { tone: "gold", icon: "trend" }, top: { tone: "silver", symbol: "%" }, bottom: { tone: "gold", symbol: "+" } },
+  metals: { back: { tone: "silver", symbol: "Ag" }, front: { tone: "gold", symbol: "Au" }, top: { tone: "purple", symbol: "Pt" }, bottom: { tone: "gold", symbol: "Pd" } },
+  energies: { back: { tone: "purple", icon: "flame" }, front: { tone: "gold", icon: "drop" }, top: { tone: "silver", icon: "bolt" }, bottom: { tone: "gold", icon: "flame" } },
+  futures: { back: { tone: "purple", icon: "hourglass" }, front: { tone: "gold", icon: "calendar" }, top: { tone: "silver", icon: "clock" }, bottom: { tone: "gold", symbol: "%" } },
+  crypto: { back: { tone: "purple", symbol: "Ξ" }, front: { tone: "gold", symbol: "₿" }, top: { tone: "silver", symbol: "Ł" }, bottom: { tone: "gold", symbol: "Ð" } },
 };
 
 export function MarketArt({ market, className }: { market: MarketKey; className?: string }) {
-  const Scene = scenes[market];
   return (
     <svg viewBox="0 0 400 320" aria-hidden className={`font-display ${className ?? ""}`}>
       <Defs />
-      <Scene />
+      <CoinScene {...sceneTokens[market]} />
     </svg>
   );
 }

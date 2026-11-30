@@ -1,22 +1,34 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { links, prizes } from "@/content/site";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { links } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { FlowRibbons } from "./FlowRibbons";
 
-const REVEAL_AT = 0.45;
+const REVEAL_AT = 0.5;
 const BRUSH_RADIUS = 22;
-const COIN_FLIGHT_MS = 420;
-const AUTO_SCRATCH_MS = 1700;
+const AUTO_SCRATCH_MS = 2400;
+const AUTO_SCRATCH_ROWS = 6;
 
-const drops = ["8 AM", "8 PM"];
+const drops = [
+  { id: "am", time: "8 AM", hour: 8, name: "Morning" },
+  { id: "pm", time: "8 PM", hour: 20, name: "Evening" },
+] as const;
+type DropId = (typeof drops)[number]["id"];
 
-const confettiColors = ["bg-gold-400", "bg-brand-500", "bg-[#b088ee]"];
-const confetti = Array.from({ length: 18 }, (_, i) => {
-  const angle = (i / 18) * Math.PI * 2;
-  const distance = 120 + (i % 3) * 45;
+// Promo facts, straight from the offer copy.
+const facts = [
+  { value: "$50", label: "max credit" },
+  { value: "2", label: "free cards a day" },
+  { value: "$0", label: "deposit needed" },
+];
+
+const confettiColors = ["bg-gold-400", "bg-brand-500", "bg-[#b088ee]", "bg-white"];
+const confetti = Array.from({ length: 24 }, (_, i) => {
+  const angle = (i / 24) * Math.PI * 2;
+  const distance = 110 + (i % 3) * 40;
   return {
     tx: `${Math.round(Math.cos(angle) * distance)}px`,
     ty: `${Math.round(Math.sin(angle) * distance)}px`,
@@ -26,18 +38,10 @@ const confetti = Array.from({ length: 18 }, (_, i) => {
   };
 });
 
-// Glints twinkling on the foil.
-const glints = [
-  { top: "18%", left: "16%", delay: "0s" },
-  { top: "30%", left: "78%", delay: "0.8s" },
-  { top: "68%", left: "24%", delay: "1.6s" },
-  { top: "74%", left: "70%", delay: "0.4s" },
-  { top: "12%", left: "52%", delay: "1.2s" },
-];
-
+type Point = { x: number; y: number };
 type Flake = { x: number; y: number; vx: number; vy: number; size: number; spin: number; life: number; color: string };
 
-const FLAKE_COLORS = ["#2c1248", "#4a1c7c", "#fdce2a", "#b088ee"];
+const FLAKE_COLORS = ["#fdce2a", "#f5b800", "#fff3c4", "#c99a06"];
 
 function GiftIcon({ className }: { className: string }) {
   return (
@@ -48,20 +52,132 @@ function GiftIcon({ className }: { className: string }) {
   );
 }
 
-function ArrowIcon() {
+function SunIcon({ className }: { className: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 12h14M13 6l6 6-6 6" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  );
+}
+
+function MoonIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
     </svg>
   );
 }
 
 function Coin({ className }: { className: string }) {
   return (
-    <span className={`grid place-items-center rounded-full bg-gradient-to-br from-white via-gold-300 to-gold-500 font-display leading-none font-extrabold text-brand-800 shadow-[0_8px_16px_rgb(0_0_0/0.45),inset_0_-3px_0_rgb(166_122_5/0.6)] ring-2 ring-white/80 ${className}`}>
+    <span aria-hidden className={`grid place-items-center rounded-full bg-gradient-to-br from-white via-gold-300 to-gold-500 font-display leading-none font-extrabold text-brand-800 shadow-[0_10px_20px_rgb(0_0_0/0.35),inset_0_-3px_0_rgb(166_122_5/0.6)] ring-2 ring-white/80 ${className}`}>
       $
     </span>
   );
+}
+
+// Gold holographic foil: metallic gradient, a lilac holo band, fine grain, sparkles, a "$" pattern and the call to scratch.
+function paintFoil(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(w * ratio);
+  canvas.height = Math.round(h * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+  const font = getComputedStyle(document.body).fontFamily;
+
+  const metal = ctx.createLinearGradient(0, 0, w, h);
+  metal.addColorStop(0, "#c8920a");
+  metal.addColorStop(0.3, "#fdce2a");
+  metal.addColorStop(0.5, "#fff3c4");
+  metal.addColorStop(0.7, "#fdce2a");
+  metal.addColorStop(1, "#b98207");
+  ctx.fillStyle = metal;
+  ctx.fillRect(0, 0, w, h);
+
+  const holo = ctx.createLinearGradient(0, h, w, 0);
+  holo.addColorStop(0, "rgb(176 136 238 / 0)");
+  holo.addColorStop(0.5, "rgb(176 136 238 / 0.35)");
+  holo.addColorStop(1, "rgb(176 136 238 / 0)");
+  ctx.fillStyle = holo;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.save();
+  ctx.globalAlpha = 0.14;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 1;
+  for (let x = -h; x < w; x += 6) {
+    ctx.beginPath();
+    ctx.moveTo(x, h);
+    ctx.lineTo(x + h, 0);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.fillStyle = "#ffffff";
+  for (let i = 0; i < 60; i += 1) {
+    ctx.globalAlpha = 0.4 + (i % 4) * 0.15;
+    ctx.beginPath();
+    ctx.arc((i * 97) % w, (i * 53) % h, 0.6 + (i % 3) * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = 0.16;
+  ctx.fillStyle = "#3d1766";
+  ctx.font = `800 14px ${font}`;
+  ctx.textAlign = "center";
+  for (let row = 0, y = 26; y < h; row += 1, y += 34) {
+    for (let x = row % 2 ? 44 : 18; x < w; x += 52) ctx.fillText("$", x, y);
+  }
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = "rgb(61 23 102 / 0.4)";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([6, 6]);
+  ctx.strokeRect(12, 12, w - 24, h - 24);
+  ctx.restore();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#3d1766";
+  ctx.font = `900 22px ${font}`;
+  ctx.fillText("SCRATCH TO WIN", w / 2, h / 2 - 4);
+  ctx.fillStyle = "#5f259e";
+  ctx.font = `600 13px ${font}`;
+  ctx.fillText("Free trading credit inside", w / 2, h / 2 + 18);
+}
+
+function scratchLine(canvas: HTMLCanvasElement, from: Point, to: Point) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineCap = "round";
+  ctx.lineWidth = BRUSH_RADIUS * 2;
+  ctx.beginPath();
+  ctx.moveTo(from.x, from.y);
+  ctx.lineTo(to.x, to.y);
+  ctx.stroke();
+}
+
+function clearedFraction(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !canvas.width || !canvas.height) return 0;
+  const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const stride = 4 * 24;
+  let cleared = 0;
+  let total = 0;
+  for (let i = 3; i < data.length; i += stride) {
+    total += 1;
+    if (data[i] === 0) cleared += 1;
+  }
+  return total ? cleared / total : 0;
 }
 
 // Foil shavings: fall with gravity, spin and fade. Coordinates are CSS px; the canvas is drawn at device ratio.
@@ -71,7 +187,7 @@ function drawFlakes(canvas: HTMLCanvasElement, flakes: Flake[]) {
   const ratio = canvas.width / (canvas.clientWidth || 1);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (const f of flakes) {
-    f.vy += 0.4;
+    f.vy += 0.35;
     f.x += f.vx;
     f.y += f.vy;
     f.spin += f.vx * 0.08;
@@ -86,459 +202,451 @@ function drawFlakes(canvas: HTMLCanvasElement, flakes: Flake[]) {
   }
 }
 
-// Promotion rewards card: dark glitter foil over the prize, "Tap to scratch" scratches it automatically.
-function ScratchCard() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const flakesRef = useRef<HTMLCanvasElement>(null);
-  const coinRef = useRef<HTMLSpanElement>(null);
-  const drawing = useRef(false);
-  const lastPoint = useRef<{ x: number; y: number } | null>(null);
-  const flakes = useRef<Flake[]>([]);
-  const frame = useRef(0);
-  const scratchFrame = useRef(0);
-  const autoTimer = useRef(0);
-  const [drop, setDrop] = useState(0);
-  const [touched, setTouched] = useState(false);
-  const [revealed, setRevealed] = useState(false);
-  const [autoScratching, setAutoScratching] = useState(false);
-
-  const paintFoil = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const { width, height } = canvas.getBoundingClientRect();
-    const ratio = window.devicePixelRatio || 1;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    ctx.scale(ratio, ratio);
-
-    const flakeCanvas = flakesRef.current;
-    if (flakeCanvas) {
-      const box = flakeCanvas.getBoundingClientRect();
-      flakeCanvas.width = box.width * ratio;
-      flakeCanvas.height = box.height * ratio;
-    }
-
-    const foil = ctx.createLinearGradient(0, 0, width, height);
-    foil.addColorStop(0, "#2c1248");
-    foil.addColorStop(0.5, "#1b0b30");
-    foil.addColorStop(1, "#10061d");
-    ctx.fillStyle = foil;
-    ctx.fillRect(0, 0, width, height);
-
-    // Fine wavy lines, like the guilloche on a voucher.
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-    ctx.lineWidth = 1;
-    for (let y = 10; y < height; y += 18) {
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += 8) {
-        const wave = y + Math.sin(x / 40 + y / 30) * 4;
-        if (x === 0) ctx.moveTo(x, wave);
-        else ctx.lineTo(x, wave);
-      }
-      ctx.stroke();
-    }
-
-    const glitter = ["rgba(253, 206, 42, 0.7)", "rgba(176, 136, 238, 0.6)", "rgba(255, 255, 255, 0.55)"];
-    for (let i = 0; i < 320; i += 1) {
-      ctx.fillStyle = glitter[i % glitter.length];
-      const size = 0.8 + Math.random() * 1.8;
-      ctx.fillRect(Math.random() * width, Math.random() * height, size, size);
-    }
-  }, []);
-
+// Current time, set after mount so server and client markup match.
+function useNow() {
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    paintFoil();
+    const tick = () => setNow(new Date());
+    const first = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 60_000);
     return () => {
-      cancelAnimationFrame(frame.current);
-      cancelAnimationFrame(scratchFrame.current);
-      window.clearTimeout(autoTimer.current);
+      window.clearTimeout(first);
+      window.clearInterval(timer);
     };
-  }, [paintFoil]);
+  }, []);
+  return now;
+}
 
-  const runFlakes = () => {
-    if (frame.current) return;
-    const step = () => {
-      const canvas = flakesRef.current;
-      flakes.current = flakes.current.filter((f) => f.life > 0);
-      if (!canvas || flakes.current.length === 0) {
-        canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
-        frame.current = 0;
-        return;
-      }
-      drawFlakes(canvas, flakes.current);
-      frame.current = requestAnimationFrame(step);
-    };
-    frame.current = requestAnimationFrame(step);
-  };
+function formatWait(minutes: number) {
+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+}
 
-  const moveCoin = (x: number, y: number, tilted: boolean, wobble = 0) => {
-    const coin = coinRef.current;
-    if (!coin) return;
-    coin.style.opacity = "1";
-    coin.style.transform = `translate(${x}px, ${y}px) rotate(${tilted ? -24 + wobble : 0}deg)`;
-  };
+// Notched ticket edges so each drop reads as a tear-off coupon.
+const TICKET_MASK =
+  "[mask:radial-gradient(circle_at_left,transparent_11px,black_12px)_left/51%_100%_no-repeat,radial-gradient(circle_at_right,transparent_11px,black_12px)_right/51%_100%_no-repeat]";
 
-  // Scratch a continuous stroke (canvas-local px) from the last point, rough up its edge and shed foil flakes.
-  const scratchAt = (x: number, y: number) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const from = lastPoint.current ?? { x, y };
-
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = BRUSH_RADIUS * 2;
-    ctx.beginPath();
-    ctx.moveTo(from.x, from.y);
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    for (let i = 0; i < 10; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const reach = BRUSH_RADIUS * (0.9 + Math.random() * 0.4);
-      ctx.beginPath();
-      ctx.arc(x + Math.cos(angle) * reach, y + Math.sin(angle) * reach, 1 + Math.random() * 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    lastPoint.current = { x, y };
-
-    const canvasBox = canvas.getBoundingClientRect();
-    const flakeBox = flakesRef.current?.getBoundingClientRect() ?? canvasBox;
-    const offsetX = canvasBox.left - flakeBox.left;
-    const offsetY = canvasBox.top - flakeBox.top;
-    const count = Math.min(6, 1 + Math.floor(Math.hypot(x - from.x, y - from.y) / 6));
-    for (let i = 0; i < count; i += 1) {
-      flakes.current.push({
-        x: x + offsetX + (Math.random() - 0.5) * BRUSH_RADIUS,
-        y: y + offsetY + (Math.random() - 0.5) * BRUSH_RADIUS,
-        vx: (Math.random() - 0.5) * 3,
-        vy: -Math.random() * 2.5,
-        size: 3 + Math.random() * 4,
-        spin: Math.random() * 6,
-        life: 30 + Math.random() * 25,
-        color: FLAKE_COLORS[(i + flakes.current.length) % FLAKE_COLORS.length],
-      });
-    }
-    runFlakes();
-  };
-
-  const checkProgress = () => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || revealed) return;
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    let cleared = 0;
-    for (let i = 3; i < pixels.length; i += 64) if (pixels[i] === 0) cleared += 1;
-    if (cleared / (pixels.length / 64) > REVEAL_AT) setRevealed(true);
-  };
-
-  const stopScratching = () => {
-    drawing.current = false;
-    lastPoint.current = null;
-    checkProgress();
-  };
-
-  // "Tap to scratch": the coin flies up from the button into the card, then scratches it in loose hand-like sweeps.
-  const autoScratch = () => {
-    const canvas = canvasRef.current;
-    if (!canvas || revealed || autoScratching) return;
-    const { width, height } = canvas.getBoundingClientRect();
-    const points: { x: number; y: number }[] = [];
-    const rows = 6;
-    for (let row = 0; row < rows; row += 1) {
-      const top = height * (0.1 + row * 0.16);
-      for (let s = 0; s <= 14; s += 1) {
-        const t = s / 14;
-        points.push({
-          x: width * (0.05 + 0.9 * (row % 2 === 0 ? t : 1 - t)),
-          y: top + t * height * 0.08 + Math.sin(t * Math.PI * 3) * 6 + (Math.random() - 0.5) * 4,
-        });
-      }
-    }
-
-    setAutoScratching(true);
-    setTouched(true);
-    lastPoint.current = null;
-
-    const coin = coinRef.current;
-    const first = points[0];
-    if (coin) {
-      coin.style.transition = "none";
-      coin.style.opacity = "1";
-      coin.style.transform = `translate(${width / 2}px, ${height + 60}px) rotate(0deg) scale(0.6)`;
-      // Commit the start position so the flight below actually transitions.
-      coin.getBoundingClientRect();
-      coin.style.transition = `transform ${COIN_FLIGHT_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms`;
-      coin.style.transform = `translate(${first.x}px, ${first.y}px) rotate(-24deg)`;
-    }
-
-    autoTimer.current = window.setTimeout(() => {
-      if (coin) coin.style.transition = "opacity 200ms";
-      const start = performance.now();
-      let index = 0;
-      const step = (now: number) => {
-        // rAF's timestamp is the frame start, which can precede `start`; a negative progress would index points[-1].
-        const progress = Math.min(1, Math.max(0, (now - start) / AUTO_SCRATCH_MS));
-        const target = Math.floor(progress * (points.length - 1));
-        for (; index <= target; index += 1) scratchAt(points[index].x, points[index].y);
-        moveCoin(points[target].x, points[target].y, true, Math.sin(now / 55) * 12);
-        if (progress < 1) {
-          scratchFrame.current = requestAnimationFrame(step);
-          return;
-        }
-        lastPoint.current = null;
-        if (coin) coin.style.opacity = "0";
-        setAutoScratching(false);
-        setRevealed(true);
-      };
-      scratchFrame.current = requestAnimationFrame(step);
-    }, COIN_FLIGHT_MS);
-  };
-
-  const resetFoil = () => {
-    setRevealed(false);
-    setTouched(false);
-    paintFoil();
-  };
-
-  const pickDrop = (index: number) => {
-    if (index === drop || autoScratching) return;
-    setDrop(index);
-    resetFoil();
-  };
+// The two daily drops as tear-off tickets; the next one to open glows gold and counts down.
+function DropTickets() {
+  const now = useNow();
+  const nowMinutes = now ? now.getHours() * 60 + now.getMinutes() : null;
+  const nextId = nowMinutes === null ? null : (drops.find((d) => d.hour * 60 > nowMinutes)?.id ?? drops[0].id);
 
   return (
-    <div className="relative mx-auto w-full max-w-[34rem]">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#f1e9fc] via-[#e3d3f7] to-[#cdb5ee] p-5 shadow-[0_40px_70px_-30px_rgb(95_37_158/0.6)] ring-1 ring-white sm:p-8">
-        <div aria-hidden className="absolute inset-0 bg-[repeating-radial-gradient(ellipse_at_0%_0%,rgb(95_37_158/0.07)_0_1px,transparent_1px_18px)]" />
-
-        <div className="relative flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-brand-950 text-gold-400 shadow-[0_8px_18px_-8px_rgb(31_10_56/0.8)]">
-              <GiftIcon className="size-5" />
-              <span aria-hidden className="absolute -top-1 -right-1 grid size-3 place-items-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-gold-400/70 motion-reduce:hidden" />
-                <span className="relative size-2.5 rounded-full bg-gold-400 ring-2 ring-[#efe5fb]" />
-              </span>
-            </span>
-            <div className="min-w-0 leading-tight">
-              <p className="truncate font-display text-sm font-bold text-brand-950 sm:text-base">Daily scratch card</p>
-              <p className="truncate text-xs font-medium text-brand-700/80">Promotion rewards</p>
-            </div>
-          </div>
-          <div className="relative grid shrink-0 grid-cols-2 rounded-full bg-white/70 p-1 shadow-[inset_0_1px_3px_rgb(31_10_56/0.12)] ring-1 ring-brand-950/10" role="group" aria-label="Daily card">
-            <span
-              aria-hidden
-              className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-950 shadow-[0_6px_14px_-6px_rgb(31_10_56/0.9)] transition-transform duration-300 ease-out motion-reduce:transition-none"
-              style={{ transform: `translateX(${drop * 100}%)` }}
-            />
-            {drops.map((time, i) => (
-              <button
-                key={time}
-                type="button"
-                aria-pressed={i === drop}
-                onClick={() => pickDrop(i)}
-                className={`relative flex items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-3 ${i === drop ? "text-gold-400" : "text-brand-700 hover:text-brand-950"}`}
-              >
-                <svg viewBox="0 0 24 24" className="hidden size-3.5 sm:block" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  {i === 0 ? <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" /> : <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />}
-                </svg>
-                {time}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-gradient-to-br from-[#fff8dc] via-white to-[#ece2fa] shadow-[inset_0_2px_10px_rgb(31_10_56/0.15)]">
-          {/* Prize under the foil. */}
+    <div className="grid w-full max-w-lg gap-3 sm:grid-cols-2">
+      {drops.map((d) => {
+        const isNext = d.id === nextId;
+        const opensAt = d.hour * 60;
+        let status = "Daily drop";
+        if (nowMinutes !== null) {
+          const wait = opensAt > nowMinutes ? opensAt - nowMinutes : opensAt + 24 * 60 - nowMinutes;
+          status = isNext ? `Opens in ${formatWait(wait)}` : opensAt <= nowMinutes ? "Dropped · scratch now" : `Opens in ${formatWait(wait)}`;
+        }
+        return (
           <div
-            aria-hidden
-            className={`absolute -inset-1/2 animate-hero-orbit bg-[repeating-conic-gradient(rgb(253_206_42/0.16)_0_8deg,transparent_8deg_16deg)] transition-opacity duration-700 [animation-duration:40s] motion-reduce:animate-none ${revealed ? "opacity-100" : "opacity-60"}`}
-          />
-          <div className="relative grid size-full place-items-center text-center">
-            <div key={revealed ? `won-${drop}` : "hidden"} className={revealed ? "animate-prize-pop motion-reduce:animate-none" : "scale-95"}>
-              <p className="text-[11px] font-semibold tracking-[0.3em] text-brand-700 uppercase">Up to</p>
-              <p className="bg-gradient-to-b from-brand-500 to-brand-950 bg-clip-text font-display text-6xl leading-none font-extrabold text-transparent drop-shadow-[0_6px_16px_rgb(253_206_42/0.45)] sm:text-8xl">$50</p>
-              <p className="mt-2 text-sm font-medium text-brand-950/70">Free trading credit · {drops[drop]}</p>
+            key={d.id}
+            className={`relative flex items-stretch overflow-hidden rounded-2xl ${TICKET_MASK} ${
+              isNext ? "bg-[linear-gradient(120deg,#fdce2a_0%,#fff3c4_50%,#f5b800_100%)] text-brand-950" : "bg-white/[0.07] text-white ring-1 ring-white/10 ring-inset"
+            }`}
+          >
+            {isNext && <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden" />}
+            <div className="relative grid w-16 shrink-0 place-items-center">
+              <span className={`grid size-10 place-items-center rounded-full ${isNext ? "bg-brand-800 text-gold-400" : "bg-gold-400/15 text-gold-400"}`}>
+                {d.id === "am" ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
+              </span>
+            </div>
+            <span aria-hidden className={`my-3 border-l-2 border-dashed ${isNext ? "border-brand-800/30" : "border-white/15"}`} />
+            <div className="relative flex min-w-0 flex-col justify-center py-3.5 pr-5 pl-4">
+              <span className={`text-[10px] font-bold tracking-[0.18em] uppercase ${isNext ? "text-brand-700" : "text-white/50"}`}>
+                {d.name} card{isNext ? " · next" : ""}
+              </span>
+              <span className="font-display text-2xl leading-tight font-extrabold">{d.time}</span>
+              <span className={`flex items-center gap-1.5 text-xs font-semibold ${isNext ? "text-brand-800" : "text-white/60"}`}>
+                {isNext && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-brand-700" />}
+                {status}
+              </span>
             </div>
           </div>
-
-          <canvas
-            ref={canvasRef}
-            aria-label={`Scratch the ${drops[drop]} card to reveal your trading credit`}
-            className={`absolute inset-0 size-full touch-none transition-[opacity,transform,filter] duration-700 ${revealed ? "pointer-events-none scale-110 opacity-0 blur-sm" : "cursor-none opacity-100"}`}
-            onPointerDown={(e) => {
-              if (autoScratching) return;
-              drawing.current = true;
-              setTouched(true);
-              e.currentTarget.setPointerCapture(e.pointerId);
-              const rect = e.currentTarget.getBoundingClientRect();
-              const x = e.clientX - rect.left;
-              const y = e.clientY - rect.top;
-              moveCoin(x, y, true);
-              scratchAt(x, y);
-            }}
-            onPointerMove={(e) => {
-              if (autoScratching) return;
-              const rect = e.currentTarget.getBoundingClientRect();
-              const x = e.clientX - rect.left;
-              const y = e.clientY - rect.top;
-              moveCoin(x, y, drawing.current);
-              if (drawing.current) scratchAt(x, y);
-            }}
-            onPointerUp={stopScratching}
-            onPointerCancel={stopScratching}
-            onPointerLeave={() => {
-              if (coinRef.current && !autoScratching) coinRef.current.style.opacity = "0";
-            }}
-          />
-
-          {revealed && (
-            <span
-              key={`flash-${drop}`}
-              aria-hidden
-              className="pointer-events-none absolute inset-0 animate-scratch-flash bg-[radial-gradient(circle_at_50%_50%,rgb(255_255_255/0.95),rgb(253_206_42/0.45)_40%,transparent_72%)] motion-reduce:hidden"
-            />
-          )}
-          {!revealed && (
-            <>
-              {glints.map((g) => (
-                <span
-                  key={g.left}
-                  aria-hidden
-                  className="pointer-events-none absolute size-1.5 animate-twinkle rounded-full bg-gold-300 shadow-[0_0_10px_3px_rgb(253_206_42/0.6)] motion-reduce:hidden"
-                  style={{ top: g.top, left: g.left, animationDelay: g.delay }}
-                />
-              ))}
-              {/* Idle demo: a coin swipes back and forth over a faint scratched streak. */}
-              <span aria-hidden className={`pointer-events-none absolute top-1/2 left-1/2 transition-opacity duration-500 ${touched ? "opacity-0" : "opacity-100"}`}>
-                <span className="absolute top-0 left-0 h-7 w-36 -translate-1/2 rounded-full bg-white/10 blur-[3px]" />
-                <span className="block animate-scratch-hint motion-reduce:animate-none">
-                  <Coin className="size-14 -translate-1/2 text-2xl" />
-                </span>
-              </span>
-              <span aria-hidden className="pointer-events-none absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand-950/85 px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-white ring-1 ring-white/15">
-                <GiftIcon className="size-3.5" />
-                Scratch to reveal
-              </span>
-              <span ref={coinRef} aria-hidden className="pointer-events-none absolute top-0 left-0 z-10 opacity-0 transition-opacity duration-200">
-                <Coin className="size-11 -translate-1/2 text-lg" />
-              </span>
-            </>
-          )}
-          {!touched && (
-            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-reel-glint bg-gradient-to-r from-transparent via-white/15 to-transparent motion-reduce:hidden" />
-          )}
-        </div>
-
-        <div className="relative mt-4">
-          {revealed ? (
-            <div className="flex flex-col items-center gap-2">
-              <a
-                href={links.scratchAndWin}
-                className="flex w-full items-center justify-between rounded-full bg-gold-400 py-2 pr-2 pl-6 font-semibold text-brand-950 shadow-[0_14px_30px_-12px_rgb(253_206_42/0.8)] transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-              >
-                Claim your credit
-                <span className="grid size-10 place-items-center rounded-full bg-brand-950 text-gold-400">
-                  <ArrowIcon />
-                </span>
-              </a>
-              <button
-                type="button"
-                onClick={resetFoil}
-                className="rounded-full px-3 py-1 text-xs font-semibold text-brand-700 transition hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-brand-500"
-              >
-                Scratch again
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={autoScratch}
-              disabled={autoScratching}
-              className={`group/tap relative isolate block w-full overflow-hidden rounded-full bg-brand-700/40 p-[2px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 disabled:cursor-wait ${autoScratching ? "" : "animate-tap-ring motion-reduce:animate-none"}`}
-            >
-              {/* A light runs round the border while the button waits to be tapped. */}
-              {!autoScratching && (
-                <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[130%] -translate-1/2 animate-tap-border bg-[conic-gradient(transparent_0deg_250deg,#fdce2a_320deg,#fff6c8_345deg,transparent_360deg)] motion-reduce:hidden" />
-              )}
-              <span className="relative flex items-center justify-between overflow-hidden rounded-full bg-brand-950 py-2 pr-2 pl-6 transition-colors group-hover/tap:bg-[#2c1248]">
-                {!autoScratching && (
-                  <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/20 to-transparent motion-reduce:hidden" />
-                )}
-                <span className="relative font-semibold text-white">{autoScratching ? "Scratching…" : "Tap to scratch"}</span>
-                <span className="relative flex items-center gap-3">
-                  {!autoScratching && (
-                    <span aria-hidden className="flex text-gold-400">
-                      {["0s", "0.15s", "0.3s"].map((delay) => (
-                        <svg key={delay} viewBox="0 0 24 24" className="-mx-1 size-4 animate-tap-chevron motion-reduce:animate-none" style={{ animationDelay: delay }} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M9 6l6 6-6 6" />
-                        </svg>
-                      ))}
-                    </span>
-                  )}
-                  {/* The coin leaves its slot and flies into the card while it scratches. */}
-                  {autoScratching ? (
-                    <span aria-hidden className="size-10 rounded-full border-2 border-dashed border-white/30" />
-                  ) : (
-                    <span aria-hidden className="[perspective:400px]">
-                      <span className="block animate-tap-coin motion-reduce:animate-none">
-                        <Coin className="size-10 text-lg transition-transform group-hover/tap:scale-110" />
-                      </span>
-                    </span>
-                  )}
-                </span>
-              </span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      <canvas ref={flakesRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[120%] w-full" />
-
-      {revealed &&
-        confetti.map((piece) => (
-          <span
-            key={piece.rot}
-            aria-hidden
-            className={`pointer-events-none absolute top-[42%] left-1/2 animate-confetti motion-reduce:hidden ${piece.color} ${piece.round ? "size-2.5 rounded-full" : "h-3 w-1.5 rounded-sm"}`}
-            style={{ ["--tx" as string]: piece.tx, ["--ty" as string]: piece.ty, ["--rot" as string]: piece.rot }}
-          />
-        ))}
+        );
+      })}
     </div>
   );
 }
 
-// Promo facts, straight from the offer copy.
-const facts = [
-  { value: "$50", label: "Credit up to" },
-  { value: "2× Daily", label: "8 AM & 8 PM" },
-  { value: "$0", label: "Deposit needed" },
-];
+// The Lucky Card: a gold holo foil you scratch with a finger or mouse (or tap to auto-scratch).
+// Rotating gold frame, 3D tilt on hover, foil shavings, a shimmer and a demo coin before the first scratch,
+// then a flash, sun-burst rays, a prize pop and confetti on reveal.
+function LuckyCard() {
+  const [drop, setDrop] = useState<DropId>("am");
+  const [revealed, setRevealed] = useState(false);
+  const [autoScratching, setAutoScratching] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const foilRef = useRef<HTMLCanvasElement>(null);
+  const flakeRef = useRef<HTMLCanvasElement>(null);
+  const lastPoint = useRef<Point | null>(null);
+  const moves = useRef(0);
+  const frame = useRef(0);
+  const flakeFrame = useRef(0);
+  const flakes = useRef<Flake[]>([]);
+  const coinRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Until the visitor touches the card it scratches itself on a loop, so the effect is visible at a glance.
+  const demo = useRef(true);
+  const demoStep = useRef<() => void>(() => {});
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const foil = foilRef.current;
+    if (foil) paintFoil(foil);
+    const layer = flakeRef.current;
+    if (layer) {
+      const ratio = window.devicePixelRatio || 1;
+      layer.width = Math.round(layer.clientWidth * ratio);
+      layer.height = Math.round(layer.clientHeight * ratio);
+    }
+  }, [drop]);
+
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      cancelAnimationFrame(flakeFrame.current);
+    },
+    [],
+  );
+
+  const spawnFlakes = useCallback((p: Point) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 3; i += 1) {
+      flakes.current.push({
+        x: p.x,
+        y: p.y,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -Math.random() * 3,
+        size: 3 + Math.random() * 4,
+        spin: Math.random() * 6,
+        life: 40 + Math.random() * 20,
+        color: FLAKE_COLORS[Math.floor(Math.random() * FLAKE_COLORS.length)],
+      });
+    }
+    if (flakeFrame.current) return;
+    function runFlakes() {
+      const layer = flakeRef.current;
+      if (!layer) {
+        flakeFrame.current = 0;
+        return;
+      }
+      flakes.current = flakes.current.filter((f) => f.life > 0 && f.y < layer.clientHeight + 20);
+      drawFlakes(layer, flakes.current);
+      flakeFrame.current = flakes.current.length ? requestAnimationFrame(runFlakes) : 0;
+    }
+    flakeFrame.current = requestAnimationFrame(runFlakes);
+  }, []);
+
+  const checkProgress = useCallback(() => {
+    const foil = foilRef.current;
+    if (!foil) return;
+    const cleared = clearedFraction(foil);
+    setProgress(Math.min(1, cleared / REVEAL_AT));
+    if (cleared >= REVEAL_AT) setRevealed(true);
+  }, []);
+
+  const pointFrom = (e: ReactPointerEvent<HTMLCanvasElement>): Point => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (revealed || autoScratching) return;
+    demo.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const p = pointFrom(e);
+    lastPoint.current = p;
+    setTouched(true);
+    setTilt({ x: 0, y: 0 });
+    scratchLine(e.currentTarget, p, p);
+    spawnFlakes(p);
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (!lastPoint.current) return;
+    const p = pointFrom(e);
+    scratchLine(e.currentTarget, lastPoint.current, p);
+    spawnFlakes(p);
+    lastPoint.current = p;
+    moves.current += 1;
+    if (moves.current % 8 === 0) checkProgress();
+  };
+
+  const onPointerUp = () => {
+    if (!lastPoint.current) return;
+    lastPoint.current = null;
+    checkProgress();
+  };
+
+  const autoScratch = (fromDemo = false) => {
+    const foil = foilRef.current;
+    if (!foil || revealed || autoScratching) return;
+    if (!fromDemo) demo.current = false;
+    setTouched(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(1);
+      setRevealed(true);
+      return;
+    }
+    setAutoScratching(true);
+    const w = foil.clientWidth;
+    const h = foil.clientHeight;
+    // Zig-zag across the foil row by row, like a coin scratching.
+    const along = (t: number): Point => {
+      const seg = t * AUTO_SCRATCH_ROWS;
+      const row = Math.min(AUTO_SCRATCH_ROWS - 1, Math.floor(seg));
+      const f = seg - row;
+      return { x: row % 2 === 0 ? f * w : (1 - f) * w, y: ((row + 0.5) / AUTO_SCRATCH_ROWS) * h };
+    };
+    const start = performance.now();
+    let prev = along(0);
+    const step = (time: number) => {
+      const t = Math.min(1, (time - start) / AUTO_SCRATCH_MS);
+      const p = along(t);
+      scratchLine(foil, prev, p);
+      spawnFlakes(p);
+      if (coinRef.current) coinRef.current.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${Math.round(t * 540)}deg)`;
+      prev = p;
+      setProgress(t);
+      if (t < 1) {
+        frame.current = requestAnimationFrame(step);
+        return;
+      }
+      setAutoScratching(false);
+      setRevealed(true);
+    };
+    frame.current = requestAnimationFrame(step);
+  };
+
+  const resetCard = (id: DropId, byUser = true) => {
+    if (autoScratching) return;
+    if (byUser) demo.current = false;
+    setRevealed(false);
+    setTouched(false);
+    setProgress(0);
+    setDrop(id);
+    if (id === drop && foilRef.current) paintFoil(foilRef.current);
+  };
+
+  const onTilt = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || lastPoint.current || autoScratching) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: px * 10, y: -py * 8 });
+  };
+
+  useEffect(() => {
+    demoStep.current = () => {
+      if (!demo.current) return;
+      if (revealed) resetCard(drop, false);
+      else autoScratch(true);
+    };
+  });
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
+  // Demo loop: scratch 1.2s after coming into view, show the prize for a few seconds, re-foil, repeat.
+  useEffect(() => {
+    if (!inView || autoScratching || !demo.current) return;
+    const timer = window.setTimeout(() => demoStep.current(), revealed ? 3800 : 1200);
+    return () => window.clearTimeout(timer);
+  }, [inView, revealed, autoScratching]);
+
+  const current = drops.find((d) => d.id === drop) ?? drops[0];
+  const percent = Math.round(progress * 100);
+
+  return (
+    <div ref={cardRef} className="relative mx-auto w-full max-w-[25rem]">
+      {/* Sun-burst rays and a gold glow behind the card. */}
+      <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-[38rem] -translate-1/2 animate-[tap-border_60s_linear_infinite] rounded-full bg-[repeating-conic-gradient(from_0deg,rgb(253_206_42/0.12)_0deg_7deg,transparent_7deg_20deg)] [mask-image:radial-gradient(closest-side,black,transparent)] motion-reduce:animate-none" />
+      <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-80 -translate-1/2 rounded-full bg-gold-400/20 blur-3xl" />
+      <Coin className="animate-float absolute top-10 -left-4 z-20 size-12 text-xl motion-reduce:animate-none sm:-left-10" />
+      <Coin className="animate-float absolute -right-3 bottom-40 z-20 size-10 text-base [animation-delay:-3s] motion-reduce:animate-none sm:-right-8" />
+      <Coin className="animate-float absolute -bottom-3 left-10 z-20 size-8 text-sm [animation-delay:-5s] motion-reduce:animate-none" />
+
+      <div className="[perspective:1400px]" onPointerMove={onTilt} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
+        <div
+          className="relative overflow-hidden rounded-[2rem] p-[3px] shadow-[0_50px_100px_-40px_rgb(0_0_0/0.85)] transition-transform duration-300 ease-out"
+          style={{ transform: `rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }}
+        >
+          {/* Rotating gold-and-purple light running round the frame. */}
+          <span aria-hidden className="absolute top-1/2 left-1/2 size-[220%] -translate-1/2 animate-[tap-border_6s_linear_infinite] bg-[conic-gradient(from_0deg,#fdce2a,#8547c2,#fff3c4,#5f259e,#fdce2a)] motion-reduce:animate-none" />
+
+          <div className="relative overflow-hidden rounded-[calc(2rem-3px)] bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)] p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="grid size-10 place-items-center rounded-xl bg-gold-400 text-brand-950 shadow-[0_8px_20px_-8px_rgb(253_206_42/0.8)]">
+                  <GiftIcon className="size-5" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-gold-400 uppercase">Pipze</p>
+                  <p className="font-display text-lg leading-tight font-bold text-white">Lucky Card</p>
+                </div>
+              </div>
+              <div role="group" aria-label="Choose a card" className="flex rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+                {drops.map((d) => {
+                  const isActive = d.id === drop;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => resetCard(d.id)}
+                      aria-pressed={isActive}
+                      aria-label={`${d.name} card, ${d.time}`}
+                      className={`flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 ${
+                        isActive ? "bg-gold-400 text-brand-950" : "text-white/70 hover:text-white"
+                      }`}
+                    >
+                      {d.id === "am" ? <SunIcon className="size-3.5" /> : <MoonIcon className="size-3.5" />}
+                      {d.time}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-gold-400/50">
+              {/* Prize underneath the foil. */}
+              <div className="absolute inset-0 grid place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#6e33b0_0%,#3d1766_60%,#22103a_100%)]">
+                <span aria-hidden className="absolute top-1/2 left-1/2 size-[170%] -translate-1/2 animate-[tap-border_18s_linear_infinite] bg-[repeating-conic-gradient(from_0deg,rgb(253_206_42/0.2)_0deg_10deg,transparent_10deg_24deg)] motion-reduce:animate-none" />
+                <div key={revealed ? "shown" : "hidden"} className={`relative flex flex-col items-center px-4 text-center ${revealed ? "animate-prize-pop" : ""}`}>
+                  <Coin className="size-14 text-2xl" />
+                  <p className="mt-3 text-[11px] font-bold tracking-[0.2em] text-gold-300 uppercase">Free trading credit</p>
+                  <p className="font-display text-5xl leading-none font-extrabold text-white drop-shadow-[0_0_18px_rgb(253_206_42/0.5)]">$50</p>
+                  <p className="mt-2 text-xs text-white/70">Up to $50 · no deposit needed</p>
+                </div>
+              </div>
+
+              <canvas
+                ref={foilRef}
+                aria-hidden
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
+                className={`absolute inset-0 h-full w-full cursor-crosshair touch-none transition-opacity duration-500 ${revealed ? "pointer-events-none opacity-0" : "opacity-100"}`}
+              />
+              <canvas ref={flakeRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+
+              {!touched && !revealed && (
+                <>
+                  <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <span className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/60 to-transparent motion-reduce:hidden" />
+                  </span>
+                  <span aria-hidden className="pointer-events-none absolute top-[70%] left-1/2 -ml-5 animate-scratch-hint motion-reduce:hidden">
+                    <Coin className="size-10 text-lg" />
+                  </span>
+                </>
+              )}
+
+              {autoScratching && (
+                <span ref={coinRef} aria-hidden className="pointer-events-none absolute top-0 left-0 z-10 -mt-6 -ml-6 will-change-transform">
+                  <Coin className="size-12 text-xl" />
+                </span>
+              )}
+              {revealed && <span aria-hidden className="pointer-events-none absolute inset-0 animate-scratch-flash bg-white motion-reduce:hidden" />}
+              {revealed &&
+                confetti.map((piece) => (
+                  <span
+                    key={piece.rot}
+                    aria-hidden
+                    className={`pointer-events-none absolute top-1/2 left-1/2 animate-confetti motion-reduce:hidden ${piece.color} ${piece.round ? "size-2.5 rounded-full" : "h-3 w-1.5 rounded-sm"}`}
+                    style={{ ["--tx" as string]: piece.tx, ["--ty" as string]: piece.ty, ["--rot" as string]: piece.rot }}
+                  />
+                ))}
+            </div>
+
+            <div className="mt-4 flex items-center gap-3">
+              <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-gradient-to-r from-gold-300 to-gold-500 transition-[width] duration-300" style={{ width: `${percent}%` }} />
+              </div>
+              <span className="shrink-0 text-xs font-semibold text-white/70">{revealed ? "Revealed!" : `${percent}% scratched`}</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={revealed ? () => resetCard(drop) : () => autoScratch()}
+              disabled={autoScratching}
+              className={`relative mt-4 flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gold-400 text-sm font-bold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 disabled:opacity-80 ${
+                autoScratching ? "" : "animate-tap-ring motion-reduce:animate-none"
+              }`}
+            >
+              <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden" />
+              <span className="relative [perspective:200px]">
+                <Coin className="size-7 animate-tap-coin text-sm motion-reduce:animate-none" />
+              </span>
+              <span className="relative">{revealed ? "Scratch again" : autoScratching ? "Scratching…" : "Tap to scratch"}</span>
+              {!revealed && !autoScratching && (
+                <span aria-hidden className="relative flex text-base leading-none">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="animate-tap-chevron motion-reduce:animate-none" style={{ animationDelay: `${i * 0.15}s` }}>
+                      ›
+                    </span>
+                  ))}
+                </span>
+              )}
+            </button>
+            <p className="mt-2 text-center text-[11px] text-white/50">or scratch the foil with your finger or mouse</p>
+          </div>
+        </div>
+      </div>
+
+      <p aria-live="polite" className="sr-only">
+        {revealed ? `${current.name} card revealed: free trading credit up to $50.` : ""}
+      </p>
+    </div>
+  );
+}
+
+// Soft purple and gold glows only; the ribbons carry the rest of the background.
+function ScratchWinBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute -inset-y-16 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden sm:-inset-y-20">
+      <span className="absolute top-1/2 right-[8%] size-[34rem] -translate-y-1/2 rounded-full bg-gold-400/10 blur-3xl" />
+      <span className="absolute -bottom-40 -left-32 size-[30rem] rounded-full bg-brand-500/25 blur-3xl" />
+    </div>
+  );
+}
 
 export function ScratchWin() {
-  const perks = prizes.map((p) => p.label);
   return (
-    <Section tone="dark" glow="center" className="pb-0 sm:pb-0">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <Section tone="dark" glow="center">
+      <ScratchWinBackdrop />
+      <FlowRibbons flip />
+      <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <Reveal className="flex flex-col items-start gap-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-gold-400">
             <GiftIcon className="size-4" />
             Lucky Promotion · No Deposit · Daily Credit
           </span>
-          <h2 className="font-display text-[2.2rem] leading-[1.05] font-bold text-balance text-ink sm:text-5xl xl:text-[3.5rem]">
+          <h2 className="font-display text-[2rem] leading-[1.1] font-bold text-balance text-ink sm:text-[2.6rem] xl:text-5xl">
             2 Free Cards Every Day!
-            <span className="mt-3 block bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">Scratch &amp; Win Trading Credit.</span>
+            <span className="mt-2 block bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent">Scratch &amp; Win Trading Credit.</span>
           </h2>
           <p className="max-w-lg text-base leading-relaxed text-muted sm:text-lg">
             Scratch &amp; win up to $50 free trading credit daily at 8 AM &amp; 8 PM. No deposit required start trading before you fund your account!
           </p>
-          <dl className="grid w-full max-w-lg grid-cols-3 divide-x divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+          <DropTickets />
+          <dl className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse gap-1 px-4 py-3 sm:px-5">
-                <dt className="text-xs text-muted sm:text-sm">{fact.label}</dt>
-                <dd className="font-display text-lg font-bold text-white sm:text-2xl">{fact.value}</dd>
+              <div key={fact.label} className="flex items-center gap-2.5">
+                <span aria-hidden className="size-2 rotate-45 rounded-[2px] bg-gold-400 shadow-[0_0_10px_rgb(253_206_42/0.8)]" />
+                <dt className="order-2 text-sm text-muted">{fact.label}</dt>
+                <dd className="font-display text-lg font-bold text-white">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -553,20 +661,8 @@ export function ScratchWin() {
         </Reveal>
 
         <Reveal delay={120} className="w-full">
-          <ScratchCard />
+          <LuckyCard />
         </Reveal>
-      </div>
-
-      {/* Perks marquee from the Trade & Win prize list. */}
-      <div className="relative mt-16 -mx-4 overflow-hidden border-y border-gold-400/25 py-5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:-mx-6 lg:-mx-8">
-        <ul className="flex w-max animate-marquee items-center motion-reduce:animate-none">
-          {[...perks, ...perks, ...perks].map((perk, i) => (
-            <li key={perk + i} aria-hidden={i >= perks.length} className="flex items-center gap-8 pr-8 font-display text-lg font-semibold whitespace-nowrap text-ink sm:text-xl">
-              {perk}
-              <span aria-hidden className="size-2.5 rotate-45 rounded-[2px] bg-gold-400" />
-            </li>
-          ))}
-        </ul>
       </div>
     </Section>
   );

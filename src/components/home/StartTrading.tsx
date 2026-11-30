@@ -47,7 +47,7 @@ export function StartTrading() {
 
             {/* Phones rise out of a dark portal and sit flush on the card's bottom edge. */}
             <div className="relative self-end max-lg:order-last lg:col-start-2 lg:row-start-1">
-              <div aria-hidden className="absolute -bottom-[45%] left-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 rounded-full bg-brand-950 shadow-[0_0_0_14px_rgb(255_255_255/0.06),0_0_0_30px_rgb(255_255_255/0.03)]" />
+              <div aria-hidden className="absolute -bottom-[45%] left-1/2 -z-10 aspect-square w-[95%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_30%,#8547c2,#5f259e_55%,#3d1766)] shadow-[0_0_0_14px_rgb(255_255_255/0.06),0_0_0_30px_rgb(255_255_255/0.03)]" />
               <div aria-hidden className="absolute -bottom-[52%] left-1/2 -z-10 aspect-square w-[110%] -translate-x-1/2 animate-[spin_40s_linear_infinite] rounded-full border-2 border-dashed border-gold-400/30 motion-reduce:animate-none" />
               <Image
                 src="/images/markets/shared/footer-cta-mockup.png"
@@ -65,7 +65,7 @@ export function StartTrading() {
                   className={`flex gap-3 rounded-2xl bg-white/85 p-4 shadow-[0_20px_40px_-22px_rgb(26_12_51/0.55)] ring-1 ring-black/5 backdrop-blur lg:absolute lg:w-56 lg:p-3.5 lg:animate-bob lg:motion-reduce:animate-none ${CHIP_SLOTS[i] ?? ""}`}
                   style={{ animationDelay: CHIP_DELAYS[i] }}
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-950 font-display text-sm font-bold text-gold-400">{i + 1}</span>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-700 font-display text-sm font-bold text-gold-400">{i + 1}</span>
                   <div>
                     <h3 className="font-display text-base font-bold text-brand-950">{step.title}</h3>
                     <p className="mt-0.5 text-xs leading-relaxed text-brand-950/70">{step.text}</p>

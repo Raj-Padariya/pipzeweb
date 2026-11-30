@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 const tones = {
   gold: {
     medal:
-      "bg-[#110f17] bg-[radial-gradient(circle_at_35%_28%,rgb(255_220_130/0.2),rgb(253_206_42/0.04)_55%,transparent_75%)] text-gold-300 shadow-[inset_0_0_0_1px_rgb(253_206_42/0.35),0_0_24px_-6px_rgb(253_206_42/0.45)] group-hover:shadow-[inset_0_0_0_1px_rgb(253_206_42/0.7),0_0_34px_rgb(253_206_42/0.28),0_14px_34px_rgb(0_0_0/0.45)]",
+      "bg-[#3d1770] bg-[radial-gradient(circle_at_35%_28%,rgb(255_220_130/0.22),rgb(253_206_42/0.05)_55%,transparent_75%)] text-gold-300 shadow-[inset_0_0_0_1px_rgb(253_206_42/0.35),0_0_24px_-6px_rgb(253_206_42/0.45)] group-hover:shadow-[inset_0_0_0_1px_rgb(253_206_42/0.7),0_0_34px_rgb(253_206_42/0.28),0_14px_34px_rgb(42_16_82/0.5)]",
     arc: "bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,rgb(255_233_179/0.95)_330deg,transparent_360deg)] opacity-55",
   },
   brand: {

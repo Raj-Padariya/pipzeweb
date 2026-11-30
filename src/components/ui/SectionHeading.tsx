@@ -16,6 +16,22 @@ export function SectionHeading({ eyebrow, title, text, align = "left", label }: 
   const hairlineLabel = label ?? (align === "left" ? eyebrow : undefined);
   const accentEyebrow = label ? eyebrow : undefined;
 
+  if (hairlineLabel && label && align === "center") {
+    // Centred variant: the label sits between two short rules instead of over a full-width hairline.
+    return (
+      <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div className="flex items-center gap-4">
+          <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-brand-400 sm:w-16" />
+          <span className="text-sm font-semibold tracking-[0.2em] text-muted uppercase">{hairlineLabel}</span>
+          <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-brand-400 sm:w-16" />
+        </div>
+        {accentEyebrow && <span className="mt-5 text-base font-semibold text-accent sm:text-lg">{accentEyebrow}</span>}
+        <h2 className={`section-title text-[1.9rem] leading-[1.12] font-bold text-ink sm:text-[2.6rem] ${accentEyebrow ? "mt-3" : "mt-5"}`}>{title}</h2>
+        {text && <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{text}</p>}
+      </Reveal>
+    );
+  }
+
   if (hairlineLabel) {
     return (
       <Reveal className="flex flex-col">

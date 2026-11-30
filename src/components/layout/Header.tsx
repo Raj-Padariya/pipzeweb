@@ -39,7 +39,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Utility bar: collapses away once the page scrolls. */}
-      <div className={`grid bg-brand-950 transition-[grid-template-rows] duration-300 max-md:hidden ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
+      <div className={`grid bg-[#1f0a3c] transition-[grid-template-rows] duration-300 max-md:hidden ${scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]"}`}>
         <div className="overflow-hidden">
           {/* Same container as the header bar below, plus the bar's own 16px inset, so its text starts under the logo and ends under the CTA. */}
           <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-8 text-xs text-white/70 sm:px-10 lg:px-12">
@@ -82,7 +82,7 @@ export function Header() {
       </div>
 
       {/* Promo strip. */}
-      <div className="bg-gradient-to-r from-brand-950 via-brand-700 to-brand-950">
+      <div className="bg-gradient-to-r from-brand-900 via-brand-700 to-brand-900">
         <div className="flex h-10 items-center justify-center gap-3 px-4 text-xs font-semibold text-white sm:text-sm">
           <span className="truncate">
             <span className="text-gold-400">50% Deposit Bonus.</span> Up to $40,000*<span className="max-sm:hidden"> tradable &amp; withdrawable</span>.

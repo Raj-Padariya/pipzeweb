@@ -1,23 +1,62 @@
 import Image from "next/image";
-import { liquidityProviders } from "@/content/site";
+import { links, liquidityProviders } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Each column starts at a different logo so neighbours never show the same bank side by side.
-const columns = [0, 4, 8].map((offset) => [...liquidityProviders.slice(offset), ...liquidityProviders.slice(0, offset)]);
-const COLUMN_SPEED_S = [34, 28, 40];
+// Names in the order of /images/lp-1..11.png in liquidityProviders.
+const names = ["RBS", "Citibank", "UBS", "Morgan Stanley", "Bank of America", "Barclays", "BNP Paribas", "Citadel", "Deutsche Bank", "Nomura", "Societe Generale"];
+const providers = liquidityProviders.map((src, i) => ({ src, name: names[i] ?? "Liquidity provider" }));
+
+// These PNGs (Bank of America, Barclays, BNP Paribas) carry wide transparent padding, so they render far smaller than the rest.
+const paddedLogos = new Set(["/images/lp-5.png", "/images/lp-6.png", "/images/lp-7.png"]);
 
 const facts = [
-  { value: String(liquidityProviders.length), label: "Core liquidity providers" },
+  { value: `${liquidityProviders.length}`, label: "Core liquidity providers" },
   { value: "STP", label: "No dealing desk" },
   { value: "0.0", label: "Spreads from (pips)" },
 ];
 
+// Each column starts at a different logo so neighbouring columns never line up the same bank.
+const columns = [
+  { offset: 0, motion: "[animation:lp-scroll-up_30s_linear_infinite]", hideOnPhone: false },
+  { offset: 4, motion: "[animation:lp-scroll-down_34s_linear_infinite]", hideOnPhone: false },
+  { offset: 8, motion: "[animation:lp-scroll-up_38s_linear_infinite]", hideOnPhone: true },
+].map((col) => ({ ...col, items: [...providers.slice(col.offset), ...providers.slice(0, col.offset)] }));
+
+function LogoColumn({ items, motion, hidden }: { items: typeof providers; motion: string; hidden: boolean }) {
+  return (
+    // The list is rendered twice so the loop is seamless; the copy is hidden from assistive tech.
+    <div className={`flex flex-col gap-3 group-hover:[animation-play-state:paused] motion-reduce:[animation:none] ${motion}`}>
+      {[0, 1].map((copy) => (
+        <ul key={copy} aria-hidden={copy === 1 || hidden} className="flex flex-col gap-3">
+          {items.map((p) => (
+            <li
+              key={p.src}
+              className="flex h-20 items-center justify-center overflow-hidden rounded-2xl bg-white px-5 ring-1 ring-brand-300/40 shadow-[0_14px_30px_-22px_rgb(61_23_102/0.5)]"
+            >
+              <Image
+                src={p.src}
+                alt={copy === 0 ? p.name : ""}
+                width={180}
+                height={56}
+                className={`h-9 w-full object-contain ${paddedLogos.has(p.src) ? "scale-[2]" : ""}`}
+              />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 export function LiquidityProviders() {
   return (
-    <Section tone="light" className="pt-0 pb-6 sm:pt-0 sm:pb-8">
-      <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-        <div className="min-w-0">
+    <Section tone="light">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        {/* Text stays first on phones; on desktop the logo wall moves to the left. */}
+        <Reveal className="min-w-0 lg:order-2">
           <SectionHeading
             label="Liquidity Providers"
             eyebrow="Built on Trust & Transparency"
@@ -27,45 +66,33 @@ export function LiquidityProviders() {
               </>
             }
           />
-          <dl className="mt-8 grid grid-cols-3 gap-3">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse rounded-2xl border border-line bg-white p-4">
-                <dt className="mt-1 text-xs leading-snug text-muted">{fact.label}</dt>
-                <dd className="font-display text-2xl font-bold text-brand-700 sm:text-3xl">{fact.value}</dd>
+
+          <dl className="relative isolate mt-8 grid grid-cols-3 overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)] text-white shadow-[0_24px_50px_-26px_rgb(61_23_102/0.8)]">
+            <span aria-hidden className="absolute -top-16 -right-10 -z-10 size-48 rounded-full bg-gold-400/20 blur-3xl" />
+            {facts.map((fact, i) => (
+              <div key={fact.label} className={`flex flex-col px-3 py-6 text-center sm:px-5 ${i > 0 ? "border-l border-white/12" : ""}`}>
+                <dt className="order-2 mt-1.5 text-xs leading-snug text-white/70 sm:text-sm">{fact.label}</dt>
+                <dd className="order-1 font-display text-3xl font-bold text-gold-400 sm:text-4xl">{fact.value}</dd>
               </div>
             ))}
           </dl>
-        </div>
 
-        {/* Tilted logo wall: three columns scrolling vertically, the middle one against the others, while a gold beam scans down.
-            Only the first copy of the first column is announced, so screen readers hear each provider once. */}
-        <div className="min-w-0 [perspective:1400px]">
-          <div className="relative h-[24rem] overflow-hidden rounded-[2rem] border border-line bg-[linear-gradient(135deg,rgb(95_37_158/0.06),rgb(253_206_42/0.08))] px-4 shadow-[0_40px_80px_-50px_rgb(95_37_158/0.7)] [mask-image:linear-gradient(180deg,transparent,#000_16%,#000_84%,transparent)] sm:h-[26rem] lg:[transform:rotateY(-12deg)_rotateX(5deg)]">
-            <span aria-hidden className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-              <span className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-gold-400/25 to-transparent [animation:lp-scan_5s_ease-in-out_infinite] motion-reduce:hidden" />
-            </span>
-            <div className="grid h-full grid-cols-2 gap-3 sm:grid-cols-3">
-              {columns.map((column, c) => (
-                <ul
-                  key={c}
-                  className={`flex flex-col gap-3 pb-3 [animation:marquee-y_var(--speed)_linear_infinite] motion-reduce:[animation:none] hover:[animation-play-state:paused] ${c === 2 ? "max-sm:hidden" : ""}`}
-                  style={{ "--speed": `${COLUMN_SPEED_S[c]}s`, animationDirection: c === 1 ? "reverse" : "normal" } as React.CSSProperties}
-                >
-                  {[...column, ...column].map((src, i) => {
-                    const decorative = c > 0 || i >= column.length;
-                    return (
-                      <li
-                        key={src + i}
-                        aria-hidden={decorative}
-                        className="grid h-20 shrink-0 place-items-center rounded-2xl border border-line bg-white px-4 grayscale transition duration-300 hover:border-brand-700/40 hover:grayscale-0 hover:shadow-[0_14px_30px_-20px_rgb(95_37_158/0.6)]"
-                      >
-                        <Image src={src} alt={decorative ? "" : "Liquidity provider logo"} width={160} height={48} className="h-8 w-auto max-w-full object-contain" />
-                      </li>
-                    );
-                  })}
-                </ul>
-              ))}
-            </div>
+          <ButtonLink href={links.register} className="mt-8 rounded-full">
+            Open Live Account
+          </ButtonLink>
+        </Reveal>
+
+        <div
+          aria-label="Our liquidity providers"
+          role="region"
+          className="group relative h-[24rem] overflow-hidden rounded-[2rem] bg-[#f3ecfb] p-3 ring-1 ring-brand-300/40 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)] sm:h-[28rem] sm:p-4"
+        >
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {columns.map((col) => (
+              <div key={col.offset} className={col.hideOnPhone ? "max-sm:hidden" : ""}>
+                <LogoColumn items={col.items} motion={col.motion} hidden={col.offset !== 0} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

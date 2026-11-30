@@ -421,10 +421,10 @@ function ScratchTicket({ time, label, icon, foil, ink, tilt }: ScratchDrop) {
             {icon}
             {label}
           </span>
-          <span className="rounded-full bg-brand-950 px-2.5 py-1 text-[11px] font-bold text-gold-400">{time}</span>
+          <span className="rounded-full bg-brand-700 px-2.5 py-1 text-[11px] font-bold text-gold-400">{time}</span>
         </div>
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#5f259e,#140822_75%)]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#8547c2,#3d1766_75%)]">
           <div
             aria-hidden
             className="h2d-aurora absolute -inset-1/2"
@@ -495,8 +495,8 @@ function ScratchTicket({ time, label, icon, foil, ink, tilt }: ScratchDrop) {
 
         <div aria-hidden className="relative my-3 h-px">
           <span className="absolute inset-x-3 top-0 border-t-2 border-dashed border-brand-700/20" />
-          <span className="absolute top-1/2 -left-6 size-6 -translate-y-1/2 rounded-full bg-brand-950" />
-          <span className="absolute top-1/2 -right-6 size-6 -translate-y-1/2 rounded-full bg-brand-950" />
+          <span className="absolute top-1/2 -left-6 size-6 -translate-y-1/2 rounded-full bg-brand-800" />
+          <span className="absolute top-1/2 -right-6 size-6 -translate-y-1/2 rounded-full bg-brand-800" />
         </div>
 
         <div className="flex items-center justify-between gap-3 px-2 pb-1">
@@ -508,7 +508,7 @@ function ScratchTicket({ time, label, icon, foil, ink, tilt }: ScratchDrop) {
             type="button"
             aria-pressed={revealed}
             onClick={revealed ? cover : reveal}
-            className="inline-flex min-h-11 items-center rounded-full bg-brand-950 px-5 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+            className="inline-flex min-h-11 items-center rounded-full bg-brand-700 px-5 text-sm font-semibold text-white transition hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           >
             {revealed ? "Cover again" : "Reveal"}
           </button>
@@ -549,7 +549,7 @@ function DayArc() {
 
 export function Home2ScratchWin() {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-950 py-20 text-white lg:py-28">
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-[#2a0f50] py-20 text-white lg:py-28">
       <DarkGlow />
       <div className={container}>
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">

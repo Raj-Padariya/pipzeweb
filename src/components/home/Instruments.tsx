@@ -6,6 +6,7 @@ export function Instruments() {
   return (
     <Section tone="muted">
       <SectionHeading
+        align="center"
         label="Market Instruments"
         eyebrow="True STP Trading with Full Transparency"
         title={

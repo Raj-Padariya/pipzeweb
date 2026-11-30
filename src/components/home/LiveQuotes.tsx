@@ -45,6 +45,7 @@ export function LiveQuotes() {
   return (
     <Section id="live-quote" tone="light">
       <SectionHeading
+        align="center"
         label="Live Rates"
         eyebrow="Empowering Traders Worldwide"
         title={

@@ -23,6 +23,7 @@ export function HomeFaq() {
   return (
     <Section tone="light">
       <SectionHeading
+        align="center"
         label="FAQ"
         title={
           <>

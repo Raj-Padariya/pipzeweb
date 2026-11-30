@@ -80,7 +80,7 @@ export function LiveTicker() {
   const items = pickByName(quotes, FEATURED, 6, 15);
 
   return (
-    <div className="relative border-t border-white/10 bg-black/20">
+    <div className="relative border-t border-white/10 bg-white/[0.04]">
       <div className="mx-auto flex max-w-7xl items-center">
         <div className="z-10 flex shrink-0 items-center gap-2 border-r border-white/10 px-4 py-3.5 sm:px-6">
           <StatusDot status={status} />

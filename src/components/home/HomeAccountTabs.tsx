@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { accounts, links } from "@/content/site";
+import { Ribbons } from "./Platforms";
 import { RollingAmount } from "./RollingAmount";
 
 // Local account pages; Pro has no page of its own, so it points at the accounts overview.
@@ -15,7 +16,6 @@ const accountPages: Record<string, string> = {
 };
 
 const HEADLINE_SPECS = ["Spread", "Commission", "Maximum Leverage"];
-const CYCLE_MS = 5000;
 
 const specValue = (specs: readonly (readonly [string, string])[], label: string) => specs.find(([l]) => l === label)?.[1];
 
@@ -35,20 +35,20 @@ const BORDER_SWEEP = {
 const CORNER_GLOW = {
   normal: "bg-[radial-gradient(30rem_20rem_at_0%_0%,rgb(95_37_158/0.7),transparent_70%),radial-gradient(26rem_20rem_at_100%_100%,rgb(95_37_158/0.35),transparent_70%)]",
   recommended:
-    "bg-[radial-gradient(30rem_20rem_at_0%_0%,rgb(253_206_42/0.3),transparent_70%),radial-gradient(26rem_20rem_at_100%_100%,rgb(95_37_158/0.45),transparent_70%)]",
+    "bg-[radial-gradient(30rem_20rem_at_0%_0%,rgb(95_37_158/0.7),transparent_70%),radial-gradient(26rem_20rem_at_100%_100%,rgb(95_37_158/0.45),transparent_70%)]",
 };
 
-export function HomeAccountTabs() {
-  const [active, setActive] = useState(defaultIndex);
-  // Accounts take turns in the spotlight until the visitor picks one or points at the section.
-  const [autoplay, setAutoplay] = useState(true);
-  const [paused, setPaused] = useState(false);
+function CrownIcon({ className }: { className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" />
+    </svg>
+  );
+}
 
-  useEffect(() => {
-    if (!autoplay || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setActive((i) => (i + 1) % accounts.length), CYCLE_MS);
-    return () => window.clearInterval(id);
-  }, [autoplay, paused]);
+export function HomeAccountTabs() {
+  // Pro (the recommended account) is selected on load and stays put until the visitor picks another.
+  const [active, setActive] = useState(defaultIndex);
   const strokeId = `account-stroke-${useId().replace(/:/g, "")}`;
   const account = accounts[active];
   const recommended = account.recommended === true;
@@ -57,7 +57,7 @@ export function HomeAccountTabs() {
   const detailSpecs = account.specs.filter(([label]) => label !== "Minimum Deposits" && !HEADLINE_SPECS.includes(label));
 
   return (
-    <div className="mt-10" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <div className="mt-10">
       <div role="tablist" aria-label="Account types" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {accounts.map((a, i) => {
           const selected = i === active;
@@ -69,16 +69,15 @@ export function HomeAccountTabs() {
               id={`account-tab-${i}`}
               aria-selected={selected}
               aria-controls="account-panel"
-              onClick={() => {
-                setAutoplay(false);
-                setActive(i);
-              }}
+              onClick={() => setActive(i)}
               className={`group relative flex min-h-[5.5rem] flex-col justify-between overflow-hidden rounded-2xl border p-4 text-left transition duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
                 selected
                   ? a.recommended
-                    ? "-translate-y-1 border-gold-400 bg-brand-950 text-white shadow-[0_22px_44px_-16px_rgb(253_206_42/0.8)] ring-4 ring-gold-400/25 hover:-translate-y-1"
+                    ? "-translate-y-1 border-gold-400 bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-[0_22px_44px_-16px_rgb(253_206_42/0.8)] ring-4 ring-gold-400/30 hover:-translate-y-1"
                     : "-translate-y-1 border-brand-700 bg-brand-700 text-white shadow-[0_22px_40px_-18px_rgb(95_37_158/0.95)] ring-4 ring-brand-700/20 hover:-translate-y-1"
-                  : "border-line bg-white text-ink hover:border-brand-700/40 hover:shadow-[0_14px_30px_-22px_rgb(95_37_158/0.6)]"
+                  : a.recommended
+                    ? "border-gold-400 bg-[#fffaeb] text-ink shadow-[0_0_0_3px_rgb(253_206_42/0.25),0_14px_30px_-18px_rgb(253_206_42/0.8)] hover:shadow-[0_0_0_4px_rgb(253_206_42/0.4)]"
+                    : "border-line bg-white text-ink hover:border-brand-700/40 hover:shadow-[0_14px_30px_-22px_rgb(95_37_158/0.6)]"
               }`}
             >
               {/* Light sweep: always on the selected tab, on hover for the rest. */}
@@ -91,39 +90,30 @@ export function HomeAccountTabs() {
               <span className="relative flex items-center justify-between gap-2">
                 <span className="font-display text-lg font-bold">{a.name}</span>
                 {a.recommended && (
-                  <span className="flex items-center gap-1.5 rounded-full bg-gold-400 px-2 py-0.5 text-[11px] font-bold text-brand-950">
-                    <span className="relative flex size-1.5">
-                      <span className="absolute inset-0 animate-ping rounded-full bg-brand-950 opacity-60" />
-                      <span className="relative size-1.5 rounded-full bg-brand-950" />
-                    </span>
-                    Recommended
+                  <span className="relative flex items-center gap-1 overflow-hidden rounded-full bg-gold-400 px-2 py-0.5 text-[11px] font-bold text-brand-950 shadow-[0_0_14px_rgb(253_206_42/0.7)]">
+                    <span aria-hidden className="absolute inset-y-0 left-0 w-1/2 animate-reel-glint bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                    <CrownIcon className="relative size-3" />
+                    <span className="relative">Recommended</span>
                   </span>
                 )}
               </span>
               <span className={`relative text-xs ${selected ? "text-white/80" : "text-muted"}`}>
                 From {specValue(a.specs, "Minimum Deposits")} · Spread {specValue(a.specs, "Spread")?.replace(/^From /, "")}
               </span>
-              {selected && autoplay && (
-                <span
-                  key={`${active}-${paused}`}
-                  aria-hidden
-                  className={`absolute bottom-0 left-0 h-1 w-full origin-left motion-reduce:hidden ${a.recommended ? "bg-gold-400" : "bg-gold-300"}`}
-                  style={{ animation: `row-progress ${CYCLE_MS}ms linear ${paused ? "paused" : "running"} both` }}
-                />
-              )}
+              {selected && <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1 ${a.recommended ? "bg-gold-400" : "bg-gold-300"}`} />}
             </button>
           );
         })}
       </div>
 
-      {/* 1px frame: the rotating conic light shows through as an animated border. */}
+      {/* Thin frame: the rotating conic light shows through as an animated border. */}
       <div
         key={account.name}
-        className={`relative mt-4 overflow-hidden rounded-[2rem] p-px [animation:platform-shot-in_.45s_ease-out_both] ${
-          recommended ? "shadow-[0_40px_90px_-45px_rgb(253_206_42/0.65)]" : "shadow-[0_40px_90px_-45px_rgb(95_37_158/0.8)]"
+        className={`relative mt-4 overflow-hidden rounded-[2rem] [animation:platform-shot-in_.45s_ease-out_both] ${
+          recommended ? "p-[2px] shadow-[0_40px_90px_-45px_rgb(95_37_158/0.8)]" : "p-px shadow-[0_40px_90px_-45px_rgb(95_37_158/0.8)]"
         }`}
       >
-        <div aria-hidden className={`absolute inset-0 ${recommended ? "bg-gold-400/30" : "bg-white/10"}`} />
+        <div aria-hidden className={`absolute inset-0 ${recommended ? "bg-gold-400/60" : "bg-white/10"}`} />
         <div
           aria-hidden
           className={`absolute top-1/2 left-1/2 -mt-[60rem] -ml-[60rem] size-[120rem] animate-[hero-orbit_7s_linear_infinite] motion-reduce:animate-none ${BORDER_SWEEP[tone]}`}
@@ -133,9 +123,26 @@ export function HomeAccountTabs() {
           id="account-panel"
           role="tabpanel"
           aria-labelledby={`account-tab-${active}`}
-          className="theme-dark relative isolate grid overflow-hidden rounded-[calc(2rem-1px)] bg-brand-950 lg:grid-cols-[0.85fr_1.15fr]"
+          className={`theme-dark relative isolate grid overflow-hidden rounded-[calc(2rem-2px)] lg:grid-cols-[0.85fr_1.15fr] ${
+            recommended ? "bg-gradient-to-br from-brand-700 via-brand-800 to-[#2a0f50]" : "bg-gradient-to-br from-brand-800 via-brand-900 to-[#2a0f50]"
+          }`}
         >
           <div aria-hidden className={`absolute inset-0 -z-10 ${CORNER_GLOW[tone]}`} />
+          {/* Diagonal swoosh and curved ribbon, the same backdrop as the PipPro App card. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <Ribbons id="account-panel" tone="dark" className="inset-0 h-full w-full" />
+          </div>
+
+          {/* Diagonal corner ribbon so the recommended account is obvious at a glance. */}
+          {recommended && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-9 -right-14 z-10 w-60 rotate-45 overflow-hidden bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 py-1.5 text-center text-[11px] font-bold tracking-[0.25em] text-brand-950 uppercase shadow-[0_8px_20px_-8px_rgb(253_206_42/0.8)]"
+            >
+              <span className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+              <span className="relative">Recommended</span>
+            </div>
+          )}
 
           {/* Glint that sweeps across the whole panel every few seconds. */}
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -150,12 +157,12 @@ export function HomeAccountTabs() {
 
           <div className="@container flex flex-col p-7 sm:p-8 lg:border-r lg:border-white/10 lg:pb-7">
             {recommended ? (
-              <p className="inline-flex w-fit items-center gap-2 rounded-full bg-gold-400/10 px-3.5 py-1.5 text-xs font-bold tracking-[0.14em] text-gold-400 uppercase shadow-[0_0_28px_-4px_rgb(253_206_42/0.55)] ring-1 ring-gold-400/60">
-                <span className="relative flex size-2">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-gold-400 opacity-75" />
-                  <span className="relative size-2 rounded-full bg-gold-400" />
+              <p className="relative w-fit">
+                <span className="relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 px-4 py-1.5 text-xs font-extrabold tracking-[0.14em] text-brand-950 uppercase">
+                  <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                  <CrownIcon className="relative size-4" />
+                  <span className="relative">Recommended account</span>
                 </span>
-                Recommended account
               </p>
             ) : (
               <p className="text-sm font-semibold tracking-[0.16em] text-gold-400 uppercase">Account type</p>
@@ -170,6 +177,12 @@ export function HomeAccountTabs() {
               >
                 {account.name}
               </span>
+              {recommended && (
+                <span aria-hidden className="relative ml-3 inline-block align-top">
+                  <span className="absolute top-0 left-0 animate-twinkle text-xl text-gold-400 motion-reduce:animate-none">✦</span>
+                  <span className="absolute top-6 left-5 animate-twinkle text-sm text-gold-300 [animation-delay:.7s] motion-reduce:animate-none">✦</span>
+                </span>
+              )}
             </h3>
             <p className="mt-2 max-w-sm text-base leading-relaxed text-white/70 [animation:fadeIn_.6s_.12s_ease-out_both]">{account.tagline}</p>
 

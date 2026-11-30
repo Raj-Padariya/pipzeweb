@@ -33,7 +33,7 @@ const GRID_LINES = "linear-gradient(currentColor 1px, transparent 1px), linear-g
 
 // Animated hero backdrop: a grid that keeps drifting (and lights up gold around the pointer), drifting aurora glows,
 // light beams sweeping across, a price chart drawing itself, twinkling sparks and rising embers.
-export function HeroBackground() {
+export function HeroBackground({ chart = true }: { chart?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -81,6 +81,7 @@ export function HeroBackground() {
       <span className="absolute -top-1/4 left-0 h-[150%] w-24 bg-gradient-to-r from-transparent via-gold-300/[0.08] to-transparent [animation:hero-beam_9s_ease-in-out_4.5s_infinite] motion-reduce:hidden" />
 
       {/* Price chart drawing itself along the lower half. */}
+      {chart && (
       <svg
         viewBox="0 0 1200 300"
         preserveAspectRatio="none"
@@ -111,6 +112,7 @@ export function HeroBackground() {
           <path d={LINE} fill="none" stroke="#fdce2a" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
+      )}
 
       {SPARKS.map((spark) => (
         <span key={spark.left} className="absolute animate-twinkle text-gold-300 motion-reduce:animate-none" style={{ left: spark.left, top: spark.top, animationDelay: spark.delay }}>

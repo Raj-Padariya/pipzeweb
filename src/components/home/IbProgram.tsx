@@ -1,112 +1,114 @@
+import Link from "next/link";
 import { links } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { PipzeMark } from "@/components/ui/PipzeMark";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { IbAudienceTiles } from "./IbAudienceTiles";
-import { IbPartnerCard } from "./IbPartnerCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Staggered so the dust never rises in step.
-const motes = [
-  { left: "30%", delay: "0s", duration: "10s" },
-  { left: "44%", delay: "1.6s", duration: "12s" },
-  { left: "58%", delay: "3.1s", duration: "10s" },
-  { left: "71%", delay: "0.8s", duration: "11s" },
-  { left: "37%", delay: "5.2s", duration: "13s" },
-  { left: "64%", delay: "6.4s", duration: "10s" },
-  { left: "52%", delay: "7.9s", duration: "12s" },
-  { left: "78%", delay: "4.4s", duration: "14s" },
+// Partner types and pillars from the program copy.
+const audiences = [
+  { title: "Individual Introducer", text: "Refer traders and grow your earnings with Pipze.", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" },
+  { title: "Fund Manager", text: "Scale the accounts you manage with premium trading benefits.", icon: "M4 19h16M6 15l4-4 3 3 5-6M14 8h4v4" },
+  { title: "Financial Institution", text: "An institutional program built to scale your business.", icon: "M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5" },
+  { title: "Tools & Technology", text: "The tools, transparency and technology to grow.", icon: "M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Zm-3 9 2 2 4-4" },
 ];
 
-const perks = ["Individual Introducers", "Fund Managers", "Financial Institutions", "Powerful Earning Opportunities", "Premium Trading Benefits", "Full Transparency", "Earn More · Grow Faster"];
+const flow = [
+  { title: "Share your link", icon: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" },
+  { title: "Clients trade", icon: "M4 19h16M7 15V9M12 15V5M17 15v-4" },
+  { title: "You earn", icon: "M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.8 0-4.5 1.3-4.5 3.3 0 4.7 9 2.5 9 7.4 0 2-1.8 3.3-4.5 3.3-2.4 0-4.1-1-4.6-2.6" },
+];
+
+function Glyph({ d, className }: { d: string; className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
 
 export function IbProgram() {
   return (
-    <Section tone="dark">
-      <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[2rem] border border-gold-400/15 bg-[#0e0914]">
-          {/* Spotlight beams falling on the card. */}
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(28rem_30rem_at_78%_0%,rgb(253_206_42/0.18),transparent_70%),radial-gradient(40rem_18rem_at_78%_100%,rgb(253_206_42/0.08),transparent_70%),radial-gradient(30rem_20rem_at_0%_100%,rgb(95_37_158/0.35),transparent_70%)]" />
-          <div aria-hidden className="absolute inset-y-0 right-[12%] -z-10 w-1/3 bg-[linear-gradient(to_bottom,rgb(253_206_42/0.12),transparent_70%)] [clip-path:polygon(35%_0,65%_0,100%_100%,0_100%)]" />
+    <Section tone="muted">
+      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <Reveal className="min-w-0">
+          <SectionHeading
+            label="Partner Program"
+            eyebrow="IB & Institutional"
+            title={
+              <>
+                Earn More. <span>Grow Faster.</span>
+              </>
+            }
+            text="Join Pipze's Introducing Brokers (IB) and Institutional Program to unlock powerful earning opportunities and premium trading benefits. Whether you're an individual introducer, fund manager, or financial institution Pipze empowers you with the tools, transparency, and technology to scale your business."
+          />
 
-          <div className="grid items-center gap-12 p-7 sm:p-10 lg:grid-cols-2 lg:p-14">
-            <div>
-              <p className="flex flex-wrap items-center gap-3 text-[11px] font-bold tracking-[0.22em] text-gold-400 uppercase">
-                Pipze Partner Program
-                <span aria-hidden className="h-3 w-px bg-white/25" />
-                <span className="text-white/55">IB &amp; Institutional</span>
-              </p>
-              <h2 className="mt-5 font-display text-5xl leading-[1.05] font-bold text-white sm:text-6xl">
-                Earn More.
-                <br />
-                <span className="animate-text-shine bg-[linear-gradient(100deg,#f5d77a_0%,#f5d77a_35%,#fff6d1_50%,#f5d77a_65%,#f5d77a_100%)] bg-[length:200%_100%] bg-clip-text text-transparent motion-reduce:animate-none">
-                  Grow Faster.
+          <ol aria-label="How the partner program works" className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+            {flow.map((step, i) => (
+              <li key={step.title} className="relative flex flex-col items-center rounded-2xl bg-white px-2 py-4 text-center ring-1 ring-brand-300/40 shadow-[0_14px_30px_-24px_rgb(61_23_102/0.45)] sm:px-3">
+                <span className="grid size-10 place-items-center rounded-xl bg-brand-700 text-white">
+                  <Glyph d={step.icon} className="size-5" />
                 </span>
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">
-                Join Pipze&apos;s <strong className="font-semibold text-white">Introducing Brokers (IB) and Institutional Program</strong> to unlock powerful earning opportunities and premium trading benefits. Whether you&apos;re an individual introducer, fund manager, or financial institution Pipze empowers you with the tools, transparency, and technology to scale your business.
+                <span className="mt-3 font-display text-sm font-semibold text-ink">{step.title}</span>
+                {i < flow.length - 1 && (
+                  <span aria-hidden className="absolute top-1/2 -right-2.5 z-10 grid size-5 -translate-y-1/2 place-items-center rounded-full bg-gold-400 text-[11px] font-bold text-brand-900 ring-2 ring-white sm:-right-3 sm:size-6">
+                    →
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ButtonLink href={links.login} className="rounded-full">
+              Become an IB
+            </ButtonLink>
+            <Link
+              href="/forex-partner-program/introducing-broker"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500"
+            >
+              Explore the IB program
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="min-w-0">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)] p-5 text-white shadow-[0_30px_60px_-28px_rgb(61_23_102/0.8)] sm:p-7">
+            <span aria-hidden className="pointer-events-none absolute inset-2.5 rounded-[1.6rem] ring-1 ring-white/10" />
+            <span aria-hidden className="absolute -top-24 -right-16 -z-10 size-64 rounded-full bg-gold-400/15 blur-3xl" />
+            <PipzeMark className="pointer-events-none absolute -right-10 -bottom-12 -z-10 size-56 text-white/[0.05]" />
+
+            <div className="flex items-center justify-between gap-3">
+              <p className="flex items-center gap-3">
+                <span className="grid size-11 place-items-center rounded-full bg-white text-brand-700">
+                  <PipzeMark className="size-6" />
+                </span>
+                <span className="font-display text-lg font-semibold">Who it&apos;s for</span>
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={links.login}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex h-12 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-7 text-sm font-bold tracking-[0.12em] text-brand-950 uppercase shadow-[0_14px_36px_-12px_rgb(253_206_42/0.9)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+              <span className="rounded-full bg-gold-400/15 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-gold-400 uppercase ring-1 ring-gold-400/30">
+                Pipze Partner
+              </span>
+            </div>
+
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {audiences.map((a) => (
+                <li
+                  key={a.title}
+                  className="group flex flex-col rounded-2xl bg-white/[0.07] p-5 ring-1 ring-white/10 transition duration-300 hover:-translate-y-0.5 hover:bg-white/[0.11] hover:ring-gold-400/40"
                 >
-                  <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-                  <span className="relative">Become an IB</span>
-                  <span aria-hidden className="relative transition-transform group-hover:translate-x-1">→</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="relative flex flex-col items-center">
-              {/* Gold dust drifting up through the spotlight. */}
-              <div aria-hidden className="pointer-events-none absolute -inset-y-14 -inset-x-6 overflow-hidden motion-reduce:hidden">
-                {motes.map((m) => (
-                  <i
-                    key={m.left}
-                    className="absolute -bottom-2 size-[3px] animate-mote rounded-full bg-gold-100 opacity-0 shadow-[0_0_6px_rgb(253_206_42/0.9)]"
-                    style={{ left: m.left, animationDelay: m.delay, animationDuration: m.duration }}
-                  />
-                ))}
-              </div>
-              <div className="relative w-full max-w-md animate-card-float motion-reduce:animate-none">
-                <IbPartnerCard />
-              </div>
-              <p className="relative mt-12 flex items-center gap-4 text-[10px] font-semibold tracking-[0.3em] text-white/45 uppercase">
-                <span aria-hidden className="h-px w-10 bg-white/20" />
-                Tap to flip
-                <span aria-hidden className="h-px w-10 bg-white/20" />
-              </p>
-            </div>
-          </div>
-
-          <div className="relative mx-4 mb-4 overflow-hidden rounded-[1.5rem] border border-gold-400/15 bg-[radial-gradient(60%_90%_at_50%_0%,rgb(253_206_42/0.08),transparent_60%),linear-gradient(rgb(21_18_31/0.94),rgb(14_12_21/0.94))] sm:mx-7 sm:mb-7 lg:mx-10">
-            <span aria-hidden className="absolute top-0 -left-[40%] z-10 h-px w-[40%] animate-sweep-line bg-gradient-to-r from-transparent via-gold-100 to-transparent motion-reduce:hidden" />
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
-              <p className="flex items-center gap-3 text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
-                <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-gold-400" />
-                Who it&apos;s for
-              </p>
-              <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] text-white/50 uppercase">
-                <span aria-hidden className="size-2 animate-dot-pulse rounded-full bg-gold-400 motion-reduce:animate-none" />
-                Introducers · Managers · Institutions
-              </p>
-            </div>
-            <IbAudienceTiles />
-          </div>
-
-          <div className="relative flex overflow-hidden border-t border-white/10 py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div aria-hidden className="flex w-max shrink-0 animate-perk-marquee items-center motion-reduce:animate-none">
-              {[...perks, ...perks].map((perk, i) => (
-                <span key={i} className="flex items-center gap-6 px-6 text-xs font-semibold tracking-[0.22em] whitespace-nowrap text-gold-300/80 uppercase">
-                  <span className="size-1.5 rotate-45 bg-gold-400/70" />
-                  {perk}
-                </span>
+                  <span className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(150deg,#9a5fd6_0%,#7c3fbd_50%,#6e33b0_100%)] text-white ring-1 ring-white/25 transition group-hover:scale-105">
+                    <Glyph d={a.icon} className="size-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-base font-semibold">{a.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/65">{a.text}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </Section>
   );
 }

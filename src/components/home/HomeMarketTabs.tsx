@@ -3,8 +3,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { instruments, links } from "@/content/site";
 import { MarketArt, MarketIcon, type MarketKey } from "./MarketArt";
+import { Ribbons } from "./Platforms";
 
 type MarketMeta = { key: MarketKey; label: string; href: string; tags: string[] };
+
+// One row of the wireframe wave at the bottom of the panel; `phase` 0..1 bends it between its two shapes.
+const wave = (row: number, phase: number) =>
+  `M0 ${120 + row * 18} C300 ${70 + row * 16 + phase * 60} 500 ${170 + row * 8 - phase * 60} 800 ${100 + row * 18 + phase * 30} S1100 ${80 + row * 20} 1200 ${110 + row * 18}`;
 
 // Local market page, button label, artwork and the instruments named in its copy (keyed by `instruments[].title`).
 const marketMeta: Record<string, MarketMeta> = {
@@ -63,11 +68,22 @@ export function HomeMarketTabs() {
         id="market-panel"
         role="tabpanel"
         aria-labelledby={`market-tab-${active}`}
-        className="theme-dark relative isolate overflow-hidden rounded-[2rem] bg-brand-950 lg:pb-16"
+        className="theme-dark relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-700 via-brand-800 to-[#2a0f50] lg:pb-16"
       >
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.05)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_70%_80%_at_75%_45%,black,transparent)] bg-[size:44px_44px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(34rem_26rem_at_78%_45%,rgb(133_71_194/0.5),transparent_70%),radial-gradient(22rem_16rem_at_0%_0%,rgb(253_206_42/0.1),transparent_70%),radial-gradient(30rem_14rem_at_30%_110%,rgb(95_37_158/0.45),transparent_70%)]" />
+        {/* Animated backdrop: drifting grid, slow aurora glows, a sweeping light beam and a wireframe wave rolling along the bottom. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <Ribbons id="market-panel" tone="dark" className="inset-0 h-full w-full" />
+          <span className="absolute top-[10%] right-[8%] size-[26rem] rounded-full bg-brand-500/40 blur-[100px] [--dx:-6rem] [--dy:4rem] [animation:hero-aurora_16s_ease-in-out_infinite] motion-reduce:[animation:none]" />
+          <span className="absolute -top-24 -left-24 size-[22rem] rounded-full bg-gold-400/15 blur-[100px] [--dx:8rem] [--dy:5rem] [animation:hero-aurora_20s_ease-in-out_infinite] motion-reduce:[animation:none]" />
+          <span className="absolute -bottom-32 left-1/3 size-[24rem] rounded-full bg-brand-600/45 blur-[100px] [--dx:6rem] [--dy:-4rem] [animation:hero-aurora_24s_ease-in-out_infinite] motion-reduce:[animation:none]" />
+          <span className="absolute -top-1/4 left-0 h-[150%] w-32 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent [animation:hero-beam_9s_ease-in-out_infinite] motion-reduce:hidden" />
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-40 w-full opacity-70 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+            {[0, 1, 2, 3, 4, 5].map((row) => (
+              <path key={row} d={wave(row, 0)} fill="none" stroke={row === 2 ? "#fdce2a" : "#d4b3f5"} strokeOpacity={row === 2 ? 0.55 : 0.1 + row * 0.04} strokeWidth={row === 2 ? 2 : 1} vectorEffect="non-scaling-stroke">
+                <animate attributeName="d" dur={`${8 + row}s`} repeatCount="indefinite" values={[0, 1, 0].map((phase) => wave(row, phase)).join(";")} />
+              </path>
+            ))}
+          </svg>
         </div>
 
         <div key={item.title} className="grid gap-6 p-6 [animation:platform-shot-in_.45s_ease-out_both] sm:p-10 md:grid-cols-[1.1fr_0.9fr] md:items-center lg:px-14 lg:pt-14 lg:pb-8">

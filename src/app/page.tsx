@@ -28,8 +28,8 @@ export default function Home() {
         <Hero />
         <Instruments />
         <ScratchWin />
-        <TradeWin />
         <LiveQuotes />
+        <TradeWin />
         <AccountTypes />
         <BonusBanner />
         <Platforms />
