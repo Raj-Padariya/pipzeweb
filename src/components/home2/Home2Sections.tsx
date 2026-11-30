@@ -114,26 +114,114 @@ export function Home2Bento() {
   );
 }
 
-/**
- * Candlestick photo (Freepik free licence, "Image by freepik") behind the step cards.
- * The source is bright candles on black, so it is inverted, desaturated and multiplied onto the
- * section grey, then re-tinted brand purple; the wrapper carries the same grey so the blends stay inside it.
- */
+const BACKDROP_W = 1600;
+const BACKDROP_H = 520;
+const round = (value: number) => Number(value.toFixed(1));
+
+function seeded(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 9301 + 49297) % 233280;
+    return state / 233280;
+  };
+}
+
+/** Illustrative uptrending candles (shape only, no prices), seeded so every render draws the same chart. */
+function candleSeries(count: number, seed: number, top: number, bottom: number) {
+  const random = seeded(seed);
+  let price = 0;
+  const raw = Array.from({ length: count }, () => {
+    const open = price;
+    const close = open + (random() - 0.5) * 10 + 1.8;
+    price = close;
+    return { open, close, high: Math.max(open, close) + random() * 4, low: Math.min(open, close) - random() * 4 };
+  });
+  const max = Math.max(...raw.map((c) => c.high));
+  const min = Math.min(...raw.map((c) => c.low));
+  const toY = (value: number) => round(top + ((max - value) / (max - min)) * (bottom - top));
+  const step = BACKDROP_W / count;
+  return raw.map((c, i) => ({
+    x: round(i * step + step / 2),
+    open: toY(c.open),
+    close: toY(c.close),
+    high: toY(c.high),
+    low: toY(c.low),
+    up: c.close >= c.open,
+    width: round(step * 0.42),
+  }));
+}
+
+const backCandles = candleSeries(46, 11, 110, 470);
+const frontCandles = candleSeries(26, 5, 190, 500);
+const trendLine = frontCandles.map((c, i) => `${i === 0 ? "M" : "L"}${c.x} ${c.close}`).join(" ");
+const trendArea = `${trendLine} L${frontCandles[frontCandles.length - 1].x} ${BACKDROP_H} L${frontCandles[0].x} ${BACKDROP_H} Z`;
+const trendEnd = frontCandles[frontCandles.length - 1];
+const risingSparks = [140, 330, 520, 760, 980, 1180, 1370, 1520].map((x, i) => ({ x, y: 500 - (i % 3) * 18, delay: `${-i * 0.75}s` }));
+
+/** Growth chart behind the step cards: candles, a gold trend line that keeps drawing itself, and rising sparks. */
 function StepsBackdrop() {
   return (
     <div
       aria-hidden
-      className="absolute inset-x-0 bottom-0 -z-10 h-[300px] overflow-hidden bg-[#e7e7e9] [mask-image:linear-gradient(to_bottom,transparent,black_45%)] sm:h-[400px] lg:h-[520px]"
+      className="absolute inset-x-0 bottom-0 -z-10 h-[300px] overflow-hidden bg-[linear-gradient(to_bottom,#e7e7e9,#ece3f8)] [mask-image:linear-gradient(to_bottom,transparent,black_40%)] sm:h-[400px] lg:h-[520px]"
     >
-      <Image
-        src="/images/home2/steps-candles.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-[center_60%] mix-blend-multiply [filter:invert(1)_grayscale(1)_contrast(1.35)]"
-      />
-      <div className="absolute inset-0 bg-brand-600 mix-blend-color" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#e7e7e9]/70 to-transparent" />
+      <svg viewBox={`0 0 ${BACKDROP_W} ${BACKDROP_H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
+        <defs>
+          <linearGradient id="h2-steps-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fdce2a" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#fdce2a" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="h2-steps-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#6e33b0" />
+            <stop offset="1" stopColor="#3d1766" />
+          </linearGradient>
+        </defs>
+
+        <g stroke="#5f259e" strokeOpacity="0.09">
+          {[130, 200, 270, 340, 410, 480].map((y) => (
+            <line key={y} x1="0" x2={BACKDROP_W} y1={y} y2={y} />
+          ))}
+          {Array.from({ length: 16 }, (_, i) => (
+            <line key={i} x1={i * 100 + 50} x2={i * 100 + 50} y1="0" y2={BACKDROP_H} strokeDasharray="2 8" />
+          ))}
+        </g>
+
+        <g fill="#b088ee" stroke="#b088ee" opacity="0.3">
+          {backCandles.map((c) => (
+            <g key={c.x}>
+              <line x1={c.x} x2={c.x} y1={c.high} y2={c.low} strokeWidth="2" />
+              <rect x={round(c.x - c.width / 2)} y={Math.min(c.open, c.close)} width={c.width} height={Math.max(3, round(Math.abs(c.close - c.open)))} rx="3" stroke="none" />
+            </g>
+          ))}
+        </g>
+
+        <path d={trendArea} fill="url(#h2-steps-area)" />
+
+        {frontCandles.map((c) => (
+          <g key={c.x}>
+            <line x1={c.x} x2={c.x} y1={c.high} y2={c.low} stroke={c.up ? "#5f259e" : "#b088ee"} strokeWidth="2.5" strokeLinecap="round" />
+            <rect
+              x={round(c.x - c.width / 2)}
+              y={Math.min(c.open, c.close)}
+              width={c.width}
+              height={Math.max(4, round(Math.abs(c.close - c.open)))}
+              rx="4"
+              fill={c.up ? "url(#h2-steps-body)" : "#ede3fa"}
+              stroke={c.up ? "none" : "#b088ee"}
+              strokeWidth="2"
+            />
+          </g>
+        ))}
+
+        <path d={trendLine} fill="none" stroke="#fdce2a" strokeOpacity="0.25" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={trendLine} fill="none" stroke="#f2b705" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="h2d-trace" />
+        <circle cx={trendEnd.x} cy={trendEnd.close} r="16" fill="#fdce2a" opacity="0.35" className="h2d-pulse" />
+        <circle cx={trendEnd.x} cy={trendEnd.close} r="7" fill="#fdce2a" stroke="#ffffff" strokeWidth="3" />
+
+        {risingSparks.map((spark) => (
+          <circle key={spark.x} cx={spark.x} cy={spark.y} r="4" fill="#fdce2a" className="h2d-rise" style={{ animationDelay: spark.delay }} />
+        ))}
+      </svg>
     </div>
   );
 }
