@@ -26,7 +26,7 @@ export function Home2Instruments() {
           <Reveal>
             <Eyebrow tone="light">Market Instruments</Eyebrow>
             <Title tone="light" className="mt-5">
-              Globally <Accent tone="light">STP Broker</Accent>.
+              Globally <Accent tone="light">STP Broker.</Accent>
             </Title>
           </Reveal>
           <Reveal delay={120}>
@@ -115,9 +115,9 @@ const lpRows = [52, 110, 168];
 // Order route as described on the account pages: client order -> Pipze oneZero MT5 Bridge -> liquidity providers, no dealing desk.
 function OrderRoute() {
   return (
-    <svg viewBox="0 0 520 220" className="h-auto w-full" role="img" aria-label="Your order routed through the Pipze oneZero MT5 Bridge straight to liquidity providers">
+    <svg viewBox="0 0 520 220" className="h-auto w-full" role="img" aria-label="Your order routed through Pipze STP straight to liquidity providers">
       <defs>
-        <linearGradient id="h2-route" x1="0" x2="1">
+        <linearGradient id="h2-route" gradientUnits="userSpaceOnUse" x1="118" y1="0" x2="400" y2="0">
           <stop offset="0" stopColor="#8547c2" />
           <stop offset="1" stopColor="#fdce2a" />
         </linearGradient>
@@ -136,14 +136,14 @@ function OrderRoute() {
       </text>
 
       <rect x="200" y="66" width="120" height="88" rx="20" fill="#5f259e" stroke="#b088ee" strokeOpacity="0.5" />
-      <text x="260" y="98" textAnchor="middle" fontSize="11" fill="#d4b3f5" fontWeight="600" letterSpacing="1.5">
-        PIPZE
-      </text>
-      <text x="260" y="117" textAnchor="middle" fontSize="14" fill="#ffffff" fontWeight="700">
-        oneZero
-      </text>
-      <text x="260" y="135" textAnchor="middle" fontSize="12" fill="#fdce2a" fontWeight="600">
-        MT5 Bridge
+      <circle cx="260" cy="94" r="18" fill="#ffffff" />
+      {/* "p" mark from public/images/logo.svg (its 120-unit circle), scaled into the white disc */}
+      <g transform="translate(260 94) scale(0.27) translate(-60 -60)" fill="#5f259e" fillRule="evenodd">
+        <path d="M45.5954 46.3708C46.1106 54.0987 43.7922 64.1451 52.8082 70.5851C70.0673 82.6922 89.1296 61.8267 77.7953 46.1132C72.3857 38.3852 64.9153 38.6428 53.3234 38.9004C53.0658 29.8844 53.0658 24.7324 47.3986 20.6108C41.7314 16.7469 34.5186 17.0045 29.3666 22.1564C21.6387 29.6268 24.9875 41.9916 34.261 45.3404C37.8674 46.886 41.4738 46.1132 45.5954 46.3708ZM45.5954 38.6428C45.5954 34.5212 46.1106 30.3996 43.7922 27.566C41.2162 24.7324 36.837 24.7324 34.261 27.3084C33.4882 28.0812 26.7906 40.1884 45.5954 38.6428ZM53.3234 46.3708C52.8082 52.8107 52.293 59.7659 56.1569 63.6299C65.4305 72.9035 79.8561 58.7355 70.3249 49.462C66.2033 45.0828 60.0209 46.3708 53.3234 46.3708Z" />
+        <path d="M59.5061 32.4587C68.0069 33.2315 74.7044 32.7163 81.6596 41.2171C86.2964 46.6267 88.8724 56.4155 85.5236 65.1738C82.9476 72.129 77.0228 77.5386 69.2949 79.5994C57.7029 82.6906 53.0661 77.281 45.5957 74.1898C44.8229 82.9482 47.1413 90.4186 43.7925 94.2825C37.3526 94.7977 39.1558 88.1002 39.1558 76.2506C39.1558 68.5226 39.1558 60.5371 39.1558 52.8091H31.6854C31.6854 59.7643 30.9126 91.1914 32.4582 95.0554C34.0038 99.6921 39.9286 103.556 46.3685 101.495C52.2933 99.4345 53.3237 94.2825 53.3237 86.8122C65.1733 89.1306 72.3861 88.873 81.402 82.6906C107.677 64.401 93.5092 22.4124 59.7637 25.246L59.5061 32.4587Z" />
+      </g>
+      <text x="260" y="136" textAnchor="middle" fontSize="15" fill="#ffffff" fontWeight="700">
+        Pipze <tspan fill="#fdce2a">STP</tspan>
       </text>
 
       {lpRows.map((y, i) => (
@@ -182,7 +182,7 @@ export function Home2Stp() {
             <Eyebrow>STP Execution</Eyebrow>
             <p className="mt-5 text-sm font-medium text-gold-400">Trusted by Traders Worldwide</p>
             <Title className="mt-2">
-              Globally <Accent>STP Broker</Accent>.
+              Globally <Accent>STP Broker.</Accent>
             </Title>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
               Pipze forex low spread broker, offers direct market access with 0.0 pip spreads, fast execution, and no dealing desk trade globally with full transparency.

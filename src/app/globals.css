@@ -941,6 +941,45 @@ h3 {
   }
 }
 
+/* Home v2 hero terminal: candles grow in, and the tilted stage flattens as it scrolls into view. */
+.h2d-candle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: h2d-candle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes h2d-candle {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+}
+.h2d-stage {
+  transform: perspective(1800px) rotateX(10deg) scale(0.97);
+  transform-origin: 50% 0;
+}
+@supports (animation-timeline: view()) {
+  .h2d-stage {
+    animation: h2d-stage linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes h2d-stage {
+  from {
+    transform: perspective(1800px) rotateX(24deg) scale(0.92);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h2d-candle,
+  .h2d-stage {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* Home v2 showcase cards: metallic type, card sheen, floating art. */
 .h2d-chip {
   animation: h2d-chip 6s ease-in-out infinite;

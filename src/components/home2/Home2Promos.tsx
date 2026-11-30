@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { instruments, links, prizes } from "@/content/site";
 import { PrizeArt } from "@/components/home/PrizeArt";
 import { Reveal } from "@/components/ui/Reveal";
 import { useMarketData, type QuoteCategory } from "@/components/market/MarketDataProvider";
 import { overviewFaqs } from "@/content/trading-overview";
+import { useReducedMotion } from "./Home2Dark";
 import { Eyebrow, container } from "./Home2More";
 import { Accent, DarkGlow, GhostLink, LightGrid, PillLink, Title } from "./Home2Ui";
 
@@ -221,46 +222,328 @@ const MoonIcon = (
   </svg>
 );
 
-const scratchDrops: { time: string; label: string; icon: ReactNode; tilt: string }[] = [
-  { time: "8 AM", label: "Morning card", icon: SunIcon, tilt: "sm:-rotate-3 sm:-translate-y-5" },
-  { time: "8 PM", label: "Evening card", icon: MoonIcon, tilt: "sm:rotate-3 sm:translate-y-5" },
+type ScratchDrop = {
+  time: string;
+  label: string;
+  icon: ReactNode;
+  /** Foil gradient stops, light to dark. */
+  foil: [string, string, string];
+  ink: string;
+  tilt: string;
+};
+
+const scratchDrops: ScratchDrop[] = [
+  { time: "8 AM", label: "Morning card", icon: SunIcon, foil: ["#fff3bf", "#fdce2a", "#d99a00"], ink: "#22103a", tilt: "sm:-rotate-3 sm:-translate-y-5" },
+  { time: "8 PM", label: "Evening card", icon: MoonIcon, foil: ["#d4b3f5", "#8547c2", "#3d1766"], ink: "#fdce2a", tilt: "sm:rotate-3 sm:translate-y-5" },
 ];
 
-function ScratchTicket({ time, label, icon, tilt }: (typeof scratchDrops)[number]) {
+const BRUSH_RADIUS = 22;
+const REVEAL_AT = 0.45;
+const SPARK_COLORS = ["#fdce2a", "#ffffff", "#d4b3f5"];
+const sparks = Array.from({ length: 16 }, (_, i) => {
+  const angle = (i / 16) * Math.PI * 2;
+  const distance = 80 + (i % 3) * 28;
+  return { dx: Math.round(Math.cos(angle) * distance), dy: Math.round(Math.sin(angle) * distance), color: SPARK_COLORS[i % 3] };
+});
+
+function paintFoil(canvas: HTMLCanvasElement, foil: ScratchDrop["foil"], ink: string) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const { width, height } = canvas;
+  const ratio = width / canvas.clientWidth;
+
+  ctx.globalCompositeOperation = "source-over";
+  const gradient = ctx.createLinearGradient(0, 0, width, height);
+  gradient.addColorStop(0, foil[0]);
+  gradient.addColorStop(0.5, foil[1]);
+  gradient.addColorStop(1, foil[2]);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.strokeStyle = "rgb(255 255 255 / 0.16)";
+  ctx.lineWidth = ratio;
+  for (let x = -height; x < width; x += 8 * ratio) {
+    ctx.beginPath();
+    ctx.moveTo(x, height);
+    ctx.lineTo(x + height, 0);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "rgb(255 255 255 / 0.6)";
+  for (let i = 0; i < 90; i += 1) {
+    ctx.fillRect(Math.random() * width, Math.random() * height, 1.6 * ratio, 1.6 * ratio);
+  }
+
+  ctx.fillStyle = ink;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 ${12 * ratio}px ${getComputedStyle(canvas).fontFamily}`;
+  ctx.fillText("SCRATCH TO REVEAL", width / 2, height / 2 + 40 * ratio);
+}
+
+function ScratchTicket({ time, label, icon, foil, ink, tilt }: ScratchDrop) {
+  const reduced = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const sheenRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const coinRef = useRef<HTMLSpanElement>(null);
+  const prizeRef = useRef<HTMLParagraphElement>(null);
+  const sparksRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const lastPoint = useRef<{ x: number; y: number } | null>(null);
+  const strokeCount = useRef(0);
+  const revealedRef = useRef(false);
   const [revealed, setRevealed] = useState(false);
+  const [touched, setTouched] = useState(false);
+
+  // Repaint the foil whenever the card is covered again or resized (resizing a canvas wipes it).
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || revealed) return;
+    const paint = () => {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      paintFoil(canvas, foil, ink);
+    };
+    paint();
+    const observer = new ResizeObserver(paint);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [revealed, foil, ink]);
+
+  useEffect(() => {
+    const coin = coinRef.current;
+    if (!coin || reduced) return;
+    const wiggle = coin.animate(
+      [
+        { transform: "translateX(-26px) rotate(-14deg)" },
+        { transform: "translateX(26px) rotate(14deg)" },
+      ],
+      { duration: 1300, direction: "alternate", iterations: Infinity, easing: "ease-in-out" },
+    );
+    return () => wiggle.cancel();
+  }, [reduced]);
+
+  const celebrate = () => {
+    if (reduced) return;
+    prizeRef.current?.animate([{ transform: "scale(0.6)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], {
+      duration: 650,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+    Array.from(sparksRef.current?.children ?? []).forEach((spark, i) => {
+      const { dx, dy } = sparks[i];
+      spark.animate(
+        [
+          { transform: "translate(-50%, -50%) scale(0)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 },
+        ],
+        { duration: 900, delay: i * 12, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    });
+  };
+
+  const reveal = () => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+    setRevealed(true);
+    celebrate();
+  };
+
+  const cover = () => {
+    revealedRef.current = false;
+    strokeCount.current = 0;
+    setTouched(false);
+    setRevealed(false);
+  };
+
+  const checkCleared = (canvas: HTMLCanvasElement) => {
+    const ctx = canvas.getContext("2d");
+    if (!ctx || !canvas.width) return;
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let cleared = 0;
+    let sampled = 0;
+    for (let i = 3; i < data.length; i += 4 * 23) {
+      sampled += 1;
+      if (data[i] < 128) cleared += 1;
+    }
+    if (cleared / sampled >= REVEAL_AT) reveal();
+  };
+
+  const scratchAt = (event: ReactPointerEvent<HTMLCanvasElement>) => {
+    const canvas = event.currentTarget;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const ratio = canvas.width / rect.width;
+    const point = { x: (event.clientX - rect.left) * ratio, y: (event.clientY - rect.top) * ratio };
+    const from = lastPoint.current ?? { x: point.x - 0.1, y: point.y };
+    ctx.globalCompositeOperation = "destination-out";
+    // destination-out erases by the stroke's alpha, so the brush must be fully opaque.
+    ctx.strokeStyle = "#000";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = BRUSH_RADIUS * 2 * ratio;
+    ctx.beginPath();
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+    lastPoint.current = point;
+    strokeCount.current += 1;
+    if (strokeCount.current % 12 === 0) checkCleared(canvas);
+  };
+
+  const resetTilt = () => {
+    if (cardRef.current) cardRef.current.style.transform = "";
+    if (sheenRef.current) sheenRef.current.style.opacity = "0";
+  };
+
+  const handleTilt = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (reduced || dragging.current || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    if (cardRef.current) cardRef.current.style.transform = `perspective(900px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 11).toFixed(2)}deg)`;
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = "1";
+      sheenRef.current.style.backgroundPosition = `${(50 - px * 120).toFixed(1)}% 0`;
+    }
+  };
+
   return (
-    <div className={`w-full rounded-[1.6rem] bg-[#f7f2ff] p-3 text-ink shadow-[0_40px_70px_-30px_rgb(0_0_0/0.85)] transition duration-500 sm:hover:rotate-0 sm:hover:translate-y-0 ${tilt}`}>
-      <div className="flex items-center justify-between px-2 pt-1 pb-3">
-        <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-brand-700 uppercase">
-          {icon}
-          {label}
-        </span>
-        <span className="rounded-full bg-brand-950 px-2.5 py-1 text-[11px] font-bold text-gold-400">{time}</span>
-      </div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#3d1766,#140822_75%)]">
-        <div className="absolute inset-0 grid place-content-center text-center text-white">
-          <p className="text-[10px] font-medium tracking-[0.22em] text-white/60 uppercase">Win up to</p>
-          <p className="font-display text-5xl font-semibold text-gold-400">$50</p>
-          <p className="mt-1 text-xs text-white/75">free trading credit</p>
-        </div>
-        <div
-          aria-hidden
-          className={`absolute inset-0 grid place-items-center bg-[repeating-linear-gradient(135deg,#fdce2a_0_10px,#efbb14_10px_20px)] transition-[clip-path] duration-700 ease-out motion-reduce:transition-none ${
-            revealed ? "[clip-path:circle(0%_at_50%_50%)]" : "[clip-path:circle(80%_at_50%_50%)]"
-          }`}
-        >
-          <span className="rounded-full bg-brand-950/90 px-4 py-2 text-[11px] font-bold tracking-[0.22em] text-gold-400 uppercase">Scratch here</span>
-        </div>
-      </div>
-      <button
-        type="button"
-        aria-pressed={revealed}
-        onClick={() => setRevealed((open) => !open)}
-        className="mt-3 flex min-h-11 w-full items-center justify-center rounded-full bg-brand-950 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+    <div onPointerMove={handleTilt} onPointerLeave={resetTilt} className={`w-full transition duration-500 sm:hover:translate-y-0 sm:hover:rotate-0 ${tilt}`}>
+      <div
+        ref={cardRef}
+        className="relative rounded-[1.6rem] bg-[#f7f2ff] p-3 text-ink shadow-[0_40px_70px_-30px_rgb(0_0_0/0.85)] transition-transform duration-300 ease-out select-none"
       >
-        {revealed ? "Cover again" : `Reveal the ${time} card`}
-      </button>
+        <div className="flex items-center justify-between px-2 pt-1 pb-3">
+          <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-brand-700 uppercase">
+            {icon}
+            {label}
+          </span>
+          <span className="rounded-full bg-brand-950 px-2.5 py-1 text-[11px] font-bold text-gold-400">{time}</span>
+        </div>
+
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#5f259e,#140822_75%)]">
+          <div
+            aria-hidden
+            className="h2d-aurora absolute -inset-1/2"
+            style={{ background: "repeating-conic-gradient(from 0deg, rgb(253 206 42 / 0.14) 0 9deg, transparent 9deg 18deg)" }}
+          />
+          <div className="absolute inset-0 grid place-content-center text-center text-white">
+            <p className="text-[10px] font-medium tracking-[0.22em] text-white/65 uppercase">Win up to</p>
+            <p ref={prizeRef} className="font-display text-5xl font-semibold text-gold-400 drop-shadow-[0_0_24px_rgb(253_206_42/0.55)]">
+              $50
+            </p>
+            <p className="mt-1 text-xs text-white/75">free trading credit</p>
+            <a
+              href={links.scratchAndWin}
+              tabIndex={revealed ? 0 : -1}
+              className="mx-auto mt-3 inline-flex min-h-9 items-center rounded-full bg-gold-400 px-4 text-xs font-bold text-brand-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+            >
+              Claim your card
+            </a>
+          </div>
+          <div ref={sparksRef} aria-hidden className="pointer-events-none absolute inset-0">
+            {sparks.map((spark, i) => (
+              <span key={i} className="absolute top-1/2 left-1/2 size-2 rounded-full opacity-0" style={{ background: spark.color }} />
+            ))}
+          </div>
+
+          <canvas
+            ref={canvasRef}
+            aria-hidden
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              dragging.current = true;
+              lastPoint.current = null;
+              resetTilt();
+              setTouched(true);
+              scratchAt(event);
+            }}
+            onPointerMove={(event) => {
+              if (dragging.current) scratchAt(event);
+            }}
+            onPointerUp={(event) => {
+              dragging.current = false;
+              lastPoint.current = null;
+              checkCleared(event.currentTarget);
+            }}
+            onPointerCancel={() => {
+              dragging.current = false;
+              lastPoint.current = null;
+            }}
+            className={`absolute inset-0 size-full cursor-grab touch-none transition-opacity duration-500 active:cursor-grabbing ${
+              revealed ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          />
+          {!revealed && (
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/4 overflow-hidden">
+              <div className="h2d-sweep h-full w-full -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent" />
+            </div>
+          )}
+          <span
+            ref={coinRef}
+            aria-hidden
+            className={`pointer-events-none absolute top-[38%] left-1/2 -ml-6 grid size-12 place-items-center rounded-full border-2 border-white/70 bg-[radial-gradient(circle_at_35%_30%,#fff6cf,#fdce2a_45%,#c98a00)] font-display text-lg font-bold text-brand-950 shadow-[0_10px_20px_-8px_rgb(0_0_0/0.6)] transition-opacity duration-300 ${
+              touched || revealed ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            p
+          </span>
+        </div>
+
+        <div aria-hidden className="relative my-3 h-px">
+          <span className="absolute inset-x-3 top-0 border-t-2 border-dashed border-brand-700/20" />
+          <span className="absolute top-1/2 -left-6 size-6 -translate-y-1/2 rounded-full bg-brand-950" />
+          <span className="absolute top-1/2 -right-6 size-6 -translate-y-1/2 rounded-full bg-brand-950" />
+        </div>
+
+        <div className="flex items-center justify-between gap-3 px-2 pb-1">
+          <p className="text-xs leading-tight text-ink/60">
+            Drops daily
+            <span className="block font-semibold text-ink">No deposit needed</span>
+          </p>
+          <button
+            type="button"
+            aria-pressed={revealed}
+            onClick={revealed ? cover : reveal}
+            className="inline-flex min-h-11 items-center rounded-full bg-brand-950 px-5 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          >
+            {revealed ? "Cover again" : "Reveal"}
+          </button>
+        </div>
+
+        <div
+          ref={sheenRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[1.6rem] opacity-0 mix-blend-overlay transition-opacity duration-300"
+          style={{
+            background: "linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.7) 45%, rgb(212 179 245 / 0.6) 52%, rgb(253 206 42 / 0.5) 58%, transparent 72%) 50% 0 / 250% 100%",
+          }}
+        />
+      </div>
     </div>
+  );
+}
+
+/** Sun-to-moon arc behind the two tickets: one card at 8 AM, one at 8 PM. */
+function DayArc() {
+  const reduced = useReducedMotion();
+  return (
+    <svg aria-hidden viewBox="0 0 600 220" className="absolute inset-x-0 -top-14 -z-10 hidden w-full overflow-visible sm:block">
+      <path id="h2s-day-arc" d="M40 210A260 180 0 0 1 560 210" fill="none" stroke="#fdce2a" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="3 9" className="h2d-dash" />
+      <circle cx="40" cy="210" r="7" fill="#fdce2a" />
+      <circle cx="560" cy="210" r="7" fill="#b088ee" />
+      {!reduced && (
+        <circle r="5" fill="#ffffff">
+          <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear">
+            <mpath href="#h2s-day-arc" />
+          </animateMotion>
+          <animate attributeName="fill" values="#fdce2a;#d4b3f5;#fdce2a" dur="7s" repeatCount="indefinite" />
+        </circle>
+      )}
+    </svg>
   );
 }
 
@@ -284,12 +567,11 @@ export function Home2ScratchWin() {
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
               Scratch &amp; win up to $50 free trading credit daily at 8 AM &amp; 8 PM. No deposit required start trading before you fund your account!
             </p>
-            <dl className="mt-8 w-full max-w-md space-y-4">
+            <dl className="mt-8 grid w-full max-w-lg grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04]">
               {scratchFacts.map((fact) => (
-                <div key={fact.label} className="flex items-baseline gap-3">
-                  <dt className="text-sm text-white/65">{fact.label}</dt>
-                  <span aria-hidden className="flex-1 translate-y-[-3px] border-b border-dashed border-white/20" />
-                  <dd className="font-display text-xl font-semibold text-gold-400">{fact.value}</dd>
+                <div key={fact.label} className="flex flex-col-reverse justify-end gap-1 px-3 py-4 sm:px-5">
+                  <dt className="text-xs text-white/65 sm:text-sm">{fact.label}</dt>
+                  <dd className="font-display text-xl font-semibold whitespace-nowrap text-gold-400 sm:text-2xl">{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -302,6 +584,7 @@ export function Home2ScratchWin() {
           <Reveal delay={120}>
             <div className="relative grid justify-items-center gap-6 py-6 sm:grid-cols-2 sm:gap-6">
               <div aria-hidden className="absolute top-1/2 left-1/2 -z-10 size-[34rem] max-w-full -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(253_206_42/0.2),transparent)]" />
+              <DayArc />
               {scratchDrops.map((drop) => (
                 <div key={drop.time} className="w-full max-w-[19rem]">
                   <ScratchTicket {...drop} />
@@ -428,7 +711,7 @@ export function Home2Faq() {
           <Reveal className="max-w-2xl">
             <Eyebrow tone="light">FAQ</Eyebrow>
             <Title tone="light" className="mt-5">
-              Frequently Asked <Accent tone="light">Questions</Accent>.
+              Frequently Asked <Accent tone="light">Questions.</Accent>
             </Title>
             <p className="mt-5 text-lg leading-relaxed text-muted">Quick answers about accounts, platforms, trading and your funds.</p>
           </Reveal>

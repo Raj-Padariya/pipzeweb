@@ -14,7 +14,7 @@ function subscribeReducedMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-function useReducedMotion() {
+export function useReducedMotion() {
   return useSyncExternalStore(subscribeReducedMotion, () => window.matchMedia(REDUCED_MOTION).matches, () => false);
 }
 
@@ -50,80 +50,6 @@ const ArrowIcon = () => (
 
 /* ---------- Hero ---------- */
 
-const heroFeatures = [
-  {
-    title: "Spreads from 0.0 pips",
-    text: "Raw pricing on the ECN and Zero Spread accounts.",
-    icon: <path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6" />,
-  },
-  {
-    title: "Leverage up to 1:500",
-    text: "Flexible leverage on MetaTrader 5, on every account type.",
-    icon: <path d="M12 4v16M5 9l7-5 7 5M7 20h10" />,
-  },
-  {
-    title: "Negative balance protection",
-    text: "You never lose more than your deposit.",
-    icon: (
-      <>
-        <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" />
-        <path d="m9 12 2 2 4-4" />
-      </>
-    ),
-  },
-];
-
-function HeroFeatureCard() {
-  const { index, setIndex, running, pause, resume } = useAutoStep(heroFeatures.length, 4200);
-  const feature = heroFeatures[index];
-
-  return (
-    <div
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocus={pause}
-      onBlur={resume}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-brand-950 p-5 text-white shadow-[0_30px_60px_-24px_rgb(34_16_58/0.7)]"
-    >
-      <div aria-hidden className="absolute -top-16 -right-12 size-40 rounded-full bg-brand-500/40 blur-3xl" />
-      <div className="relative flex items-start justify-between gap-4">
-        <span key={index} className="h2-fade-in grid size-11 place-items-center rounded-xl bg-gold-400 text-brand-950">
-          <Icon className="size-5">{feature.icon}</Icon>
-        </span>
-        <Link
-          href="/forex-trading-accounts/overview"
-          aria-label="Compare Pipze accounts"
-          className="grid size-11 place-items-center rounded-full border border-white/25 text-white transition hover:border-gold-400 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-        >
-          <ArrowIcon />
-        </Link>
-      </div>
-      <div key={feature.title} className="h2-fade-in relative mt-4 min-h-[4.75rem]" aria-live="polite">
-        <p className="font-display text-lg font-semibold">{feature.title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-white/70">{feature.text}</p>
-      </div>
-      <div className="relative mt-2 flex gap-2">
-        {heroFeatures.map((f, i) => (
-          <button
-            key={f.title}
-            type="button"
-            aria-label={`Show ${f.title}`}
-            aria-current={i === index}
-            onClick={() => setIndex(i)}
-            className="grid h-8 flex-1 place-items-center focus-visible:outline-2 focus-visible:outline-gold-400"
-          >
-            <span className="block h-0.5 w-full overflow-hidden rounded-full bg-white/20">
-              {i === index && (
-                <span key={`${index}-${running}`} className={`block h-full origin-left bg-gold-400 ${running ? "[animation:h2-progress_4.2s_linear_both]" : ""}`} />
-              )}
-            </span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const heroToasts = [
   {
     title: "Order sent to market",
@@ -152,13 +78,13 @@ const heroToasts = [
   },
 ];
 
-/** One notification at a time, sliding in at the top corner of the chart card. */
+/** One notification at a time, sliding in at the top corner of the terminal. */
 function HeroToasts() {
   const { index } = useAutoStep(heroToasts.length, 2800);
   const toast = heroToasts[index];
 
   return (
-    <div aria-hidden className="absolute right-5 bottom-7 hidden w-56 min-[1360px]:block">
+    <div aria-hidden className="absolute -top-20 -right-6 z-10 hidden w-64 lg:block">
       <div
         key={index}
         className="h2d-toast-in flex items-center gap-3 rounded-2xl border border-[#ece3f7] bg-white p-3 shadow-[0_20px_44px_-18px_rgb(61_23_102/0.45)]"
@@ -175,17 +101,65 @@ function HeroToasts() {
   );
 }
 
-/* Illustrative price lines (shape only, no prices) for the market tabs in the hero card. */
-const heroMarkets = [
-  { name: "Forex", path: "M0 150 C 60 140, 90 100, 150 110 S 240 150, 300 92 S 420 44, 500 34", end: 34 },
-  { name: "Indices", path: "M0 160 C 70 152, 110 128, 170 92 S 270 104, 330 72 S 430 58, 500 24", end: 24 },
-  { name: "Metals", path: "M0 140 C 50 150, 120 160, 180 122 S 280 62, 350 82 S 450 52, 500 30", end: 30 },
-  { name: "Crypto", path: "M0 120 C 60 168, 110 62, 170 112 S 260 34, 330 100 S 440 14, 500 38", end: 38 },
+/* Illustrative candles only (shapes, no prices), seeded so the server and the browser draw the same chart. */
+const heroSymbols = [
+  { symbol: "EURUSD", market: "Forex", seed: 7 },
+  { symbol: "XAUUSD", market: "Metals", seed: 19 },
+  { symbol: "US30", market: "Indices", seed: 31 },
+  { symbol: "USOIL", market: "Energies", seed: 43 },
+  { symbol: "AAPL", market: "Shares", seed: 57 },
 ];
 
-function HeroMarketCard() {
-  const { index, setIndex, pause, resume } = useAutoStep(heroMarkets.length, 3600);
-  const market = heroMarkets[index];
+const CHART_W = 560;
+const CHART_H = 240;
+const CANDLE_COUNT = 30;
+const round = (value: number) => Number(value.toFixed(2));
+
+function makeCandles(seed: number) {
+  let state = seed;
+  const random = () => {
+    state = (state * 9301 + 49297) % 233280;
+    return state / 233280;
+  };
+  let price = 100;
+  const raw = Array.from({ length: CANDLE_COUNT }, () => {
+    const open = price;
+    const close = open + (random() - 0.42) * 7;
+    price = close;
+    return { open, close, high: Math.max(open, close) + random() * 3, low: Math.min(open, close) - random() * 3 };
+  });
+  const max = Math.max(...raw.map((c) => c.high));
+  const min = Math.min(...raw.map((c) => c.low));
+  const toY = (value: number) => round(24 + ((max - value) / (max - min)) * (CHART_H - 48));
+  const step = CHART_W / CANDLE_COUNT;
+  return raw.map((c, i) => ({
+    x: round(i * step + step / 2),
+    open: toY(c.open),
+    close: toY(c.close),
+    high: toY(c.high),
+    low: toY(c.low),
+    up: c.close >= c.open,
+  }));
+}
+
+const heroCharts = heroSymbols.map((s) => makeCandles(s.seed));
+
+const sparklines = heroCharts.map((candles) =>
+  candles.map((c, i) => `${i === 0 ? "M" : "L"}${round((c.x / CHART_W) * 64)} ${round((c.close / CHART_H) * 22)}`).join(" "),
+);
+
+const ticketRows = [
+  { label: "Spreads", value: "from 0.0 pips" },
+  { label: "Leverage", value: "up to 1:500" },
+  { label: "Execution", value: "STP" },
+  { label: "Balance", value: "Protected" },
+];
+
+function HeroTerminal() {
+  const { index, setIndex, pause, resume } = useAutoStep(heroSymbols.length, 4200);
+  const active = heroSymbols[index];
+  const candles = heroCharts[index];
+  const last = candles[candles.length - 1];
 
   return (
     <div
@@ -193,59 +167,94 @@ function HeroMarketCard() {
       onMouseLeave={resume}
       onFocus={pause}
       onBlur={resume}
-      className="relative rounded-[28px] border border-[#ece3f7] bg-white p-5 shadow-[0_40px_90px_-40px_rgb(61_23_102/0.5)] sm:p-6 lg:pb-36"
+      className="overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(160deg,#22103a,#140822_60%)] text-white shadow-[0_70px_120px_-50px_rgb(61_23_102/0.85)]"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-brand-700 text-white">
-            <Icon className="size-5">
-              <path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6" />
-            </Icon>
-          </span>
-          <span>
-            <span className="block text-sm font-semibold text-ink">Trade on MetaTrader 5</span>
-            <span className="block text-xs text-ink/60">Desktop, web and mobile</span>
-          </span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4edfc] px-3 py-1 text-xs font-medium text-brand-700">
-          <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-brand-600" />
+      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
+        <span aria-hidden className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-white/20" />
+          <span className="size-2.5 rounded-full bg-white/20" />
+          <span className="size-2.5 rounded-full bg-gold-400" />
+        </span>
+        <p className="text-xs font-medium text-white/60">MetaTrader 5 · Pipze</p>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-gold-400">
+          <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-gold-400" />
           STP
         </span>
       </div>
 
-      <div className="mt-5 flex gap-1 rounded-xl bg-[#f7f3fc] p-1" aria-label="Markets">
-        {heroMarkets.map((m, i) => (
-          <button
-            key={m.name}
-            type="button"
-            aria-pressed={i === index}
-            onClick={() => setIndex(i)}
-            className={`min-h-10 flex-1 rounded-lg text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-brand-600 sm:text-sm ${
-              i === index ? "bg-white text-brand-700 shadow-[0_2px_8px_-2px_rgb(61_23_102/0.25)]" : "text-ink/60 hover:text-ink"
-            }`}
-          >
-            {m.name}
-          </button>
-        ))}
+      <div className="grid md:grid-cols-[12rem_minmax(0,1fr)] lg:grid-cols-[13rem_minmax(0,1fr)_15rem]">
+        <div role="group" aria-label="Watchlist" className="hidden border-r border-white/10 p-3 md:block">
+          <p className="px-2.5 pb-2 text-[11px] font-semibold tracking-[0.18em] text-white/45 uppercase">Watchlist</p>
+          {heroSymbols.map((s, i) => (
+            <button
+              key={s.symbol}
+              type="button"
+              aria-pressed={i === index}
+              onClick={() => setIndex(i)}
+              className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2.5 text-left transition focus-visible:outline-2 focus-visible:outline-gold-400 ${
+                i === index ? "bg-white/10" : "hover:bg-white/5"
+              }`}
+            >
+              <span>
+                <span className="block text-sm font-semibold">{s.symbol}</span>
+                <span className="block text-[11px] text-white/50">{s.market}</span>
+              </span>
+              <svg aria-hidden viewBox="0 0 64 22" className="h-5 w-14">
+                <path d={sparklines[i]} fill="none" stroke={i === index ? "#fdce2a" : "#b088ee"} strokeWidth="1.5" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ))}
+        </div>
+
+        <div className="p-4 sm:p-5">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-display text-lg font-semibold">
+              {active.symbol}
+              <span className="ml-2 text-xs font-medium text-white/50">{active.market} · H1</span>
+            </p>
+            <p className="text-[11px] text-white/45">Illustrative chart</p>
+          </div>
+          <svg viewBox={`0 0 ${CHART_W} ${CHART_H}`} className="mt-3 h-auto w-full" role="img" aria-label={`Illustrative ${active.symbol} candlestick chart`}>
+            {[60, 120, 180].map((y) => (
+              <line key={y} x1="0" x2={CHART_W} y1={y} y2={y} stroke="#ffffff" strokeOpacity="0.06" />
+            ))}
+            <g key={active.symbol}>
+              {candles.map((c, i) => (
+                <g key={c.x} className="h2d-candle" style={{ animationDelay: `${i * 45}ms` }}>
+                  <line x1={c.x} x2={c.x} y1={c.high} y2={c.low} stroke={c.up ? "#fdce2a" : "#b088ee"} strokeWidth="1.2" />
+                  <rect
+                    x={c.x - 4.5}
+                    y={Math.min(c.open, c.close)}
+                    width="9"
+                    height={Math.max(1.5, round(Math.abs(c.close - c.open)))}
+                    rx="1.5"
+                    fill={c.up ? "#fdce2a" : "#8547c2"}
+                  />
+                </g>
+              ))}
+            </g>
+            <line x1="0" x2={CHART_W} y1={last.close} y2={last.close} stroke="#fdce2a" strokeOpacity="0.55" strokeDasharray="4 5" />
+            <circle cx={last.x} cy={last.close} r="9" fill="#fdce2a" opacity="0.3" className="h2d-pulse" />
+          </svg>
+        </div>
+
+        <div aria-hidden className="hidden border-l border-white/10 p-5 lg:block">
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-white/45 uppercase">New order</p>
+          <p className="mt-1 font-display text-lg font-semibold">{active.symbol}</p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <span className="grid h-11 place-items-center rounded-xl bg-white/10 text-sm font-semibold">Sell</span>
+            <span className="grid h-11 place-items-center rounded-xl bg-gold-400 text-sm font-bold text-brand-950 shadow-[0_0_0_6px_rgb(253_206_42/0.15)]">Buy</span>
+          </div>
+          <dl className="mt-5 space-y-3 text-sm">
+            {ticketRows.map((row) => (
+              <div key={row.label} className="flex items-center justify-between gap-3 border-b border-white/10 pb-3 last:border-0">
+                <dt className="text-white/55">{row.label}</dt>
+                <dd className="font-semibold">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-
-      <svg viewBox="0 0 520 180" className="mt-5 h-auto w-full" role="img" aria-label={`Illustrative ${market.name} price line`}>
-        <defs>
-          <linearGradient id="h2l-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8547c2" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#8547c2" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        {[45, 90, 135].map((y) => (
-          <line key={y} x1="0" x2="520" y1={y} y2={y} stroke="#5f259e" strokeOpacity="0.1" strokeDasharray="4 6" />
-        ))}
-        <path key={`a-${market.name}`} d={`${market.path} L500 180 L0 180 Z`} fill="url(#h2l-area)" className="h2-fade-in" />
-        <path key={`l-${market.name}`} d={market.path} fill="none" stroke="#6e33b0" strokeWidth="2.5" strokeLinecap="round" pathLength={1} className="h2d-trace" />
-        <line x1="500" x2="500" y1={market.end} y2="180" stroke="#fdce2a" strokeDasharray="3 5" />
-        <circle cx="500" cy={market.end} r="12" fill="#fdce2a" opacity="0.25" className="animate-pulse" />
-        <circle cx="500" cy={market.end} r="5.5" fill="#fdce2a" stroke="white" strokeWidth="2" />
-      </svg>
-
     </div>
   );
 }
@@ -270,94 +279,84 @@ export function LightHero() {
     <section onPointerMove={handleMove} onPointerLeave={handleLeave} className="relative isolate overflow-hidden bg-white text-ink">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(95_37_158/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(95_37_158/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_65%_45%,black,transparent)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(95_37_158/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(95_37_158/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_30%,black,transparent)]"
       />
-      <div aria-hidden className="absolute -top-48 -right-40 -z-10 size-[46rem] rounded-full bg-[#ead9fb] opacity-80 blur-3xl" />
-      <div aria-hidden className="absolute -bottom-32 -left-40 -z-10 h-80 w-[38rem] rounded-full bg-gold-400/20 blur-3xl" />
+      <div aria-hidden className="absolute -top-56 left-1/2 -z-10 h-[40rem] w-[60rem] -translate-x-1/2 rounded-full bg-[#ead9fb] opacity-80 blur-3xl" />
+      <div aria-hidden className="absolute bottom-0 left-1/2 -z-10 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-gold-400/20 blur-3xl" />
       <div
         aria-hidden
         className="absolute inset-0 -z-10"
         style={{
-          background: "radial-gradient(30rem 22rem at calc(65% + var(--mx, 0) * 60%) calc(45% + var(--my, 0) * 60%), rgb(176 136 238 / 0.18), transparent 70%)",
+          background: "radial-gradient(30rem 22rem at calc(50% + var(--mx, 0) * 60%) calc(35% + var(--my, 0) * 60%), rgb(176 136 238 / 0.18), transparent 70%)",
         }}
       />
 
-      <div className={`${container} relative grid items-center gap-16 pt-40 pb-20 sm:pt-48 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-52 lg:pb-32`}>
-        <div className="relative z-10">
-          <p className="h2-fade-in inline-flex items-center gap-2 rounded-full border border-[#e6d8f7] bg-white/80 py-1.5 pr-4 pl-1.5 text-xs font-medium text-ink/70 shadow-sm">
-            <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">New</span>
-            50% deposit bonus, up to $40,000*
-          </p>
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.04] font-semibold tracking-tight sm:text-6xl lg:text-[3.9rem] xl:text-[4.4rem]">
-            {headline.map((line, row) => (
-              <span key={line.join(" ")} className="block lg:whitespace-nowrap">
-                {line.map((word, col) => {
-                  const accent = word === "Modern";
-                  return (
-                    <Fragment key={word}>
-                      <span
-                        className={`h2d-word ${accent ? "h2d-mark relative font-serif font-medium text-brand-700 italic" : ""}`}
-                        style={{ animationDelay: `${0.15 + (row * 3 + col) * 0.09}s` }}
-                      >
-                        {word}
-                      </span>{" "}
-                    </Fragment>
-                  );
-                })}
-              </span>
-            ))}
-          </h1>
-          <p className="h2d-word mt-7 max-w-md text-lg leading-relaxed text-ink/70 [animation-delay:0.75s]">
-            Move forward confidently and trade like a pro. Pipze brings you a modern trading platform that simplifies forex trading.
-          </p>
-          <div className="h2d-word mt-9 w-full [animation-delay:0.9s]">
-            <div className="flex flex-wrap gap-3">
-            <a
-              href={links.register}
-              className="group inline-flex min-h-14 items-center gap-3 rounded-xl bg-brand-700 px-7 text-base font-semibold text-white shadow-[0_16px_34px_-14px_rgb(95_37_158/0.75)] transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-            >
-              Open Live Account
-              <span className="transition-transform group-hover:translate-x-1">
-                <ArrowIcon />
-              </span>
-            </a>
-            <a
-              href={links.demo}
-              className="inline-flex min-h-14 items-center rounded-xl border border-ink/15 bg-white px-7 text-base font-medium text-ink transition hover:border-brand-700 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-            >
-              Try a free demo
-            </a>
-            </div>
-          </div>
-          <div className="h2d-word mt-10 w-full [animation-delay:1.05s]">
-            <div className="flex items-center gap-4">
-            <span className="relative grid size-12 place-items-center rounded-full bg-[#f4edfc] text-brand-700">
-              <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-brand-400/50" />
-              <Icon className="size-5">
-                <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-                <path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2v-2Zm16 0a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2v-2Z" />
-              </Icon>
+      <div className={`${container} relative pt-40 pb-20 text-center sm:pt-48 lg:pb-36`}>
+        <p className="h2-fade-in inline-flex items-center gap-2 rounded-full border border-[#e6d8f7] bg-white/80 py-1.5 pr-4 pl-1.5 text-xs font-medium text-ink/70 shadow-sm">
+          <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-[11px] font-semibold text-white">New</span>
+          50% deposit bonus, up to $40,000*
+        </p>
+        <h1 className="mt-6 font-display text-[2.6rem] leading-[1.04] font-semibold tracking-tight sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]">
+          {headline.map((line, row) => (
+            <span key={line.join(" ")} className="block lg:whitespace-nowrap">
+              {line.map((word, col) => {
+                const accent = word === "Modern";
+                return (
+                  <Fragment key={word}>
+                    <span
+                      className={`h2d-word ${accent ? "h2d-mark relative font-serif font-medium text-brand-700 italic" : ""}`}
+                      style={{ animationDelay: `${0.15 + (row * 3 + col) * 0.09}s` }}
+                    >
+                      {word}
+                    </span>{" "}
+                  </Fragment>
+                );
+              })}
             </span>
-            <p className="font-display text-base leading-tight font-semibold">
-              24/7 Professional
-              <br />
-              Customer Support
-            </p>
-            </div>
+          ))}
+        </h1>
+        <p className="h2d-word mt-7 w-full max-w-xl text-lg leading-relaxed text-ink/70 [animation-delay:0.75s]">
+          Move forward confidently and trade like a pro. Pipze brings you a modern trading platform that simplifies forex trading.
+        </p>
+        <div className="h2d-word mt-9 w-full [animation-delay:0.9s]">
+          <div className="flex flex-wrap justify-center gap-3">
+          <a
+            href={links.register}
+            className="group inline-flex min-h-14 items-center gap-3 rounded-xl bg-brand-700 px-7 text-base font-semibold text-white shadow-[0_16px_34px_-14px_rgb(95_37_158/0.75)] transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Open Live Account
+            <span className="transition-transform group-hover:translate-x-1">
+              <ArrowIcon />
+            </span>
+          </a>
+          <a
+            href={links.demo}
+            className="inline-flex min-h-14 items-center rounded-xl border border-ink/15 bg-white px-7 text-base font-medium text-ink transition hover:border-brand-700 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          >
+            Try a free demo
+          </a>
+          </div>
+        </div>
+        <div className="h2d-word mt-8 w-full [animation-delay:1.05s]">
+          <div className="flex items-center justify-center gap-3">
+          <span className="relative grid size-10 place-items-center rounded-full bg-[#f4edfc] text-brand-700">
+            <span aria-hidden className="absolute inset-0 animate-ping rounded-full border border-brand-400/50" />
+            <Icon className="size-5">
+              <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+              <path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2v-2Zm16 0a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2v-2Z" />
+            </Icon>
+          </span>
+          <p className="font-display text-sm font-semibold">24/7 Professional Customer Support</p>
           </div>
         </div>
 
-        <div className="h2d-word relative mx-auto w-full max-w-xl [animation-delay:0.5s] lg:mr-0">
-          <div className="h2d-parallax relative" style={{ transform: "translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -10px), 0)" }}>
-            <HeroMarketCard />
-            <HeroToasts />
+        <div className="h2d-word relative mt-16 w-full max-w-6xl text-left [animation-delay:0.6s] lg:mt-20">
+          <div className="h2d-parallax" style={{ transform: "translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -8px), 0)" }}>
+            <div className="h2d-stage">
+              <HeroTerminal />
+            </div>
           </div>
-          <div
-            className="h2d-parallax relative z-10 mt-5 lg:absolute lg:-bottom-24 lg:-left-20 lg:mt-0 lg:w-72"
-            style={{ transform: "translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px), 0)" }}
-          >
-            <HeroFeatureCard />
-          </div>
+          <HeroToasts />
         </div>
       </div>
     </section>
