@@ -74,9 +74,9 @@ export default function PaymentOptionsPage() {
           </div>
         </Section>
 
-        <section className="relative isolate overflow-hidden py-20 sm:py-24">
+        <section className="theme-dark relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24">
           <Image src={img("info-banner-back.jpg")} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-surface-muted/90" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-brand-950/90" />
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <SectionHeading
               eyebrow="Payment Options"

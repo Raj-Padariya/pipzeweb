@@ -90,7 +90,7 @@ export default function Mt5ForexBrokerPage() {
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <SectionHeading
@@ -104,7 +104,7 @@ export default function Mt5ForexBrokerPage() {
               />
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {mt5BuiltFor.points.map((point, i) => (
-                  <Reveal key={point} delay={i * 50} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5">
+                  <Reveal key={point} delay={i * 50} className="band-card flex items-center gap-3 rounded-2xl px-4 py-3.5">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-700 text-white">
                       <Check />
                     </span>

@@ -158,7 +158,7 @@ export function MarketDetailSections({
         </ul>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="dark" glow="center">
         <Reveal className="grid gap-10 overflow-hidden rounded-[32px] bg-brand-700 p-8 text-white sm:p-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
           <div>
             <div className="flex items-center gap-4">

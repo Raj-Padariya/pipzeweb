@@ -93,7 +93,7 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
           </Section>
         )}
 
-        <Section tone={content.master ? "muted" : "light"}>
+        <Section tone="dark" glow="top">
           <SectionHeading
             align="center"
             eyebrow="Empowering Traders Worldwide"
@@ -104,7 +104,7 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
             }
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-            <Reveal className="flex flex-col overflow-hidden rounded-[32px] border border-line bg-white lg:row-span-2">
+            <Reveal className="band-card flex flex-col overflow-hidden rounded-[32px] lg:row-span-2">
               <div className="p-6 sm:p-8">
                 <h3 className="font-display text-2xl font-bold text-ink">{mobileWhy[0].title}</h3>
                 {mobileWhy[0].text.map((p) => (
@@ -124,7 +124,7 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
               </div>
             </Reveal>
             {mobileWhy.slice(1).map((item, i) => (
-              <Reveal key={item.title} delay={(i + 1) * 80} className="rounded-[32px] border border-line bg-white p-6 sm:p-8">
+              <Reveal key={item.title} delay={(i + 1) * 80} className="band-card rounded-[32px] p-6 sm:p-8">
                 <span className="grid size-10 place-items-center rounded-xl bg-brand-700 font-display text-sm font-bold text-white">{`0${i + 2}`}</span>
                 <h3 className="mt-4 font-display text-xl font-bold text-ink">{item.title}</h3>
                 {item.text.map((p) => (

@@ -80,7 +80,7 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <SectionHeading
             eyebrow="Technical analysis"
             title={
@@ -91,8 +91,8 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {analysis.map((card, i) => (
-              <Reveal key={card.title} delay={i * 70} className="group flex flex-col rounded-[24px] border border-line bg-white p-5 transition hover:-translate-y-1 hover:border-brand-700/30 hover:shadow-lg hover:shadow-brand-700/5">
-                <div className="grid h-36 place-items-center rounded-2xl bg-surface-muted">
+              <Reveal key={card.title} delay={i * 70} className="band-card group flex flex-col rounded-[24px] p-5 transition hover:-translate-y-1">
+                <div className="grid h-36 place-items-center rounded-2xl bg-white">
                   <Image src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} className="h-28 w-auto transition duration-500 group-hover:scale-105" />
                 </div>
                 <h3 className="mt-5 font-display text-base font-bold text-ink">{card.title}</h3>

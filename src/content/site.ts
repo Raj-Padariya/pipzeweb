@@ -113,30 +113,30 @@ export const nav: NavGroup[] = [
   },
   {
     label: "Academy",
-    href: `${SITE}/forex-academy`,
+    href: "/forex-academy",
     columns: [
       {
         items: [
-          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: `${SITE}/forex-academy` },
-          { label: "eBooks", desc: "Download expert trading guides", href: `${SITE}/forex-academy/ebooks` },
-          { label: "News & Blog", desc: "Stay ahead with market insights", href: `${SITE}/forex-academy/news-events` },
-          { label: "Terminology", desc: "Master the language of trading", href: `${SITE}/forex-academy/terminology` },
-          { label: "Courses", desc: "Structured learning for all levels", href: `${SITE}/forex-academy/courses` },
-          { label: "Webinars", desc: "Live sessions with market experts", href: `${SITE}/forex-academy/webinars` },
+          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: "/forex-academy" },
+          { label: "eBooks", desc: "Download expert trading guides", href: "/forex-academy/ebooks" },
+          { label: "News & Blog", desc: "Stay ahead with market insights", href: "/forex-academy/news-events" },
+          { label: "Terminology", desc: "Master the language of trading", href: "/forex-academy/terminology" },
+          { label: "Courses", desc: "Structured learning for all levels", href: "/forex-academy/courses" },
+          { label: "Webinars", desc: "Live sessions with market experts", href: "/forex-academy/webinars" },
         ],
       },
     ],
   },
   {
     label: "Market Analysis",
-    href: `${SITE}/forex-market-analysis`,
+    href: "/forex-market-analysis",
     columns: [
       {
         items: [
-          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: `${SITE}/forex-market-analysis` },
+          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: "/forex-market-analysis" },
           { label: "Economic Calendar", desc: "Track major global events in real time", href: `${SITE}/forex-market-analysis/calendar` },
-          { label: "News and Analysis", desc: "Expert insights at your fingertips", href: `${SITE}/forex-market-analysis/news` },
-          { label: "Trading Signal", desc: "Daily trade ideas from our analysts", href: `${SITE}/forex-market-analysis/signals` },
+          { label: "News and Analysis", desc: "Expert insights at your fingertips", href: "/forex-market-analysis/news" },
+          { label: "Trading Signal", desc: "Daily trade ideas from our analysts", href: "/forex-market-analysis/signals" },
           { label: "Profit Calculator", desc: "Instantly estimate trade outcomes", href: `${SITE}/forex-market-analysis/calculator` },
         ],
       },
@@ -152,14 +152,14 @@ export const nav: NavGroup[] = [
   },
   {
     label: "Partner Program",
-    href: `${SITE}/forex-partner-program/pipze-overview`,
+    href: "/forex-partner-program/pipze-overview",
     columns: [
       {
         items: [
-          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: `${SITE}/forex-partner-program/pipze-overview` },
-          { label: "Introducing Broker", desc: "Earn commissions by referring clients", href: `${SITE}/forex-partner-program/introducing-broker` },
-          { label: "Switch Bonus Promotion", desc: "CPA & hybrid commission structures", href: `${SITE}/forex-partner-program/switch-bonus-promotions` },
-          { label: "Marketing Support", desc: "CPA & hybrid commission structures", href: `${SITE}/forex-partner-program/marketing-supports` },
+          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: "/forex-partner-program/pipze-overview" },
+          { label: "Introducing Broker", desc: "Earn commissions by referring clients", href: "/forex-partner-program/introducing-broker" },
+          { label: "Switch Bonus Promotion", desc: "CPA & hybrid commission structures", href: "/forex-partner-program/switch-bonus-promotions" },
+          { label: "Marketing Support", desc: "CPA & hybrid commission structures", href: "/forex-partner-program/marketing-supports" },
         ],
       },
     ],
@@ -419,14 +419,14 @@ export const footerColumns: { title: string; href?: string; links: FooterLink[] 
   },
   {
     title: "Academy",
-    href: `${SITE}/forex-academy`,
+    href: "/forex-academy",
     links: [
-      { label: "Overview", href: `${SITE}/forex-academy` },
-      { label: "eBooks", href: `${SITE}/forex-academy/ebooks` },
-      { label: "News & Blog", href: `${SITE}/forex-academy/news-events` },
-      { label: "Terminology", href: `${SITE}/forex-academy/terminology` },
-      { label: "Courses", href: `${SITE}/forex-academy/courses` },
-      { label: "Webinars", href: `${SITE}/forex-academy/webinars` },
+      { label: "Overview", href: "/forex-academy" },
+      { label: "eBooks", href: "/forex-academy/ebooks" },
+      { label: "News & Blog", href: "/forex-academy/news-events" },
+      { label: "Terminology", href: "/forex-academy/terminology" },
+      { label: "Courses", href: "/forex-academy/courses" },
+      { label: "Webinars", href: "/forex-academy/webinars" },
     ],
   },
   {
@@ -446,12 +446,12 @@ export const footerColumns: { title: string; href?: string; links: FooterLink[] 
   },
   {
     title: "Partner Program",
-    href: `${SITE}/forex-partner-program/pipze-overview`,
+    href: "/forex-partner-program/pipze-overview",
     links: [
-      { label: "Overview", href: `${SITE}/forex-partner-program/pipze-overview` },
-      { label: "Introducing Broker", href: `${SITE}/forex-partner-program/introducing-broker` },
-      { label: "Switch Bonus Promotion", href: `${SITE}/forex-partner-program/switch-bonus-promotions` },
-      { label: "Marketing Support", href: `${SITE}/forex-partner-program/marketing-supports` },
+      { label: "Overview", href: "/forex-partner-program/pipze-overview" },
+      { label: "Introducing Broker", href: "/forex-partner-program/introducing-broker" },
+      { label: "Switch Bonus Promotion", href: "/forex-partner-program/switch-bonus-promotions" },
+      { label: "Marketing Support", href: "/forex-partner-program/marketing-supports" },
     ],
   },
   {

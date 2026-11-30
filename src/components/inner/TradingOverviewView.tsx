@@ -187,7 +187,7 @@ export function TradingOverviewView({ pageLabel, heroAside, banner, introImage, 
           )}
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <SectionHeading
             eyebrow="Why Pipze"
             title={
@@ -201,9 +201,9 @@ export function TradingOverviewView({ pageLabel, heroAside, banner, introImage, 
               <li key={p.title} className={whySpan(whyChoose.length, i)}>
                 <Reveal
                   delay={i * 80}
-                  className="group h-full rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-500/30 hover:shadow-[0_24px_40px_-24px_rgb(95_37_158/0.45)] sm:p-7"
+                  className="band-card group h-full rounded-[24px] p-6 transition hover:-translate-y-1 sm:p-7"
                 >
-                  <span className="grid size-20 place-items-center rounded-2xl bg-surface-muted transition-colors group-hover:bg-brand-700/10">
+                  <span className="grid size-20 place-items-center rounded-2xl bg-white transition-colors group-hover:bg-gold-300">
                       <Image
                         src={p.image}
                         alt=""

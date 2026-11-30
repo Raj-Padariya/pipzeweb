@@ -113,7 +113,7 @@ export default function GoldTradingPage() {
             </div>
           </Section>
 
-          <Section tone="muted">
+          <Section tone="dark" glow="top">
             <SectionHeading
               eyebrow="Getting Started"
               title={
@@ -127,7 +127,7 @@ export default function GoldTradingPage() {
                 <li key={step.title}>
                   <Reveal
                     delay={i * 80}
-                    className="group relative h-full overflow-hidden rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-gold-400/60"
+                    className="band-card group relative h-full overflow-hidden rounded-[24px] p-6 transition hover:-translate-y-1"
                   >
                     <span aria-hidden className="absolute -top-4 -right-2 font-display text-8xl font-bold text-gold-400/15 transition group-hover:text-gold-400/30">
                       {i + 1}

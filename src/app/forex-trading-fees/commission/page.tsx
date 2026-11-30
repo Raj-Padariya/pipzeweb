@@ -64,7 +64,7 @@ export default function CommissionPage() {
           </div>
         </Section>
 
-        <Section tone="muted" id="commission-table">
+        <Section tone="dark" glow="top" id="commission-table">
           <SectionHeading
             eyebrow="Zero Spread"
             title={
@@ -74,7 +74,7 @@ export default function CommissionPage() {
             }
             text={commissionTable.text}
           />
-          <Reveal className="mt-12 overflow-hidden rounded-[28px] border border-line bg-white">
+          <Reveal className="band-card mt-12 overflow-hidden rounded-[28px]">
             <div className="border-b border-line px-6 py-5">
               <h3 className="font-display text-lg font-bold text-ink">{commissionTable.byLotsTitle}</h3>
               <p className="mt-1 text-sm text-muted">{commissionTable.byLotsText}</p>
@@ -98,7 +98,7 @@ export default function CommissionPage() {
                         <span className="text-xs text-muted">{row.name}</span>
                       </th>
                       <td className="px-6 py-4">
-                        <span className="block font-mono font-semibold text-brand-700">AUD ${COMMISSION_PER_SIDE}</span>
+                        <span className="block font-mono font-semibold text-accent">AUD ${COMMISSION_PER_SIDE}</span>
                         <span className="text-xs text-muted">(round turn ${COMMISSION_PER_SIDE * 2})</span>
                       </td>
                     </tr>

@@ -119,7 +119,7 @@ export default function WhyChoosePipzePage() {
           </div>
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <SectionHeading

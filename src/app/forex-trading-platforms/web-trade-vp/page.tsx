@@ -86,7 +86,7 @@ export default function WebTradeVpPage() {
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <div className="flex flex-col items-center gap-6 text-center">
             <SectionHeading
               align="center"
@@ -100,7 +100,7 @@ export default function WebTradeVpPage() {
             <ButtonLink href={links.clientTrading}>Trade Now</ButtonLink>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-            <Reveal className="flex flex-col overflow-hidden rounded-[32px] border border-line bg-white lg:row-span-2">
+            <Reveal className="band-card flex flex-col overflow-hidden rounded-[32px] lg:row-span-2">
               <div className="p-6 sm:p-8">
                 <h3 className="font-display text-2xl font-bold text-ink">{unified.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{unified.text}</p>
@@ -113,7 +113,7 @@ export default function WebTradeVpPage() {
               <Reveal
                 key={item.title}
                 delay={(i + 1) * 80}
-                className="grid items-center gap-6 overflow-hidden rounded-[32px] border border-line bg-white p-6 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:p-8"
+                className="band-card grid items-center gap-6 overflow-hidden rounded-[32px] p-6 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:p-8"
               >
                 <div>
                   <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>

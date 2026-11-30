@@ -138,7 +138,7 @@ export default function PipzeAppPage() {
           <JourneySteps steps={appJourney} />
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <SectionHeading
             align="center"
             eyebrow="Premium Features"
@@ -153,9 +153,9 @@ export default function PipzeAppPage() {
               <Reveal
                 key={item.title}
                 delay={i * 70}
-                className="group rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-700/30 hover:shadow-xl hover:shadow-brand-700/8 sm:p-8"
+                className="band-card group rounded-[24px] p-6 transition hover:-translate-y-1 sm:p-8"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/8 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white">
+                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
                   <LineIcon d={premiumIcons[i]} />
                 </span>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">{item.title}</h3>

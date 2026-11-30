@@ -69,7 +69,7 @@ export default function WebTradingPage() {
           </div>
         </Section>
 
-        <TradingViewFeatures tone="muted" />
+        <TradingViewFeatures tone="dark" />
 
         <Section tone="light">
           <div className="grid items-center gap-10 overflow-hidden rounded-[32px] bg-brand-700 p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-14">

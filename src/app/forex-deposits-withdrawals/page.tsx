@@ -79,7 +79,7 @@ export default function DepositOverviewPage() {
           <InfoBlock info={tradingHoursInfo} href="/forex-trading/instruments" image="what-are-pipze-trading-hours.webp" imageAlt="What Are Pipze Trading Hours" reverse />
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <Reveal variant="left" className="order-2 overflow-hidden rounded-[28px] lg:order-1">
               <Image src={img("secure.webp")} alt="Secure Deposits & Withdrawals" width={1635} height={1080} className="h-auto w-full" />
@@ -94,7 +94,7 @@ export default function DepositOverviewPage() {
                   </>
                 }
               />
-              <p className="mt-4 font-display text-lg font-semibold text-brand-700">{secureFunding.subtitle}</p>
+              <p className="mt-4 font-display text-lg font-semibold text-accent">{secureFunding.subtitle}</p>
               <Reveal className="mt-4 space-y-4 text-base leading-relaxed text-muted">
                 {secureFunding.paragraphs.map((p) => (
                   <p key={p}>{p}</p>

@@ -123,8 +123,8 @@ export default function PlatformOverviewPage() {
           </div>
         </Section>
 
-        <Section tone="light">
-          <div className="rounded-[32px] border border-line bg-white p-6 sm:p-10 lg:p-12">
+        <Section tone="dark" glow="top">
+          <div className="band-card rounded-[32px] p-6 sm:p-10 lg:p-12">
             <div className="flex flex-col gap-10">
               <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <SectionHeading

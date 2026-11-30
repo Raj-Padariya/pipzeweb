@@ -91,11 +91,11 @@ export default function SwapRatesPage() {
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-            <Reveal className="rounded-[28px] border border-line bg-white p-6 sm:p-8">
+            <Reveal className="band-card rounded-[28px] p-6 sm:p-8">
               <div className="flex items-center gap-3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-700/10">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white">
                   <Image src={img("spread-calculate.webp")} alt="Spread Calculate" width={25} height={24} />
                 </span>
                 <h2 className="font-display text-2xl font-bold text-ink">{swapCalculation.title}</h2>
@@ -104,7 +104,7 @@ export default function SwapRatesPage() {
               <ol className="mt-3 space-y-2">
                 {swapCalculation.factors.map((f, i) => (
                   <li key={f} className="flex gap-3 rounded-xl bg-surface-muted px-4 py-3 text-sm text-muted">
-                    <span className="font-mono text-xs leading-5 font-semibold text-brand-700">{i + 1}</span>
+                    <span className="font-mono text-xs leading-5 font-semibold text-accent">{i + 1}</span>
                     {f}
                   </li>
                 ))}

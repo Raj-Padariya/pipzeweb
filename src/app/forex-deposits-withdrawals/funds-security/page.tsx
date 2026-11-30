@@ -81,7 +81,7 @@ export default function FundsSecurityPage() {
           <LayerRows layers={accountLayers} startIndex={0} />
         </Section>
 
-        <section className="relative isolate overflow-hidden bg-surface-muted py-20 sm:py-24">
+        <section className="theme-dark relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:px-8">
             <div>
               <SectionHeading
@@ -93,7 +93,7 @@ export default function FundsSecurityPage() {
                   </>
                 }
               />
-              <p className="mt-6 font-display text-xl font-bold text-brand-700">{secureTransfers.tagline}</p>
+              <p className="mt-6 font-display text-xl font-bold text-accent">{secureTransfers.tagline}</p>
               <Reveal className="mt-5 space-y-4 text-base leading-relaxed text-muted">
                 {secureTransfers.paragraphs.map((p) => (
                   <p key={p}>{p}</p>

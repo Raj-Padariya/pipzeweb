@@ -149,7 +149,7 @@ export function AccountDetailView({ page }: { page: AccountPage }) {
             </div>
           </Section>
 
-          <Section tone="muted" id="advantage">
+          <Section tone="dark" glow="top" id="advantage">
             <SectionHeading eyebrow="Why this account" title={accentLastWord(page.advantagesTitle)} />
             <div className="mt-14 space-y-20">
               <AdvantageRow page={page} index={0} />

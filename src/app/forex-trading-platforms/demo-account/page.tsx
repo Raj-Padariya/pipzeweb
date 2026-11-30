@@ -77,7 +77,7 @@ export default function DemoAccountPlatformPage() {
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <SectionHeading
             eyebrow="Why demo"
             title={
@@ -92,7 +92,7 @@ export default function DemoAccountPlatformPage() {
             </Reveal>
             <div className="grid gap-4">
               {demoWhy.points.map((point, i) => (
-                <Reveal key={point.title} delay={i * 80} className="rounded-[24px] border border-line bg-white p-6">
+                <Reveal key={point.title} delay={i * 80} className="band-card rounded-[24px] p-6">
                   <div className="flex items-center gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-700 font-display text-sm font-bold text-white">{i + 1}</span>
                     <h3 className="font-display text-lg font-bold text-ink">{point.title}</h3>

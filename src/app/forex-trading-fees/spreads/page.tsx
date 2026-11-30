@@ -79,11 +79,11 @@ export default function SpreadsPage() {
             </div>
           </Section>
 
-          <Section tone="muted">
+          <Section tone="dark" glow="top">
             <div className="grid gap-6 lg:grid-cols-2">
-              <Reveal className="rounded-[28px] border border-line bg-white p-6 sm:p-8">
+              <Reveal className="band-card rounded-[28px] p-6 sm:p-8">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/10">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-white">
                     <Image src={img("spread-calculate.webp")} alt="Spread Calculate" width={25} height={24} />
                   </span>
                   <h2 className="font-display text-2xl font-bold text-ink">{spreadCalculation.title}</h2>
@@ -96,16 +96,16 @@ export default function SpreadsPage() {
                 <dl className="mt-3 space-y-3">
                   {spreadCalculation.where.map((w) => (
                     <div key={w.term} className="rounded-2xl bg-surface-muted p-4">
-                      <dt className="text-sm font-semibold text-brand-700">{w.term}</dt>
+                      <dt className="text-sm font-semibold text-accent">{w.term}</dt>
                       <dd className="mt-1 text-sm leading-relaxed text-muted">{w.text}</dd>
                     </div>
                   ))}
                 </dl>
               </Reveal>
 
-              <Reveal delay={100} className="flex flex-col rounded-[28px] border border-line bg-white p-6 sm:p-8">
+              <Reveal delay={100} className="band-card flex flex-col rounded-[28px] p-6 sm:p-8">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/10">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-white">
                     <Image src={img("spread-calculate.webp")} alt="" width={25} height={24} />
                   </span>
                   <h2 className="font-display text-2xl font-bold text-ink">{lowSpreads.title}</h2>

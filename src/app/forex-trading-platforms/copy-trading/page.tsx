@@ -140,7 +140,7 @@ export default function CopyTradingPage() {
           <TradersLeaderboard traders={masterTraders} registerHref={links.register} />
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <SectionHeading
             align="center"
             eyebrow="Why Pipze Copy Trading"
@@ -156,9 +156,9 @@ export default function CopyTradingPage() {
               <Reveal
                 key={feature.title}
                 delay={(i % 4) * 60}
-                className="group rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-700/30 hover:shadow-xl hover:shadow-brand-700/8"
+                className="band-card group rounded-[24px] p-6 transition hover:-translate-y-1"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/8 text-brand-700 transition group-hover:bg-brand-700 group-hover:text-white">
+                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
                   <CopyIcon name={feature.icon} className="size-6" />
                 </span>
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">{feature.title}</h3>

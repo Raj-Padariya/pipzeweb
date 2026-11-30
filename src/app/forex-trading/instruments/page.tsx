@@ -66,7 +66,7 @@ export default function TradingInstrumentsPage() {
           <InstrumentsExplorer categories={instrumentCategories} disclaimer={instrumentsPage.disclaimer} />
         </Section>
 
-        <Section tone="light">
+        <Section tone="dark" glow="top">
           <div className="brand-panel on-brand relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <Image src="/images/trading/instruments/forex-acc-bg.webp" alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="-z-10 object-cover opacity-70" />
             <div>

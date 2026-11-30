@@ -107,7 +107,7 @@ export default function TradingAccountsPage() {
           </div>
         </Section>
 
-        <Section tone="muted">
+        <Section tone="dark" glow="top">
           <SectionHeading
             eyebrow="Empowering Traders Worldwide"
             title={
@@ -122,9 +122,9 @@ export default function TradingAccountsPage() {
               <li key={feature.title}>
                 <Reveal
                   delay={(i % 5) * 70}
-                  className="group h-full rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-500/30 hover:shadow-[0_24px_40px_-24px_rgb(95_37_158/0.45)]"
+                  className="band-card group h-full rounded-[24px] p-6 transition hover:-translate-y-1"
                 >
-                  <span className="grid size-20 place-items-center rounded-2xl bg-surface-muted transition-colors group-hover:bg-brand-700/10">
+                  <span className="grid size-20 place-items-center rounded-2xl bg-white transition-colors group-hover:bg-gold-300">
                     <Image
                       src={`${imageDir}/${feature.image}.webp`}
                       alt=""
