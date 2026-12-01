@@ -11,10 +11,10 @@ const stepIcons: ReactNode[] = [
   <path key="signup" d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 21c.8-3.6 3.6-6 7-6 1.4 0 2.7.4 3.8 1.1M18 14v6M15 17h6" />,
   <path key="verify" d="M12 3 4.5 6v5.5c0 4.3 3.2 8 7.5 9 4.3-1 7.5-4.7 7.5-9V6L12 3ZM8.8 12l2.3 2.3 4.2-4.6" />,
   <path key="deposit" d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 10.5h18M15.5 15.5H18M7 3h10" />,
-  <path key="trade" d="M4 19h16M7 15V9M12 15V5M17 15v-4M5.5 9h3M10.5 5h3M15.5 11h3" />,
+  <path key="trade" d="M8 3v3M8 14v4M6 6h4v8H6zM16 6v3M16 17v4M14 9h4v8h-4z" />,
 ];
 
-// Same backdrop as the Security of Funds panel: a soft wide wave with thin lavender and gold lines, a glow, and an inner hairline frame.
+// Same backdrop as the Security of Funds panel: a soft wide wave with a thin lavender line, a glow, and an inner hairline frame.
 // Each card shifts the wave phase so the four read as one flowing band across the row.
 function StepWaves({ index }: { index: number }) {
   const shift = index * 40;
@@ -23,7 +23,6 @@ function StepWaves({ index }: { index: number }) {
       <svg viewBox="0 0 320 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
         <path d={`M-20 ${150 - shift / 8}C60 110 120 190 200 150S300 90 340 ${110 + shift / 10}`} fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="34" />
         <path d={`M-20 ${172 - shift / 10}C70 136 130 206 210 170S300 120 340 ${136 + shift / 12}`} fill="none" stroke="#b088ee" strokeOpacity="0.3" strokeWidth="1.2" />
-        <path d={`M-20 ${126 - shift / 10}C64 92 126 160 204 124S300 64 340 ${84 + shift / 12}`} fill="none" stroke="#fdce2a" strokeOpacity="0.3" strokeWidth="1" />
       </svg>
       <div className="absolute -top-16 -right-10 size-44 rounded-full bg-brand-400/25 blur-3xl transition duration-500 group-hover:bg-gold-400/20" />
       <div className="absolute inset-2 rounded-[1.4rem] border border-white/12" />

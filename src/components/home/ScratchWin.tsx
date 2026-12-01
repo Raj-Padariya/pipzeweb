@@ -221,25 +221,35 @@ function formatWait(minutes: number) {
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 }
 
+const DAY = 24 * 60;
+const AM_OPEN = drops[0].hour * 60;
+const PM_OPEN = drops[1].hour * 60;
+
+// The morning card is live 8 AM–8 PM, the evening card 8 PM–8 AM.
+function liveDropAt(minutes: number): DropId {
+  return minutes >= AM_OPEN && minutes < PM_OPEN ? "am" : "pm";
+}
+
+const minutesUntil = (target: number, now: number) => (target - now + DAY) % DAY || DAY;
+
 // Notched ticket edges so each drop reads as a tear-off coupon.
 const TICKET_MASK =
   "[mask:radial-gradient(circle_at_left,transparent_11px,black_12px)_left/51%_100%_no-repeat,radial-gradient(circle_at_right,transparent_11px,black_12px)_right/51%_100%_no-repeat]";
 
-// The two daily drops as tear-off tickets; the next one to open glows gold and counts down.
+// The two daily drops as tear-off tickets; the live one glows gold and counts down to its close.
 function DropTickets() {
   const now = useNow();
   const nowMinutes = now ? now.getHours() * 60 + now.getMinutes() : null;
-  const nextId = nowMinutes === null ? null : (drops.find((d) => d.hour * 60 > nowMinutes)?.id ?? drops[0].id);
+  const liveId = nowMinutes === null ? null : liveDropAt(nowMinutes);
 
   return (
     <div className="grid w-full max-w-lg gap-3 sm:grid-cols-2">
       {drops.map((d) => {
-        const isNext = d.id === nextId;
-        const opensAt = d.hour * 60;
+        const isNext = d.id === liveId;
         let status = "Daily drop";
         if (nowMinutes !== null) {
-          const wait = opensAt > nowMinutes ? opensAt - nowMinutes : opensAt + 24 * 60 - nowMinutes;
-          status = isNext ? `Opens in ${formatWait(wait)}` : opensAt <= nowMinutes ? "Dropped · scratch now" : `Opens in ${formatWait(wait)}`;
+          const closesAt = d.id === "am" ? PM_OPEN : AM_OPEN;
+          status = isNext ? `Live now · closes in ${formatWait(minutesUntil(closesAt, nowMinutes))}` : `Opens in ${formatWait(minutesUntil(d.hour * 60, nowMinutes))}`;
         }
         return (
           <div
@@ -257,7 +267,7 @@ function DropTickets() {
             <span aria-hidden className={`my-3 border-l-2 border-dashed ${isNext ? "border-brand-800/30" : "border-white/15"}`} />
             <div className="relative flex min-w-0 flex-col justify-center py-3.5 pr-5 pl-4">
               <span className={`text-[10px] font-bold tracking-[0.18em] uppercase ${isNext ? "text-brand-700" : "text-white/50"}`}>
-                {d.name} card{isNext ? " · next" : ""}
+                {d.name} card{isNext ? " · live" : ""}
               </span>
               <span className="font-display text-2xl leading-tight font-extrabold">{d.time}</span>
               <span className={`flex items-center gap-1.5 text-xs font-semibold ${isNext ? "text-brand-800" : "text-white/60"}`}>
@@ -295,6 +305,15 @@ function LuckyCard() {
   const demo = useRef(true);
   const demoStep = useRef<() => void>(() => {});
   const [inView, setInView] = useState(false);
+
+  // Open on whichever card is live right now (after mount, so server and client markup match).
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const now = new Date();
+      setDrop(liveDropAt(now.getHours() * 60 + now.getMinutes()));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const foil = foilRef.current;
@@ -641,12 +660,14 @@ export function ScratchWin() {
             Scratch &amp; win up to $50 free trading credit daily at 8 AM &amp; 8 PM. No deposit required start trading before you fund your account!
           </p>
           <DropTickets />
-          <dl className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <dl className="flex flex-wrap items-center gap-3">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex items-center gap-2.5">
-                <span aria-hidden className="size-2 rotate-45 rounded-[2px] bg-gold-400 shadow-[0_0_10px_rgb(253_206_42/0.8)]" />
-                <dt className="order-2 text-sm text-muted">{fact.label}</dt>
-                <dd className="font-display text-lg font-bold text-white">{fact.value}</dd>
+              <div
+                key={fact.label}
+                className="flex items-baseline gap-2 rounded-xl bg-gold-400/10 px-4 py-2.5 ring-1 ring-gold-400/35 shadow-[0_10px_30px_-12px_rgb(253_206_42/0.45)] ring-inset"
+              >
+                <dt className="order-2 text-sm font-medium text-white/80">{fact.label}</dt>
+                <dd className="font-display text-2xl leading-none font-extrabold text-gold-400 drop-shadow-[0_0_12px_rgb(253_206_42/0.45)]">{fact.value}</dd>
               </div>
             ))}
           </dl>

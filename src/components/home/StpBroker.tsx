@@ -1,6 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
-import { links, liquidityProviders, stpFeatures } from "@/content/site";
+import { links, stpFeatures } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -31,8 +30,6 @@ const nodeStyles: Record<Station["kind"], string> = {
   feature: "bg-[linear-gradient(150deg,#9a5fd6_0%,#7c3fbd_50%,#6e33b0_100%)] text-white shadow-[0_14px_28px_-12px_rgb(95_37_158/0.7)]",
   end: "bg-gold-400 text-brand-950 shadow-[0_14px_28px_-12px_rgb(253_206_42/0.9)]",
 };
-
-const shownLogos = liquidityProviders.slice(0, 3);
 
 export function StpBroker() {
   return (
@@ -92,18 +89,6 @@ export function StpBroker() {
                 <div className="flex-1 rounded-2xl bg-white p-4 ring-1 ring-brand-300/40 shadow-[0_16px_32px_-26px_rgb(61_23_102/0.5)] transition duration-300 group-hover:ring-brand-500/50 lg:mt-5 lg:w-full">
                   <h3 className="font-display text-base font-semibold text-ink">{s.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.text}</p>
-                  {s.kind === "end" && (
-                    <div className="mt-3 flex items-center gap-1.5 lg:justify-center">
-                      {shownLogos.map((src) => (
-                        <span key={src} className="grid h-8 w-14 place-items-center rounded-lg bg-white px-1.5 ring-1 ring-brand-300/50">
-                          <Image src={src} alt="" width={80} height={24} className="h-4 w-full object-contain" />
-                        </span>
-                      ))}
-                      <span className="grid h-8 place-items-center rounded-lg bg-brand-700 px-2 text-xs font-bold text-white">
-                        +{liquidityProviders.length - shownLogos.length}
-                      </span>
-                    </div>
-                  )}
                 </div>
               </li>
             ))}

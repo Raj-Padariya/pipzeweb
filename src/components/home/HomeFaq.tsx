@@ -2,23 +2,34 @@
 
 import { useState } from "react";
 import { links } from "@/content/site";
+import { forexFaqs } from "@/content/forex-market";
+import { negativeBalanceFaqs } from "@/content/funding-negative-balance";
+import { signalFaqs } from "@/content/market-analysis";
+import { mt5BrokerFaq } from "@/content/platform-mt5-broker";
+import { webTradeFaq } from "@/content/platform-web-trade-vp";
 import { overviewFaqs } from "@/content/trading-overview";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-// Groups the real pipze.com FAQ questions by topic for the category list.
+// Real pipze.com FAQ entries from across the site's pages, picked by question text.
+const faqPool = [...overviewFaqs, ...negativeBalanceFaqs, ...mt5BrokerFaq, ...webTradeFaq, ...forexFaqs, ...signalFaqs];
+
+// Groups the questions by topic for the category list.
 const categories = [
-  { label: "Accounts", questions: ["What is a Forex Trading Account?", "How do I open a trading account with PIPZE?", "What is the minimum deposit required to start trading?"] },
-  { label: "Platforms", questions: ["What platforms can I use to trade?", "Can I trade on mobile?", "What instruments can I trade on PIPZE?"] },
-  { label: "Trading", questions: ["What are spreads and how do they work?", "What is leverage and how does it work?", "What are the trading hours?"] },
-  { label: "Funds & Safety", questions: ["Is my money safe with PIPZE?", "How do I withdraw funds from my trading account?", "What are the fees for withdrawing funds?"] },
-  { label: "Support", questions: ["Do you offer educational resources for beginners?", "Do you offer customer support?"] },
+  { label: "Accounts", questions: ["What is a Forex Trading Account?", "How do I open a trading account with PIPZE?", "What is the minimum deposit required to start trading?", "Is Negative Balance Protection available for all account types?"] },
+  { label: "Platforms", questions: ["What platforms can I use to trade?", "Can I trade on mobile?", "Is MetaTrader 5 free to use?", "What is Pipze Web Trader?"] },
+  { label: "Trading", questions: ["What are spreads and how do they work?", "What is leverage and how does it work?", "What are the trading hours?", "What instruments can I trade on PIPZE?"] },
+  { label: "Funds & Safety", questions: ["Is my money safe with PIPZE?", "How do I withdraw funds from my trading account?", "What are the fees for withdrawing funds?", "What is Negative Balance Protection?"] },
+  { label: "Learning & Support", questions: ["Do you offer educational resources for beginners?", "Do you offer customer support?", "Is forex trading an option for beginners?", "Are these signals suitable for beginners?"] },
 ];
 
 export function HomeFaq() {
   const [active, setActive] = useState(0);
-  const items = overviewFaqs.filter((item) => categories[active].questions.includes(item.q));
+  const items = categories[active].questions.flatMap((question) => {
+    const item = faqPool.find((faq) => faq.q === question);
+    return item ? [item] : [];
+  });
 
   return (
     <Section tone="light">
@@ -34,7 +45,7 @@ export function HomeFaq() {
       />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-[18rem_1fr]">
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <div role="tablist" aria-label="FAQ categories" className="card no-scrollbar flex gap-1 overflow-x-auto p-2 lg:flex-col">
             {categories.map((category, i) => {
               const selected = i === active;
@@ -58,14 +69,14 @@ export function HomeFaq() {
           </div>
           <div className="hidden rounded-[1.5rem] bg-gradient-to-br from-brand-950 via-brand-800 to-brand-700 p-6 ring-1 ring-gold-400/30 lg:block">
             <p className="font-display text-lg font-bold text-white">Still have questions?</p>
-            <p className="mt-1 text-sm text-white/70">Find answers on accounts, platforms, deposits and more.</p>
-            <ButtonLink href={links.faq} className="mt-5 rounded-full">
+
+            <ButtonLink href={links.faq} className="mt-5 w-full justify-center rounded-full">
               View all FAQs
             </ButtonLink>
           </div>
         </div>
 
-        <div id="home-faq-panel" role="tabpanel" className="flex flex-col gap-3">
+        <div id="home-faq-panel" role="tabpanel" className="flex min-w-0 flex-col gap-3">
           {items.map((item, i) => (
             <details key={item.q} name="home-faq" open={i === 0} className="group rounded-2xl border border-line bg-surface-muted p-0 transition open:bg-white open:shadow-[0_18px_40px_-30px_rgb(95_37_158/0.6)] [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[inherit] px-5 py-4 font-display text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-brand-700 sm:px-6 sm:py-5 sm:text-lg">
