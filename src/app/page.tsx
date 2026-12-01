@@ -12,7 +12,7 @@ import { StartSteps } from "@/components/home/StartSteps";
 import { AwardBand } from "@/components/home/AwardBand";
 import { AccountTypes } from "@/components/home/AccountTypes";
 import { WhyChoose } from "@/components/home/WhyChoose";
-import { LiquidityProviders } from "@/components/home/LiquidityProviders";
+import { PipzeFunded } from "@/components/home/PipzeFunded";
 import { IbProgram } from "@/components/home/IbProgram";
 import { BonusBanner } from "@/components/home/BonusBanner";
 import { FundSecurity } from "@/components/home/FundSecurity";
@@ -35,9 +35,9 @@ export default function Home() {
         <Platforms />
         <StartSteps />
         <StpBroker />
-        <LiquidityProviders />
         <AwardBand />
         <WhyChoose />
+        <PipzeFunded />
         <IbProgram />
         <FundSecurity />
         <HomeFaq />

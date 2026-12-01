@@ -53,6 +53,19 @@ const arrowUpRight = (
   </svg>
 );
 
+const platformPages = [
+  { label: "MT5 Forex Broker", href: "/mt5-forex-broker" },
+  { label: "Copy Trading", href: "/forex-trading-platforms/copy-trading" },
+  { label: "Pipze App", href: "/forex-trading-platforms/app" },
+  { label: "Pipze Web Trade", href: "/forex-trading-platforms/web-trade-vp" },
+  { label: "MT5 Web", href: "/forex-trading-platforms/web-trading" },
+  { label: "MT5 Android", href: "/forex-trading-platforms/android" },
+  { label: "MT5 iOS", href: "/forex-trading-platforms/ios" },
+  { label: "MT5 Windows", href: "/forex-trading-platforms/windows" },
+  { label: "MT5 Mac", href: "/forex-trading-platforms/mac" },
+  { label: "Demo Account", href: "/forex-trading-platforms/demo-account" },
+];
+
 type CardTone = "dark" | "light";
 
 type PlatformCardProps = {
@@ -109,9 +122,11 @@ function PlatformCard({ id, tone = "dark", image, imageAlt, className, imageBox,
 
 const cardTitle = "font-display text-[2rem] leading-tight font-bold tracking-tight";
 const cardText = "mt-3 text-[0.95rem] leading-relaxed font-medium text-white/85";
-const linkBase = "group/link inline-flex w-fit items-center gap-2 font-semibold text-white transition hover:text-gold-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400";
-const cardLink = `${linkBase} mt-auto pt-7`;
-const lightLink = "group/link inline-flex w-fit items-center gap-2 font-semibold text-brand-700 transition hover:text-brand-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500";
+const buttonBase = "group/link inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold whitespace-nowrap transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2";
+const cardLink = `${buttonBase} bg-gold-400 text-brand-950 shadow-[0_12px_24px_-12px_rgb(253_206_42/0.7)] hover:bg-gold-300 focus-visible:outline-gold-400`;
+const lightLink = `${buttonBase} bg-brand-700 text-white shadow-[0_12px_24px_-12px_rgb(95_37_158/0.6)] hover:bg-brand-600 focus-visible:outline-brand-500`;
+const lightOutlineLink = `${buttonBase} border border-brand-700/40 text-brand-700 hover:border-brand-700 hover:bg-brand-700/5 focus-visible:outline-brand-500`;
+const darkOutlineLink = `${buttonBase} border border-white/40 text-white hover:border-gold-400 hover:text-gold-400 focus-visible:outline-gold-400`;
 
 export function Platforms() {
   return (
@@ -149,9 +164,11 @@ export function Platforms() {
             >
               <Image src="/images/platform/mt5-broker/google-play.png" alt="" width={162} height={48} className="h-10 w-auto" />
             </a>
-            <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className={cardLink}>
-              Get the App {arrowUpRight}
-            </a>
+            <div className="mt-auto pt-7">
+              <a href={links.pipproApp} target="_blank" rel="noopener noreferrer" className={cardLink}>
+                Get the App {arrowUpRight}
+              </a>
+            </div>
           </PlatformCard>
         </Reveal>
 
@@ -166,6 +183,26 @@ export function Platforms() {
           >
             <h3 className={cardTitle}>MetaTrader 5</h3>
             <p className={cardText}>The world&apos;s most advanced multi-asset platform, with Pipze pricing and execution.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a
+                href={links.mt5Ios}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get MetaTrader 5 on the App Store"
+                className="inline-flex rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+              >
+                <Image src="/images/app-store.png" alt="" width={162} height={48} className="h-10 w-auto" />
+              </a>
+              <a
+                href={links.mt5Android}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get MetaTrader 5 on Google Play"
+                className="inline-flex rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+              >
+                <Image src="/images/platform/mt5-broker/google-play.png" alt="" width={162} height={48} className="h-10 w-auto" />
+              </a>
+            </div>
             <div className="mt-auto grid w-fit grid-cols-2 gap-x-5 gap-y-1 pt-6">
               {mt5Downloads.map((a) => (
                 <a
@@ -196,10 +233,15 @@ export function Platforms() {
             className="bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)]"
           >
             <h3 className={cardTitle}>Web Trader</h3>
-            <p className={cardText}>Trade directly from charts in any modern browser, with no plugins or downloads.</p>
-            <a href={links.webTrader} target="_blank" rel="noopener noreferrer" className={cardLink}>
-              Launch Web Trader {arrowUpRight}
-            </a>
+            <p className={cardText}>Trade from charts in any browser on Pipze Web Trade or MetaTrader 5 Web, with no downloads.</p>
+            <div className="mt-auto flex flex-col gap-3 pt-7">
+              <a href={links.webTrader} target="_blank" rel="noopener noreferrer" className={cardLink}>
+                Pipze Web Trade {arrowUpRight}
+              </a>
+              <a href="/forex-trading-platforms/web-trading" className={darkOutlineLink}>
+                MetaTrader 5 Web {arrowUpRight}
+              </a>
+            </div>
           </PlatformCard>
         </Reveal>
 
@@ -217,11 +259,23 @@ export function Platforms() {
             <p className="mt-3 text-[0.95rem] leading-relaxed font-medium text-brand-900/75">
               Pipze gives traders access to <strong className="font-bold text-brand-900">1,000+ CFD products</strong>, including forex, indices, commodities, shares, ETFs, and even bonds.
             </p>
-            <div className="mt-auto flex flex-wrap items-center gap-x-8 gap-y-2 pt-7">
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {platformPages.map((p) => (
+                <li key={p.href}>
+                  <a
+                    href={p.href}
+                    className="inline-flex min-h-8 items-center rounded-full bg-white px-3 text-xs font-semibold text-brand-700 ring-1 ring-brand-300/60 transition hover:bg-brand-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+                  >
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
               <a href={links.register} className={lightLink}>
                 Sign up Now {arrowUpRight}
               </a>
-              <a href="/forex-trading-platforms/overview" className={lightLink}>
+              <a href="/forex-trading-platforms/overview" className={lightOutlineLink}>
                 Explore platforms {arrowUpRight}
               </a>
             </div>
