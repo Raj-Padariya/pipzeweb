@@ -11,7 +11,7 @@ import { FlowRibbons } from "./FlowRibbons";
 
 const stats = [
   { value: "$1,000", label: "Max cash voucher" },
-  { value: "2", label: "All-expenses trips" },
+  { value: "2", note: "persons", label: "All-expenses trips" },
   { value: "60d", label: "Voucher validity" },
 ];
 
@@ -255,7 +255,10 @@ export function TradeWin() {
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse">
                 <dt className="mt-1 text-sm text-white/60">{stat.label}</dt>
-                <dd className="font-display text-3xl font-bold text-gold-400">{stat.value}</dd>
+                <dd className="font-display text-3xl font-bold text-gold-400">
+                  {stat.value}
+                  {"note" in stat && <span className="ml-1 text-sm font-semibold text-gold-400/80">{stat.note}</span>}
+                </dd>
               </div>
             ))}
           </dl>
