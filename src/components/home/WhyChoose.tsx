@@ -16,9 +16,9 @@ const iconPaths: Record<string, ReactNode> = {
   "World-Class Customer Service": <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z" />,
 };
 
-// The Pipze ring logo as a faded watermark on the coloured cards.
+// The Pipze "p" mark as a faded watermark on the coloured cards.
 function LogoWatermark({ className }: { className: string }) {
-  return <PipzeMark ring className={`pointer-events-none absolute -z-10 ${className}`} />;
+  return <PipzeMark className={`pointer-events-none absolute -z-10 ${className}`} />;
 }
 
 export function WhyChoose() {

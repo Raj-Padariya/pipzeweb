@@ -25,7 +25,7 @@ const visuals: Record<PartnerKind, ReactNode> = {
   person: (
     <svg viewBox="0 0 200 40" className="h-10 w-full overflow-visible" fill="none">
       <path d="M0 30h200" stroke="rgb(253 206 42 / 0.25)" strokeDasharray="3 4" />
-      <path d="M0 32 C30 30 45 24 70 25 S110 18 130 16 170 8 194 6" stroke="#fdce2a" strokeWidth="2" pathLength={1} strokeDasharray="1" className="animate-draw-line motion-reduce:animate-none" />
+      <path d="M0 32 C30 30 45 24 70 25 S110 18 130 16 170 8 194 6" stroke="#fdce2a" strokeWidth="2" pathLength={1} strokeDasharray="1" className="animate-draw-loop motion-reduce:animate-none" />
       <circle cx="194" cy="6" r="9" fill="rgb(253 206 42 / 0.25)" className="origin-[194px_6px] animate-ring-ping motion-reduce:animate-none" />
       <circle cx="194" cy="6" r="4.5" fill="#fff7d1" stroke="#fdce2a" strokeWidth="2" />
     </svg>
@@ -33,7 +33,11 @@ const visuals: Record<PartnerKind, ReactNode> = {
   chart: (
     <div className="flex h-10 items-center gap-1.5">
       {Array.from({ length: 6 }, (_, i) => (
-        <span key={i} className={`h-2 flex-1 animate-pass-in rounded-full ${i > 2 ? "bg-gold-400" : "bg-gold-300/60"}`} style={{ animationDelay: `${i * 120}ms` }} />
+        <span
+          key={i}
+          className={`h-2 flex-1 origin-left animate-seg-fill rounded-full motion-reduce:animate-none ${i > 2 ? "bg-gold-400" : "bg-gold-300/60"}`}
+          style={{ animationDelay: `${i * 180}ms` }}
+        />
       ))}
     </div>
   ),
@@ -43,8 +47,8 @@ const visuals: Record<PartnerKind, ReactNode> = {
       {Array.from({ length: 12 }, (_, i) => (
         <span
           key={i}
-          className={`flex-1 animate-pass-in rounded-sm ${i > 7 ? "bg-gold-400" : "bg-white/15"}`}
-          style={{ height: `${20 + i * 6.5}%`, animationDelay: `${i * 60}ms` }}
+          className={`flex-1 origin-bottom animate-bar-rise rounded-sm motion-reduce:animate-none ${i > 7 ? "bg-gold-400" : "bg-white/15"}`}
+          style={{ height: `${20 + i * 6.5}%`, animationDelay: `${i * 90}ms` }}
         />
       ))}
     </div>
@@ -57,7 +61,7 @@ const visuals: Record<PartnerKind, ReactNode> = {
             <span className="absolute -inset-1.5 animate-ring-ping rounded-full border border-gold-400 motion-reduce:hidden" />
           </span>
         ) : (
-          <span key={i} className="size-1.5 rounded-full bg-gold-300/70" />
+          <span key={i} className="size-1.5 animate-dot-run rounded-full bg-gold-400 motion-reduce:animate-none motion-reduce:opacity-60" style={{ animationDelay: `${i * 160}ms` }} />
         ),
       )}
     </div>
