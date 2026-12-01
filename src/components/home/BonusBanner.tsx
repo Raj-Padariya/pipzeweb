@@ -2,11 +2,25 @@ import { links } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
-const perks = ["Tradable bonus", "Withdrawable bonus", "Up to $40,000*"];
-
 const bonuses = [
-  { value: "100%", label: "Tradable bonus" },
-  { value: "50%", label: "Withdrawable bonus" },
+  {
+    value: "100%",
+    label: "Tradable bonus",
+    tagline: "Trade More with Extra Margin, Meet Volume & Withdraw",
+    amount: "$25,000",
+    before: "Get up to",
+    after: "in tradable bonus and use it for extra margin.",
+    perks: ["100% Deposit Bonus", "Up to $25,000", "Use for Extra Margin", "Not Withdrawable"],
+  },
+  {
+    value: "50%",
+    label: "Withdrawal bonus",
+    tagline: "Trade More with Extra Margin, Meet Volume & Withdraw",
+    amount: "$3,000",
+    before: "Get up to",
+    after: "withdrawal bonus with a simple trading requirement.",
+    perks: ["50% Withdrawal Bonus", "Up to $3,000", "Use for Extra Margin", "Withdrawal requires completing 50% lot of the bonus amount"],
+  },
 ];
 
 export function BonusBanner() {
@@ -37,12 +51,12 @@ export function BonusBanner() {
           </div>
 
           <div>
-            <span className="text-sm font-bold text-brand-700">Trade Smart Trade Confident</span>
+            <span className="text-sm font-bold text-brand-700">{bonus.tagline}</span>
             <h2 className="mt-2 font-display text-xl leading-snug font-bold sm:text-2xl">
-              Receive up to <span className="rounded-lg bg-brand-950 px-2 text-gold-400">$40,000*</span> in tradable and withdrawable bonuses.
+              {bonus.before} <span className="rounded-lg bg-brand-950 px-2 text-gold-400">{bonus.amount}</span> {bonus.after}
             </h2>
             <ul className="mt-5 flex flex-wrap items-center gap-2">
-              {perks.map((perk) => (
+              {bonus.perks.map((perk) => (
                 <li key={perk} className="flex items-center gap-1.5 rounded-full bg-brand-950/10 px-3 py-1.5 text-xs font-bold">
                   <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="m3.5 8.5 3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
