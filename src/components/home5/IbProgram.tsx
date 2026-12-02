@@ -54,7 +54,6 @@ export function IbProgram() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
             <div>
               <p className="flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-brand-700 uppercase">
-                <PipzeMark className="size-5 text-gold-500" />
                 Pipze Partners
                 <span className="h-3 w-px bg-line" />
                 <span className="rounded-full bg-gold-400 px-2.5 py-1 text-brand-950 shadow-[0_8px_18px_-8px_rgb(245_191_18/0.9)]">Introducing Broker (IB)</span>
@@ -143,7 +142,7 @@ export function IbProgram() {
                 );
               })}
             </dl>
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
               <ButtonLink
                 href={links.login}
                 className="relative overflow-hidden !rounded-full !bg-[linear-gradient(100deg,#fdce2a,#ffe27a_45%,#f5bf12)] !px-7 !py-3 !font-bold !text-brand-950 shadow-[0_14px_30px_-12px_rgb(245_191_18/0.95)] ring-1 ring-[#e0aa00]/40 hover:-translate-y-0.5"
@@ -153,8 +152,14 @@ export function IbProgram() {
                   className="ib-anim pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/70 to-transparent"
                   style={{ animation: "ib-sheen 3s ease-in-out infinite" }}
                 />
-                <PipzeMark className="relative size-5 text-brand-950" />
                 <span className="relative">Become an IB</span>
+              </ButtonLink>
+              <ButtonLink
+                href="/forex-partner-program/introducing-broker"
+                variant="outline"
+                className="!rounded-full !border-brand-700/30 !px-7 !py-3 !font-bold !text-brand-700 hover:-translate-y-0.5 hover:!border-brand-700 hover:!bg-brand-700/5"
+              >
+                Learn More
               </ButtonLink>
             </div>
             </div>

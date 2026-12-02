@@ -333,9 +333,7 @@ export const whyChoose = [
   { title: "Negative Balance Protection", text: "Your losses never go beyond your deposit trade with peace of mind." },
   { title: "World-Class Customer Service", text: "Our expert support team is available 24/7 to assist you instantly." },
   { title: "99.9% Client Satisfaction", text: "Thousands of traders trust Pipze for its reliability and performance." },
-].map((item, i) => ({ ...item, icon: `/images/why-${i + 1}.png` }));
-
-export const liquidityProviders = Array.from({ length: 11 }, (_, i) => `/images/lp-${i + 1}.png`);
+];
 
 export const securityPoints = [
   "At Pipze, client funds are kept in segregated accounts with top-tier banks.",
