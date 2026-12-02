@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { links, whyChoose } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 
 import { HeroChartMesh } from "./HeroChartMesh";
+import { HeroPhones } from "./HeroPhones";
 
 
 const stats = [
@@ -74,26 +74,9 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        {/* Stage: the trader rises out of a glowing horizon, promo cards float on both sides. */}
-        <div className="relative mt-12 text-left xl:h-[34rem] xl:[perspective:1200px]">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[22rem] sm:h-[28rem] xl:h-full">
-            <div className="absolute top-1/2 left-1/2 size-[26rem] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgb(133_71_194/0.55),rgb(253_206_42/0.12)_45%,transparent_70%)] blur-2xl sm:size-[34rem]" />
-          </div>
+        <HeroPhones />
 
-          <div className={`relative mx-auto h-[22rem] w-full max-w-[38rem] sm:h-[28rem] xl:absolute xl:inset-x-0 xl:bottom-0 xl:h-full [animation:hero-trader-in_1.1s_cubic-bezier(.2,.8,.2,1)_.4s_both] ${STILL}`}>
-            <Image
-              src="/images/hero-trader.webp"
-              alt="Pipze trader holding the PipPro app"
-              fill
-              priority
-              sizes="(min-width: 1024px) 608px, 90vw"
-              className="object-contain object-bottom [mask-image:linear-gradient(#000_78%,transparent)]"
-            />
-          </div>
-
-        </div>
-
-        <dl className="relative z-10 mx-auto mt-6 grid max-w-5xl grid-cols-2 overflow-hidden rounded-3xl border border-white/12 bg-brand-950/70 text-left shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl lg:grid-cols-4 xl:-mt-16">
+        <dl className="relative z-10 mx-auto mt-12 grid max-w-5xl grid-cols-2 overflow-hidden rounded-3xl border border-white/12 bg-brand-950/70 text-left shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] backdrop-blur-xl lg:grid-cols-4">
           <span aria-hidden className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
           <span aria-hidden className={`absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-reel-glint ${STILL}`} />
           {stats.map((stat, i) => (

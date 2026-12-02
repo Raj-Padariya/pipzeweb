@@ -77,6 +77,7 @@ type PlatformCardProps = {
   imageBox: string;
   imageFit?: string;
   ribbonClass?: string;
+  contentClassName?: string;
   children: ReactNode;
 };
 
@@ -107,12 +108,12 @@ export function Ribbons({ id, tone, className }: { id: string; tone: CardTone; c
 }
 
 // Promo tile: bold copy on the left, a large cut-out that bleeds off the card edge on the right over sculpted ribbons (on phones the art drops below the copy).
-function PlatformCard({ id, tone = "dark", image, imageAlt, className, imageBox, imageFit = "object-center", ribbonClass = "inset-0 h-full w-full", children }: PlatformCardProps) {
+function PlatformCard({ id, tone = "dark", image, imageAlt, className, imageBox, imageFit = "object-center", ribbonClass = "inset-0 h-full w-full", contentClassName = "sm:max-w-[56%]", children }: PlatformCardProps) {
   const toneClass = tone === "dark" ? "text-white shadow-[0_24px_60px_-28px_rgb(61_23_102/0.55)]" : "text-brand-900 ring-1 ring-brand-300/40";
   return (
     <article className={`relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] sm:min-h-[19rem] ${toneClass} ${className}`}>
       <Ribbons id={id} tone={tone} className={ribbonClass} />
-      <div className="relative z-10 flex flex-1 flex-col p-7 sm:max-w-[56%] sm:p-8">{children}</div>
+      <div className={`relative z-10 flex flex-1 flex-col p-7 sm:p-8 ${contentClassName}`}>{children}</div>
       <div className={`relative mx-7 h-60 sm:absolute sm:m-0 sm:h-auto ${imageBox}`}>
         <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 90vw" className={`object-contain drop-shadow-[0_22px_32px_rgb(20_6_40/0.35)] ${imageFit}`} />
       </div>
@@ -126,7 +127,6 @@ const buttonBase = "group/link inline-flex min-h-11 w-fit items-center gap-2 rou
 const cardLink = `${buttonBase} bg-gold-400 text-brand-950 shadow-[0_12px_24px_-12px_rgb(253_206_42/0.7)] hover:bg-gold-300 focus-visible:outline-gold-400`;
 const lightLink = `${buttonBase} bg-brand-700 text-white shadow-[0_12px_24px_-12px_rgb(95_37_158/0.6)] hover:bg-brand-600 focus-visible:outline-brand-500`;
 const lightOutlineLink = `${buttonBase} border border-brand-700/40 text-brand-700 hover:border-brand-700 hover:bg-brand-700/5 focus-visible:outline-brand-500`;
-const darkOutlineLink = `${buttonBase} border border-white/40 text-white hover:border-gold-400 hover:text-gold-400 focus-visible:outline-gold-400`;
 
 export function Platforms() {
   return (
@@ -147,10 +147,10 @@ export function Platforms() {
         <Reveal className="h-full">
           <PlatformCard
             id="pf-pippro"
-            image="/images/home/platforms/pippro-man.png"
-            imageAlt="Smiling trader pointing at his phone"
-            imageBox="sm:top-5 sm:right-6 sm:-bottom-24 sm:w-[44%]"
-            imageFit="object-top"
+            image="/images/home/platforms/pippro-phones.webp"
+            imageAlt="Three PipPro app screens: live prices, a XAUUSD chart and open positions"
+            imageBox="sm:top-12 sm:right-0 sm:-bottom-20 sm:w-[54%]"
+            imageFit="object-bottom"
             className="bg-[linear-gradient(120deg,#2a0f50_0%,#3d1766_45%,#5f259e_100%)]"
           >
             <h3 className={cardTitle}>PipPro App</h3>
@@ -175,10 +175,10 @@ export function Platforms() {
         <Reveal delay={100} className="h-full">
           <PlatformCard
             id="pf-mt5"
-            image="/images/home/platforms/mt5-laptop.png"
-            imageAlt="3D laptop showing a candlestick chart"
-            imageBox="sm:top-12 sm:-right-16 sm:-bottom-8 sm:w-[62%]"
-            imageFit="object-left"
+            image="/images/home/platforms/mt5-desktop.webp"
+            imageAlt="Desktop monitor showing the MetaTrader 5 terminal with a XAUUSD chart"
+            imageBox="sm:top-14 sm:-right-10 sm:-bottom-6 sm:w-[60%]"
+            imageFit="object-left-bottom"
             className="bg-[linear-gradient(135deg,#5f259e_0%,#4a1d80_50%,#2a0f50_100%)]"
           >
             <h3 className={cardTitle}>MetaTrader 5</h3>
@@ -226,20 +226,18 @@ export function Platforms() {
         <Reveal className="h-full">
           <PlatformCard
             id="pf-web"
-            image="/images/home/platforms/webtrader-tablet.png"
-            imageAlt="Tablet showing a trading dashboard"
-            imageBox="sm:top-[48%] sm:-right-28 sm:-bottom-10 sm:w-[74%]"
-            imageFit="object-left-top"
+            image="/images/home/platforms/webtrader-desktop.webp"
+            imageAlt="Desktop monitor showing the Pipze web trading terminal"
+            imageBox="sm:top-[38%] sm:right-5 sm:bottom-5 sm:w-[60%]"
+            imageFit="object-right-bottom"
             className="bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)]"
+            contentClassName="sm:max-w-none"
           >
             <h3 className={cardTitle}>Web Trader</h3>
-            <p className={cardText}>Trade from charts in any browser on Pipze Web Trade or MetaTrader 5 Web, with no downloads.</p>
-            <div className="mt-auto flex flex-col gap-3 pt-7">
+            <p className={cardText}>Trade from charts in any browser on Pipze Web Trade, with no plugins or downloads.</p>
+            <div className="mt-auto pt-7">
               <a href={links.webTrader} target="_blank" rel="noopener noreferrer" className={cardLink}>
                 Pipze Web Trade {arrowUpRight}
-              </a>
-              <a href="/forex-trading-platforms/web-trading" className={darkOutlineLink}>
-                MetaTrader 5 Web {arrowUpRight}
               </a>
             </div>
           </PlatformCard>

@@ -604,7 +604,7 @@ const rewardFlow = ["Trade lots on your live account", "Hit a reward milestone",
 
 // Trips are the headline rewards, so they get the large tiles.
 const prizeTiles = [...prizes]
-  .sort((a, b) => Number(b.label.includes("lots")) - Number(a.label.includes("lots")))
+  .sort((a, b) => Number(b.art === "goa" || b.art === "thailand") - Number(a.art === "goa" || a.art === "thailand"))
   .map((prize, i) => {
     const [name, lots] = prize.label.split(" · ");
     return { ...prize, name, lots, span: i < 2 ? "col-span-2 row-span-2" : "" };

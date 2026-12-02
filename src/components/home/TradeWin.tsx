@@ -47,7 +47,7 @@ const flow = [
 
 const tierOf = (art: string) => (art === "goa" || art === "thailand" ? "Trip" : art.startsWith("voucher") ? "Cash voucher" : "Pipze merch");
 
-// Trip labels carry their lot target after " · " (e.g. "Goa · 250 lots").
+// Prize labels carry their lot target after " · " (e.g. "Goa · 250 lots").
 const rewards = prizes.map((p) => {
   const [name, target] = p.label.split(" · ");
   return { art: p.art, name, target, tier: tierOf(p.art) };
@@ -199,7 +199,6 @@ export function TradeWin() {
   useEffect(() => () => window.clearTimeout(nextTimer.current), []);
 
   const targetLots = current.target ? Number.parseInt(current.target, 10) : null;
-  // Real lot targets exist only for the trips; the other prizes count demo trades.
   const remaining = targetLots
     ? `Trade ${targetLots - Math.round((targetLots * trades) / TRADES_TO_WIN)} more lots`
     : `${TRADES_TO_WIN - trades} more ${TRADES_TO_WIN - trades === 1 ? "trade" : "trades"}`;
@@ -314,8 +313,8 @@ export function TradeWin() {
                       pointerEvents: dist > 2 ? "none" : "auto",
                     }}
                   >
-                    <span className="relative block aspect-[5/4] w-full bg-[#f3ecfb]">
-                      <Image src={`/images/home/rewards/${r.art}.jpg`} alt="" fill sizes="240px" className={`object-cover transition duration-500 ${isActive && !won ? "grayscale-[60%]" : ""}`} />
+                    <span className="relative block aspect-square w-full bg-[#2b1263]">
+                      <Image src={`/images/home/rewards/${r.art}.webp`} alt="" fill sizes="240px" className={`object-cover object-[50%_30%] transition duration-500 ${isActive && !won ? "grayscale-[60%]" : ""}`} />
                       <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand-900/85 px-2.5 py-1 text-[10px] font-bold tracking-wide text-gold-400 uppercase backdrop-blur-sm">
                         <TrophyIcon className="size-3" />
                         Win this
@@ -417,7 +416,7 @@ export function TradeWin() {
               </div>
               <Arrow dir="next" onClick={() => showPrize(active + 1)} />
             </div>
-            <p className="mt-3 text-center text-[11px] text-white/50">Demo meter · real rewards unlock by lots traded on your live account · Images by Freepik</p>
+            <p className="mt-3 text-center text-[11px] text-white/50">Demo meter · real rewards unlock by lots traded on your live account</p>
             <p aria-live="polite" className="sr-only">
               {won ? `${current.name} unlocked` : `${current.name}, ${pct}% unlocked`}
             </p>

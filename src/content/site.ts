@@ -231,10 +231,10 @@ export const instruments = [
 
 export const prizes = [
   { label: "Thailand · 450 lots", art: "thailand" },
-  { label: "$1,000 Voucher", art: "voucher-1000" },
-  { label: "Pipze Cap", art: "cap" },
-  { label: "Polo T-Shirt", art: "polo" },
-  { label: "$100 Voucher", art: "voucher-100" },
+  { label: "$1,000 Voucher · 150 lots", art: "voucher-1000" },
+  { label: "Pipze Cap · 5 lots", art: "cap" },
+  { label: "Polo T-Shirt · 10 lots", art: "polo" },
+  { label: "$100 Voucher · 25 lots", art: "voucher-100" },
   { label: "Goa · 250 lots", art: "goa" },
 ] as const;
 
