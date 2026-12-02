@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { links, whyChoose } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 
 import { HeroChartMesh } from "./HeroChartMesh";
-import { HeroPhones } from "./HeroPhones";
 
 
 const stats = [
@@ -77,8 +77,17 @@ export function Hero() {
         </div>
         </div>
 
-        <div className="lg:-mr-6">
-          <HeroPhones />
+        <div className={`relative ${RISE}`} style={{ animationDelay: "0.4s" }}>
+          <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 size-[28rem] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgb(133_71_194/0.55),rgb(253_206_42/0.12)_45%,transparent_70%)] blur-2xl sm:size-[40rem]" />
+          <Image
+            src="/images/home/hero/pipze-devices.webp"
+            alt="Pipze web trader on a laptop and the PipPro app on a phone"
+            width={2407}
+            height={1430}
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={`relative h-auto w-full drop-shadow-[0_40px_40px_rgb(10_2_25/0.7)] [animation:float_7s_ease-in-out_infinite] ${STILL}`}
+          />
         </div>
         </div>
 
