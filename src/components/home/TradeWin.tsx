@@ -45,12 +45,10 @@ const flow = [
   { label: "Win the reward", Icon: TrophyIcon },
 ];
 
-const tierOf = (art: string) => (art === "goa" || art === "thailand" ? "Trip" : art.startsWith("voucher") ? "Cash voucher" : "Pipze merch");
-
 // Prize labels carry their lot target after " · " (e.g. "Goa · 250 lots").
 const rewards = prizes.map((p) => {
   const [name, target] = p.label.split(" · ");
-  return { art: p.art, name, target, tier: tierOf(p.art) };
+  return { art: p.art, name, target };
 });
 
 // Signed distance from the active card, wrapped so the deck loops in both directions.
@@ -87,8 +85,8 @@ function TradeWinBackdrop() {
 
 // Trades needed to fill the demo meter on the front card.
 const TRADES_TO_WIN = 5;
-const AUTO_TRADE_MS = 1100;
-const NEXT_PRIZE_MS = 2600;
+const AUTO_TRADE_MS = 450;
+const NEXT_PRIZE_MS = 1800;
 const CHART_CANDLES = 12;
 
 type Candle = { open: number; close: number; high: number; low: number };
@@ -111,13 +109,17 @@ const initialCandles = (() => {
   return list;
 })();
 
-const winConfetti = Array.from({ length: 20 }, (_, i) => {
-  const angle = (i / 20) * Math.PI * 2;
+// Two waves of multicoloured confetti; shapes and reach vary so the burst reads like fireworks.
+const winConfetti = Array.from({ length: 48 }, (_, i) => {
+  const angle = (i / 24) * Math.PI * 2 + (i >= 24 ? 0.13 : 0);
+  const reach = 110 + ((i * 37) % 5) * 28;
   return {
-    tx: `${Math.round(Math.cos(angle) * (120 + (i % 3) * 30))}px`,
-    ty: `${Math.round(Math.sin(angle) * (120 + (i % 3) * 30))}px`,
+    tx: `${Math.round(Math.cos(angle) * reach)}px`,
+    ty: `${Math.round(Math.sin(angle) * reach)}px`,
     rot: `${i * 47}deg`,
-    color: ["bg-gold-400", "bg-brand-500", "bg-white", "bg-[#b088ee]"][i % 4],
+    delay: `${i >= 24 ? 350 : 0}ms`,
+    color: ["bg-gold-400", "bg-[#ff5fa2]", "bg-[#3ec6ff]", "bg-white", "bg-[#7ee07e]", "bg-[#b088ee]", "bg-[#ff8a3d]"][i % 7],
+    shape: ["h-3 w-1.5 rounded-sm", "size-2 rounded-full", "h-1.5 w-3.5 rounded-sm", "size-2.5 rotate-45 rounded-[2px]"][i % 4],
   };
 });
 
@@ -302,7 +304,7 @@ export function TradeWin() {
                     aria-label={`${r.name}${r.target ? `, ${r.target}` : ""}`}
                     aria-current={isActive}
                     tabIndex={dist > 1 ? -1 : 0}
-                    className={`absolute top-1/2 left-1/2 w-52 overflow-hidden rounded-[1.75rem] bg-white text-left shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7)] transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 motion-reduce:transition-none sm:w-60 ${
+                    className={`absolute top-1/2 left-1/2 w-56 overflow-hidden rounded-[1.75rem] bg-[#2b1263] text-left shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7)] transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 motion-reduce:transition-none sm:w-72 ${
                       isActive ? (won ? "ring-4 ring-gold-300 shadow-[0_0_60px_-6px_rgb(253_206_42/0.8)]" : "ring-4 ring-gold-400") : "ring-1 ring-white/30"
                     }`}
                     style={{
@@ -313,17 +315,13 @@ export function TradeWin() {
                       pointerEvents: dist > 2 ? "none" : "auto",
                     }}
                   >
-                    <span className="relative block aspect-square w-full bg-[#2b1263]">
-                      <Image src={`/images/home/rewards/${r.art}.webp`} alt="" fill sizes="240px" className={`object-cover object-[50%_30%] transition duration-500 ${isActive && !won ? "grayscale-[60%]" : ""}`} />
-                      <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-brand-900/85 px-2.5 py-1 text-[10px] font-bold tracking-wide text-gold-400 uppercase backdrop-blur-sm">
-                        <TrophyIcon className="size-3" />
-                        Win this
-                      </span>
-                      {/* Locked until the meter fills; then a WON stamp slams on. */}
+                    <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#2b1263]">
+                      <Image src={`/images/home/rewards/${r.art}.webp`} alt="" fill sizes="300px" className="object-cover" />
+                      {/* Corner badges keep the artwork clear: a lock until the meter fills, then a WON ribbon. */}
                       {isActive && !won && (
-                        <span className="absolute inset-0 grid place-items-center bg-brand-950/30">
-                          <span className="grid size-12 place-items-center rounded-full bg-brand-950/80 text-gold-400 ring-2 ring-gold-400/60">
-                            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <span className="absolute top-3 right-3">
+                          <span className="grid size-8 place-items-center rounded-full bg-brand-950/85 text-gold-400 ring-2 ring-gold-400/60 backdrop-blur-sm">
+                            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                               <rect x="5" y="11" width="14" height="10" rx="2" />
                               <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                             </svg>
@@ -331,32 +329,10 @@ export function TradeWin() {
                         </span>
                       )}
                       {isActive && won && (
-                        <span className="absolute inset-0 grid place-items-center">
-                          <span className="animate-prize-pop -rotate-12 rounded-xl border-4 border-gold-400 bg-brand-950/85 px-4 py-1 font-display text-3xl font-extrabold tracking-wider text-gold-400 shadow-[0_0_30px_rgb(253_206_42/0.6)]">
-                            WON!
-                          </span>
+                        <span className="pointer-events-none absolute top-6 -right-12 w-48 rotate-45 animate-prize-pop border-y-2 border-dashed border-brand-950/25 bg-gold-400 py-1 text-center text-[11px] font-extrabold tracking-[0.22em] text-brand-950 uppercase shadow-[0_6px_18px_-4px_rgb(0_0_0/0.5)]">
+                          ✦ You won ✦
                         </span>
                       )}
-                    </span>
-                    <span className="block px-5 pt-3.5 pb-4">
-                      <span className="block text-[10px] font-bold tracking-[0.18em] text-brand-600 uppercase">{r.tier}</span>
-                      <span className="mt-0.5 block font-display text-lg leading-tight font-bold text-brand-950">{r.name}</span>
-                      <span className="mt-3 flex items-center gap-2">
-                        <ChartIcon className="size-4 shrink-0 text-brand-600" />
-                        <span className="h-2 flex-1 overflow-hidden rounded-full bg-brand-950/10">
-                          {isActive && <span className="block h-full rounded-full bg-gradient-to-r from-brand-500 to-gold-400 transition-[width] duration-500" style={{ width: `${pct}%` }} />}
-                        </span>
-                        <TrophyIcon className={`size-4 shrink-0 ${isActive && won ? "text-gold-500" : "text-brand-950/30"}`} />
-                      </span>
-                      <span className="mt-1.5 block text-[11px] font-semibold text-brand-950/60">
-                        {isActive && targetLots
-                          ? `${Math.round((targetLots * trades) / TRADES_TO_WIN)} / ${targetLots} lots`
-                          : isActive
-                            ? `${pct}% unlocked`
-                            : r.target
-                              ? `Trade ${r.target}`
-                              : "Trade lots to unlock"}
-                      </span>
                     </span>
                   </button>
                 );
@@ -367,8 +343,8 @@ export function TradeWin() {
                   <span
                     key={`${active}-${piece.rot}`}
                     aria-hidden
-                    className={`pointer-events-none absolute top-1/2 left-1/2 z-20 h-3 w-1.5 animate-confetti rounded-sm motion-reduce:hidden ${piece.color}`}
-                    style={{ ["--tx" as string]: piece.tx, ["--ty" as string]: piece.ty, ["--rot" as string]: piece.rot }}
+                    className={`pointer-events-none absolute top-1/2 left-1/2 z-20 animate-confetti opacity-0 motion-reduce:hidden ${piece.shape} ${piece.color}`}
+                    style={{ ["--tx" as string]: piece.tx, ["--ty" as string]: piece.ty, ["--rot" as string]: piece.rot, animationDelay: piece.delay }}
                   />
                 ))}
             </div>
