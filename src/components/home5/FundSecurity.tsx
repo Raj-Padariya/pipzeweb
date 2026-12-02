@@ -1,5 +1,6 @@
 import { links, securityPoints } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { PIPZE_MARK_PATHS } from "@/components/ui/PipzeMark";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
@@ -37,6 +38,13 @@ function ShieldArt({ className }: { className?: string }) {
           <stop offset="0.45" stopColor="#fdce2a" />
           <stop offset="1" stopColor="#c98f00" />
         </linearGradient>
+        <linearGradient id="fs-metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff6d6" />
+          <stop offset=".22" stopColor="#f5bf12" />
+          <stop offset=".45" stopColor="#fff0b3" />
+          <stop offset=".7" stopColor="#c48f14" />
+          <stop offset="1" stopColor="#7a5408" />
+        </linearGradient>
         <linearGradient id="fs-glass" x1="0" y1="0" x2="0.4" y2="1">
           <stop offset="0" stopColor="#c9a2f7" stopOpacity="0.75" />
           <stop offset="0.5" stopColor="#8547c2" stopOpacity="0.55" />
@@ -70,14 +78,22 @@ function ShieldArt({ className }: { className?: string }) {
         <path d="M210 66 114 103v97c0 46 17 82 44 110L210 66z" fill="#ffffff" fillOpacity="0.1" />
         <path d="M100 92 210 48" stroke="#ffffff" strokeOpacity="0.65" strokeWidth="5" strokeLinecap="round" />
 
-        {/* Check badge with a slowly turning dashed orbit. */}
+        {/* Embossed Pipze mark with a slowly turning dashed orbit. */}
         <circle cx="210" cy="206" r="72" fill="none" stroke="#fdce2a" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="4 10">
           <animateTransform attributeName="transform" type="rotate" values="0 210 206;360 210 206" dur="24s" repeatCount="indefinite" />
         </circle>
-        <circle cx="210" cy="210" r="56" fill="#a87400" />
-        <circle cx="210" cy="204" r="56" fill="url(#fs-gold)" />
-        <circle cx="210" cy="204" r="43" fill="#3d1766" />
-        <path d="m186 205 16 16 33-35" fill="none" stroke="#fdce2a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+        <g transform="translate(123 119) scale(1.45)" fillRule="evenodd">
+          <g transform="translate(2 3)" fill="#140528" opacity=".6">
+            {PIPZE_MARK_PATHS.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+          <g fill="url(#fs-metal)">
+            {PIPZE_MARK_PATHS.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+        </g>
       </g>
 
       <Coin x={74} y={150} r={22} dur="4.2s" />

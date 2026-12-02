@@ -18,6 +18,7 @@ import { BonusBanner } from "@/components/home5/BonusBanner";
 import { FundSecurity } from "@/components/home5/FundSecurity";
 import { StartTrading } from "@/components/home5/StartTrading";
 import { HomeFaq } from "@/components/home5/HomeFaq";
+import { BonusPopup } from "@/components/home5/BonusPopup";
 
 export default function HomeV5Page() {
   return (
@@ -43,6 +44,7 @@ export default function HomeV5Page() {
         <StartTrading />
       </main>
       <Footer />
+      <BonusPopup />
     </MarketDataProvider>
   );
 }

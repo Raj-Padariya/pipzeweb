@@ -228,14 +228,14 @@ export function Platforms() {
             id="pf-web"
             image="/images/home/platforms/webtrader-desktop.webp"
             imageAlt="Desktop monitor showing the Pipze web trading terminal"
-            imageBox="sm:top-[38%] sm:right-5 sm:bottom-5 sm:w-[60%]"
+            imageBox="sm:top-[52%] sm:right-5 sm:bottom-5 sm:w-[60%]"
             imageFit="object-right-bottom"
             className="bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)]"
             contentClassName="sm:max-w-none"
           >
             <h3 className={cardTitle}>Web Trader</h3>
             <p className={cardText}>Trade from charts in any browser on Pipze Web Trade, with no plugins or downloads.</p>
-            <div className="mt-auto pt-7">
+            <div className="pt-6">
               <a href={links.webTrader} target="_blank" rel="noopener noreferrer" className={cardLink}>
                 Pipze Web Trade {arrowUpRight}
               </a>
