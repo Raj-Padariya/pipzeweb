@@ -237,7 +237,8 @@ const TICKET_MASK =
   "[mask:radial-gradient(circle_at_left,transparent_11px,black_12px)_left/51%_100%_no-repeat,radial-gradient(circle_at_right,transparent_11px,black_12px)_right/51%_100%_no-repeat]";
 
 // The two daily drops as tear-off tickets; the live one glows gold and counts down to its close.
-function DropTickets() {
+// The ticket highlight follows the card shown in the Lucky Card; the status line follows the real clock.
+function DropTickets({ active }: { active: DropId }) {
   const now = useNow();
   const nowMinutes = now ? now.getHours() * 60 + now.getMinutes() : null;
   const liveId = nowMinutes === null ? null : liveDropAt(nowMinutes);
@@ -245,33 +246,36 @@ function DropTickets() {
   return (
     <div className="grid w-full max-w-lg gap-3 sm:grid-cols-2">
       {drops.map((d) => {
-        const isNext = d.id === liveId;
+        const isNext = d.id === active;
+        const isLive = d.id === liveId;
         let status = "Daily drop";
         if (nowMinutes !== null) {
           const closesAt = d.id === "am" ? PM_OPEN : AM_OPEN;
-          status = isNext ? `Live now · closes in ${formatWait(minutesUntil(closesAt, nowMinutes))}` : `Opens in ${formatWait(minutesUntil(d.hour * 60, nowMinutes))}`;
+          status = isLive ? `Live now · closes in ${formatWait(minutesUntil(closesAt, nowMinutes))}` : `Opens in ${formatWait(minutesUntil(d.hour * 60, nowMinutes))}`;
         }
+        const fade = "transition-colors duration-700 ease-out";
         return (
           <div
             key={d.id}
-            className={`relative flex items-stretch overflow-hidden rounded-2xl ${TICKET_MASK} ${
-              isNext ? "bg-[linear-gradient(120deg,#fdce2a_0%,#fff3c4_50%,#f5b800_100%)] text-brand-950" : "bg-white/[0.07] text-white ring-1 ring-white/10 ring-inset"
-            }`}
+            className={`relative flex items-stretch overflow-hidden rounded-2xl ${TICKET_MASK} ${fade} ${
+              isNext ? "bg-white/0 text-brand-950 ring-transparent" : "bg-white/[0.07] text-white ring-white/10"
+            } ring-1 ring-inset`}
           >
-            {isNext && <span aria-hidden className="absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden" />}
+            <span aria-hidden className={`absolute inset-0 bg-[linear-gradient(120deg,#fdce2a_0%,#fff3c4_50%,#f5b800_100%)] transition-opacity duration-700 ease-out ${isNext ? "opacity-100" : "opacity-0"}`} />
+            <span aria-hidden className={`absolute inset-y-0 left-0 w-1/3 animate-reel-glint bg-gradient-to-r from-transparent via-white/70 to-transparent transition-opacity duration-700 motion-reduce:hidden ${isNext ? "opacity-100" : "opacity-0"}`} />
             <div className="relative grid w-16 shrink-0 place-items-center">
-              <span className={`grid size-10 place-items-center rounded-full ${isNext ? "bg-brand-800 text-gold-400" : "bg-gold-400/15 text-gold-400"}`}>
+              <span className={`grid size-10 place-items-center rounded-full text-gold-400 ${fade} ${isNext ? "bg-brand-800" : "bg-gold-400/15"}`}>
                 {d.id === "am" ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
               </span>
             </div>
-            <span aria-hidden className={`my-3 border-l-2 border-dashed ${isNext ? "border-brand-800/30" : "border-white/15"}`} />
+            <span aria-hidden className={`relative my-3 border-l-2 border-dashed ${fade} ${isNext ? "border-brand-800/30" : "border-white/15"}`} />
             <div className="relative flex min-w-0 flex-col justify-center py-3.5 pr-5 pl-4">
-              <span className={`text-[10px] font-bold tracking-[0.18em] uppercase ${isNext ? "text-brand-700" : "text-white/50"}`}>
-                {d.name} card{isNext ? " · live" : ""}
+              <span className={`text-[10px] font-bold tracking-[0.18em] uppercase ${fade} ${isNext ? "text-brand-700" : "text-white/50"}`}>
+                {d.name} card{isLive ? " · live" : ""}
               </span>
               <span className="font-display text-2xl leading-tight font-extrabold">{d.time}</span>
-              <span className={`flex items-center gap-1.5 text-xs font-semibold ${isNext ? "text-brand-800" : "text-white/60"}`}>
-                {isNext && <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-brand-700" />}
+              <span className={`flex items-center gap-1.5 text-xs font-semibold ${fade} ${isNext ? "text-brand-800" : "text-white/60"}`}>
+                {isLive && <span aria-hidden className={`size-1.5 animate-pulse rounded-full ${isNext ? "bg-brand-700" : "bg-gold-400"}`} />}
                 {status}
               </span>
             </div>
@@ -285,8 +289,7 @@ function DropTickets() {
 // The Lucky Card: a gold holo foil you scratch with a finger or mouse (or tap to auto-scratch).
 // Rotating gold frame, 3D tilt on hover, foil shavings, a shimmer and a demo coin before the first scratch,
 // then a flash, sun-burst rays, a prize pop and confetti on reveal.
-function LuckyCard() {
-  const [drop, setDrop] = useState<DropId>("am");
+function LuckyCard({ drop, setDrop }: { drop: DropId; setDrop: (id: DropId) => void }) {
   const [revealed, setRevealed] = useState(false);
   const [autoScratching, setAutoScratching] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -305,15 +308,6 @@ function LuckyCard() {
   const demo = useRef(true);
   const demoStep = useRef<() => void>(() => {});
   const [inView, setInView] = useState(false);
-
-  // Open on whichever card is live right now (after mount, so server and client markup match).
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const now = new Date();
-      setDrop(liveDropAt(now.getHours() * 60 + now.getMinutes()));
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const foil = foilRef.current;
@@ -465,7 +459,7 @@ function LuckyCard() {
   useEffect(() => {
     demoStep.current = () => {
       if (!demo.current) return;
-      if (revealed) resetCard(drop, false);
+      if (revealed) resetCard(drop === "am" ? "pm" : "am", false);
       else autoScratch(true);
     };
   });
@@ -642,6 +636,17 @@ function ScratchWinBackdrop() {
 }
 
 export function ScratchWin() {
+  const [drop, setDrop] = useState<DropId>("am");
+
+  // Open on whichever card is live right now (after mount, so server and client markup match).
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const now = new Date();
+      setDrop(liveDropAt(now.getHours() * 60 + now.getMinutes()));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <Section tone="dark" glow="center">
       <ScratchWinBackdrop />
@@ -659,7 +664,7 @@ export function ScratchWin() {
           <p className="max-w-lg text-base leading-relaxed text-muted sm:text-lg">
             Scratch &amp; win up to $50 free trading credit daily at 8 AM &amp; 8 PM. No deposit required start trading before you fund your account!
           </p>
-          <DropTickets />
+          <DropTickets active={drop} />
           <dl className="flex flex-wrap items-center gap-3">
             {facts.map((fact) => (
               <div
@@ -682,7 +687,7 @@ export function ScratchWin() {
         </Reveal>
 
         <Reveal delay={120} className="w-full">
-          <LuckyCard />
+          <LuckyCard drop={drop} setDrop={setDrop} />
         </Reveal>
       </div>
     </Section>

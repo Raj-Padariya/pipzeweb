@@ -39,15 +39,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
         <div className="text-center lg:text-left">
-        <p className={`inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold text-white ${RISE}`}>
-          <span className="relative flex size-2">
-            <span className={`absolute inset-0 rounded-full bg-gold-400 animate-ping-slow ${STILL}`} />
-            <span className="relative size-2 rounded-full bg-gold-400" />
-          </span>
-          STP Forex Trading
-        </p>
-
-        <h1 className="mx-auto mt-6 max-w-3xl text-[2.4rem] leading-[1.06] font-bold text-white sm:text-5xl lg:mx-0 xl:text-[3.6rem]">
+        <h1 className="mx-auto max-w-3xl text-[2.4rem] leading-[1.06] font-bold text-white sm:text-5xl lg:mx-0 xl:text-[3.6rem]">
           {HEADLINE.map(({ word, gold }, i) => (
             <span key={word}>
               <span className={`inline-block ${RISE} ${gold ? "hero-mark" : ""}`} style={{ animationDelay: `${0.1 + i * 0.07}s` }}>
