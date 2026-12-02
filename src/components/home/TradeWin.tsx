@@ -320,10 +320,12 @@ export function TradeWin() {
                       {/* Corner badges keep the artwork clear: a lock until the meter fills, then a WON ribbon. */}
                       {isActive && !won && (
                         <span className="absolute top-3 right-3">
-                          <span className="grid size-8 place-items-center rounded-full bg-brand-950/85 text-gold-400 ring-2 ring-gold-400/60 backdrop-blur-sm">
-                            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                              <rect x="5" y="11" width="14" height="10" rx="2" />
-                              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                          <span className="grid size-12 place-items-center rounded-full bg-brand-950/90 text-gold-400 shadow-[0_6px_18px_-4px_rgb(0_0_0/0.6)] ring-2 ring-gold-400/70 backdrop-blur-sm">
+                            <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+                              <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+                              <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="currentColor" />
+                              <circle cx="12" cy="15.4" r="1.6" fill="#1a0833" />
+                              <path d="M12 16.4v2" stroke="#1a0833" strokeWidth="1.8" strokeLinecap="round" />
                             </svg>
                           </span>
                         </span>
