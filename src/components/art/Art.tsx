@@ -158,16 +158,15 @@ export function ScreenMock({ children, className = "", kind = "laptop" }: { chil
 /** Mini candlestick chart for mock screens. Deterministic so server and client render the same. */
 export function MiniCandles({ className = "h-28 w-full", count = 22 }: { className?: string; count?: number }) {
   const w = 100 / count;
-  let price = 50;
-  const bars = Array.from({ length: count }, (_, i) => {
+  const bars: { i: number; open: number; close: number; high: number; low: number; up: boolean }[] = [];
+  for (let i = 0; i < count; i++) {
+    const open = i === 0 ? 50 : bars[i - 1].close;
     const move = Math.sin(i * 1.7) * 9 + Math.cos(i * 0.6) * 5 + 1.4;
-    const open = price;
-    const close = Math.min(88, Math.max(12, price + move));
-    price = close;
+    const close = Math.min(88, Math.max(12, open + move));
     const high = Math.max(open, close) + 4 + (i % 3);
     const low = Math.min(open, close) - 4 - (i % 2) * 2;
-    return { i, open, close, high, low, up: close >= open };
-  });
+    bars.push({ i, open, close, high, low, up: close >= open });
+  }
   return (
     <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className={className}>
       {[25, 50, 75].map((y) => (
