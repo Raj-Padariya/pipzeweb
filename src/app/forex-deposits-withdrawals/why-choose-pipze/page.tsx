@@ -4,6 +4,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { TrustFiguresPanel } from "@/components/inner/TrustFiguresPanel";
+import { Chip, ScenePanel, Tile, lightCard, purpleFill } from "@/components/inner/FundingFeesArt";
+import { Glyph } from "@/components/art/Art";
 import { StartTrading } from "@/components/home/StartTrading";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -17,7 +19,42 @@ export const metadata: Metadata = {
   description: "CIMA regulated, segregated funds with top-tier banks, 2,100+ assets and a fully responsive trading experience.",
 };
 
-const img = (file: string) => `/images/funding/why-choose/${file}`;
+// Trophy on a gold panel, ringed by the stars and the recognition named in the copy.
+const featuredScene = (
+  <ScenePanel id="wc-featured" glyph="award" tone="gold" className="aspect-square w-full">
+    <div className="flex gap-1.5 text-brand-950">
+      {Array.from({ length: 5 }, (_, i) => (
+        <Glyph key={i} name="star" className="size-5 fill-current" />
+      ))}
+    </div>
+    <span className="mt-5 grid size-32 place-items-center rounded-full bg-brand-950 text-gold-400 shadow-[0_30px_50px_-20px_rgb(20_6_40/0.8)] ring-8 ring-white/40">
+      <Glyph name="trophy" className="size-16" strokeWidth={1.5} />
+    </span>
+    <div className="mt-6 flex flex-wrap justify-center gap-2">
+      <Chip glyph="users">Industry experts</Chip>
+      <Chip glyph="megaphone">Influencers</Chip>
+    </div>
+  </ScenePanel>
+);
+
+// Desktop, laptop, tablet and phone lined up on one stage.
+const devicesScene = (
+  <ScenePanel id="wc-devices" glyph="desktop" className="aspect-[1.6] w-full">
+    <div className="flex items-end justify-center gap-3 sm:gap-4">
+      {[
+        { glyph: "desktop" as const, box: "size-28 sm:size-32" },
+        { glyph: "laptop" as const, box: "size-24 sm:size-28" },
+        { glyph: "browser" as const, box: "size-20 sm:size-24" },
+        { glyph: "phone" as const, box: "size-14 sm:size-16" },
+      ].map((d) => (
+        <span key={d.glyph} className={`grid place-items-center rounded-[1.25rem] bg-white text-brand-700 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.8)] ${d.box}`}>
+          <Glyph name={d.glyph} className="size-3/5" strokeWidth={1.5} />
+        </span>
+      ))}
+    </div>
+    <Chip glyph="globe" className="mt-6">Desktop · Mobile · Tablet</Chip>
+  </ScenePanel>
+);
 
 export default function WhyChoosePipzePage() {
   return (
@@ -43,15 +80,12 @@ export default function WhyChoosePipzePage() {
             </>
           }
           aside={<TrustFiguresPanel />}
-          banner={img("funds-security-hero.webp")}
         />
 
         <Section tone="light" id="protecting-funds">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <span className="grid size-14 place-items-center rounded-2xl bg-brand-700/10">
-                <Image src={img("spread-calculate.webp")} alt="Spread Calculate" width={25} height={24} />
-              </span>
+              <Tile glyph="shield" size="lg" />
               <div className="mt-6">
                 <SectionHeading
                   align="left"
@@ -69,10 +103,10 @@ export default function WhyChoosePipzePage() {
                 <Reveal
                   key={point}
                   delay={i * 70}
-                  className="flex gap-4 rounded-[22px] border border-line bg-white p-5 transition hover:border-brand-700/30 hover:shadow-lg hover:shadow-brand-700/5"
+                  className={`flex gap-4 p-5 transition hover:-translate-y-1 ${lightCard}`}
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-700/8">
-                    <Image src={img("check-list.webp")} alt="Check" width={32} height={28} className="h-5 w-auto" />
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                    <Glyph name="check" className="size-5" strokeWidth={2.4} />
                   </span>
                   <p className="text-sm leading-relaxed text-ink">{point}</p>
                 </Reveal>
@@ -85,7 +119,7 @@ export default function WhyChoosePipzePage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <Reveal
               variant="left"
-              className="mx-auto w-full max-w-lg overflow-hidden rounded-[28px] border border-brand-700/10 bg-linear-to-b from-brand-700/5 to-brand-700/15 px-6 pt-10 sm:px-10"
+              className={`mx-auto w-full max-w-lg overflow-hidden rounded-[1.75rem] px-6 pt-10 shadow-[0_30px_60px_-30px_rgb(61_23_102/0.6)] sm:px-10 ${purpleFill}`}
             >
               <Image
                 src="/images/markets/shared/footer-cta-mockup.png"
@@ -138,7 +172,7 @@ export default function WhyChoosePipzePage() {
               </Reveal>
             </div>
             <Reveal variant="right" className="mx-auto w-full max-w-lg">
-              <Image src={img("feature.webp")} alt="Featured In Logos" width={1259} height={1080} className="h-auto w-full" />
+              {featuredScene}
             </Reveal>
           </div>
         </Section>
@@ -146,7 +180,7 @@ export default function WhyChoosePipzePage() {
         <Section tone="muted">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <Reveal variant="left" className="mx-auto w-full max-w-xl">
-              <Image src={img("devices.webp")} alt="Responsive Devices" width={742} height={376} className="h-auto w-full" />
+              {devicesScene}
             </Reveal>
             <div>
               <SectionHeading
@@ -161,14 +195,16 @@ export default function WhyChoosePipzePage() {
               />
               <ul className="mt-8 flex flex-wrap gap-3">
                 {responsiveExperience.devices.map((d) => (
-                  <li key={d.name} className="flex min-h-12 items-center gap-2.5 rounded-xl border border-line bg-white px-4">
-                    <Image src={img(d.file)} alt={d.name} width={d.width} height={d.height} className="h-6 w-auto" />
+                  <li key={d.name} className="flex min-h-12 items-center gap-2.5 rounded-full bg-white py-1.5 pr-5 pl-1.5 ring-1 ring-brand-300/40">
+                    <Tile glyph={d.glyph} size="sm" />
                     <span className="text-sm font-semibold text-ink">{d.name}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-line">
-                <Image src={img("dollar.webp")} alt="Icon" width={31} height={31} className="size-6" />
+              <div className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-gold-400 py-1.5 pr-4 pl-1.5 text-sm font-semibold text-brand-950">
+                <span aria-hidden className="grid size-7 place-items-center rounded-full bg-brand-950 text-gold-400">
+                  <Glyph name="coins" className="size-4" />
+                </span>
                 Powerful Trading
               </div>
             </div>

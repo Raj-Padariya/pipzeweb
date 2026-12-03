@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { Glyph } from "@/components/art/Art";
+import { lightCard, purpleFill } from "@/components/inner/FundingFeesArt";
 import { responsiveExperience, trustFigures } from "@/content/funding-why-choose";
 
 const DURATION_MS = 1400;
@@ -24,9 +25,9 @@ export function TrustFiguresPanel() {
   }, []);
 
   return (
-    <div className="glass animate-pass-in rounded-[28px] border border-line p-6 sm:p-7">
-      <div className="flex items-center gap-3 rounded-2xl bg-brand-700 p-4 text-white">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 font-mono text-xs font-bold">CIMA</span>
+    <div className={`animate-pass-in p-6 sm:p-7 ${lightCard}`}>
+      <div className={`flex items-center gap-3 rounded-[1.25rem] p-4 text-white ${purpleFill}`}>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gold-400 text-xs font-bold text-brand-950">CIMA</span>
         <p className="text-sm leading-snug">
           <span className="font-semibold">Regulated by the Cayman Islands Monetary Authority</span>
         </p>
@@ -34,7 +35,7 @@ export function TrustFiguresPanel() {
 
       <dl className="mt-4 grid grid-cols-3 gap-2">
         {trustFigures.map((f) => (
-          <div key={f.label} className="rounded-2xl border border-line bg-white p-3 text-center">
+          <div key={f.label} className="rounded-2xl bg-surface-muted p-3 text-center ring-1 ring-brand-300/40">
             <dt className="sr-only">{f.label}</dt>
             <dd className="font-display text-2xl font-bold text-ink tabular-nums sm:text-3xl">
               {Math.round(f.value * progress).toLocaleString("en-US")}
@@ -47,7 +48,7 @@ export function TrustFiguresPanel() {
         ))}
       </dl>
 
-      <div className="mt-4 rounded-2xl border border-line bg-white p-4">
+      <div className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-brand-300/40">
         <p className="text-xs font-semibold text-muted">Trade on every screen</p>
         <ul className="mt-3 grid grid-cols-4 gap-2">
           {responsiveExperience.devices.map((d, i) => (
@@ -56,7 +57,7 @@ export function TrustFiguresPanel() {
               style={{ animationDelay: `${300 + i * 120}ms` }}
               className="animate-pass-in flex flex-col items-center gap-1.5 rounded-xl bg-surface-muted px-1 py-3 transition hover:-translate-y-0.5 hover:bg-brand-700/10"
             >
-              <Image src={`/images/funding/why-choose/${d.file}`} alt="" width={d.width} height={d.height} className="h-7 w-auto" />
+              <Glyph name={d.glyph} className="size-7 text-brand-700" />
               <span className="text-[11px] font-semibold text-ink">{d.name}</span>
             </li>
           ))}

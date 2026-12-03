@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { PaymentPromosPanel } from "@/components/inner/PaymentPromosPanel";
 import { FundingMethodsSection } from "@/components/inner/FundingMethodsSection";
 import { CryptoArrivalCalculator } from "@/components/inner/CryptoArrivalCalculator";
+import { Chip, MethodMark, ScenePanel, Tile } from "@/components/inner/FundingFeesArt";
+import { Glyph } from "@/components/art/Art";
 import { Faq } from "@/components/inner/Faq";
 import { StartTrading } from "@/components/home/StartTrading";
 import { Section } from "@/components/ui/Section";
@@ -21,7 +22,34 @@ export const metadata: Metadata = {
   description: "Deposit and withdraw with Neteller, Skrill, crypto, MasterCard, UPI and bank transfer — free of commission.",
 };
 
-const img = (file: string) => `/images/funding/payment-options/${file}`;
+const cryptoMethods = paymentOptionMethods.filter((m) => m.kind === "crypto").slice(0, 4);
+
+// Crypto coins flowing through the converter into a USD balance.
+function ConversionScene() {
+  return (
+    <ScenePanel id="po-convert" glyph="calculator" tone="gold" className="aspect-[1.15] w-full">
+      <div className="flex w-full max-w-xs flex-col items-center gap-4">
+        <div className="flex -space-x-2">
+          {cryptoMethods.map((m) => (
+            <MethodMark key={m.name} brand={m.brand} className="size-12 rounded-full ring-4 ring-gold-400" />
+          ))}
+        </div>
+        <span className="grid size-10 place-items-center rounded-full bg-brand-950 text-gold-400">
+          <Glyph name="swap" className="size-5" />
+        </span>
+        <div className="flex w-full items-center gap-3 rounded-[1.25rem] bg-white p-4 text-brand-900 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.6)]">
+          <Tile glyph="wallet" />
+          <div className="flex-1">
+            <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Trading account</p>
+            <p className="font-display text-xl font-semibold">USD</p>
+          </div>
+          <Glyph name="check" className="size-5 text-brand-700" strokeWidth={2.4} />
+        </div>
+        <Chip glyph="refresh">Live rates</Chip>
+      </div>
+    </ScenePanel>
+  );
+}
 
 export default function PaymentOptionsPage() {
   return (
@@ -47,10 +75,9 @@ export default function PaymentOptionsPage() {
             </>
           }
           aside={<PaymentPromosPanel />}
-          banner={img("hero-banner.jpg")}
         />
 
-        <FundingMethodsSection methods={paymentOptionMethods} imageDir="/images/funding/payment-options" withdrawalsHref="#faq" />
+        <FundingMethodsSection methods={paymentOptionMethods} withdrawalsHref="#faq" />
 
         <Section tone="light" id="conversion">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
@@ -65,7 +92,7 @@ export default function PaymentOptionsPage() {
                 }
               />
               <Reveal variant="right" className="mx-auto mt-8 w-full max-w-sm lg:mx-0">
-                <Image src={img("deposit-withdraw-payment-option.webp")} alt="Calculator Illustration" width={434} height={376} className="h-auto w-full" />
+                <ConversionScene />
               </Reveal>
             </div>
             <Reveal delay={100}>
@@ -74,10 +101,13 @@ export default function PaymentOptionsPage() {
           </div>
         </Section>
 
-        <section className="theme-dark relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24">
-          <Image src={img("info-banner-back.jpg")} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-brand-950/90" />
-          <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <Section tone="dark" glow="center">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="mx-auto mb-6 flex w-fit items-center gap-2">
+              <Tile glyph="bank" />
+              <Tile glyph="globe" />
+              <Tile glyph="wallet" />
+            </span>
             <SectionHeading
               eyebrow="Payment Options"
               title={
@@ -96,7 +126,7 @@ export default function PaymentOptionsPage() {
               </ButtonLink>
             </div>
           </div>
-        </section>
+        </Section>
 
         <Section tone="light" id="faq">
           <SectionHeading

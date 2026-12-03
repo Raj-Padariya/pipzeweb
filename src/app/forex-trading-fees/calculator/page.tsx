@@ -40,7 +40,6 @@ export default function CalculatorPage() {
               </ButtonLink>
             }
             aside={<CalculatorShortcutsPanel />}
-            banner="/images/fees/calculator/banner.webp"
           />
 
           <Section tone="muted" id="calculator" className="scroll-mt-20">

@@ -33,12 +33,12 @@ export const responsiveExperience = {
   title: "A Fully Responsive Trading Experience",
   text: "Immerse yourself in a truly modern approach to trading, with up-to-the-minute platforms that can be enjoyed through desktop, mobile and tablet devices.",
   devices: [
-    { name: "Desktop", file: "desktop.webp", width: 33, height: 32 },
-    { name: "Laptop", file: "laptop.webp", width: 41, height: 30 },
-    { name: "Tablet", file: "tablet.webp", width: 38, height: 30 },
-    { name: "Mobile", file: "mobile.webp", width: 19, height: 32 },
+    { name: "Desktop", glyph: "desktop" },
+    { name: "Laptop", glyph: "laptop" },
+    { name: "Tablet", glyph: "browser" },
+    { name: "Mobile", glyph: "phone" },
   ],
-};
+} as const;
 
 // Hero figures, each taken from the live copy above.
 export const trustFigures = [

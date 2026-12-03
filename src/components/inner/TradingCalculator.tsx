@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Glyph } from "@/components/art/Art";
+import { Tile, lightCard, purpleFill } from "@/components/inner/FundingFeesArt";
 import { useMarketData, type Quote } from "@/components/market/MarketDataProvider";
 import { calculatorTabs, readCalculatorTab, selectCalculatorTab, subscribeCalculatorTab, type CalculatorTabId } from "@/components/inner/calculator-tabs";
 import { swapExamples } from "@/content/fees-swap-rates";
@@ -99,13 +100,13 @@ const toOptions = (values: (string | number)[], suffix = "") => values.map((v) =
 
 function Results({ rows, title = "Result" }: { rows: { label: string; value: string; highlight?: boolean }[]; title?: string }) {
   return (
-    <div className="rounded-[24px] bg-brand-700 p-6 text-white">
+    <div className={`rounded-[1.5rem] p-6 text-white ${purpleFill}`}>
       <p className="text-[11px] font-bold tracking-[0.16em] text-white/70 uppercase">{title}</p>
       <dl className="mt-4 space-y-3" aria-live="polite">
         {rows.map((r) => (
           <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0">
             <dt className="text-sm text-white/80">{r.label}</dt>
-            <dd className={`text-right font-mono font-semibold ${r.highlight ? "text-xl text-gold-400" : "text-base"}`}>{r.value}</dd>
+            <dd className={`text-right font-semibold tabular-nums ${r.highlight ? "font-display text-xl text-gold-400" : "text-base"}`}>{r.value}</dd>
           </div>
         ))}
       </dl>
@@ -332,9 +333,9 @@ function ConverterTool({ data }: { data: CalcData }) {
               setFrom(to);
               setTo(from);
             }}
-            className="mx-auto grid size-11 place-items-center rounded-full border border-line bg-white text-brand-700 transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-700"
+            className="mx-auto grid size-11 place-items-center rounded-full bg-gold-400 text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-brand-700"
           >
-            ⇄
+            <Glyph name="swap" className="size-5" />
           </button>
           <Select label="To Currency" value={to} options={toOptions(ACCOUNT_CURRENCIES)} onChange={setTo} />
         </div>
@@ -343,7 +344,7 @@ function ConverterTool({ data }: { data: CalcData }) {
       </div>
 
       <div className="space-y-6">
-        <div className="overflow-hidden rounded-[24px] border border-line bg-white">
+        <div className={`overflow-hidden ${lightCard}`}>
           <p className="border-b border-line px-5 py-4 font-display font-bold text-ink">Live Currency Exchange Rates</p>
           <table className="w-full text-left text-sm">
             <thead className="bg-surface-muted text-xs tracking-wider text-muted uppercase">
@@ -359,8 +360,8 @@ function ConverterTool({ data }: { data: CalcData }) {
                 return (
                   <tr key={s} className="border-t border-line">
                     <th scope="row" className="px-5 py-3 font-semibold text-ink">{s}</th>
-                    <td className="px-5 py-3 font-mono">{q ? q.ask.toFixed(q.digits) : "—"}</td>
-                    <td className="px-5 py-3 font-mono">{q ? q.bid.toFixed(q.digits) : "—"}</td>
+                    <td className="px-5 py-3 tabular-nums">{q ? q.ask.toFixed(q.digits) : "—"}</td>
+                    <td className="px-5 py-3 tabular-nums">{q ? q.bid.toFixed(q.digits) : "—"}</td>
                   </tr>
                 );
               })}
@@ -370,16 +371,32 @@ function ConverterTool({ data }: { data: CalcData }) {
             {data.status === "connected" ? "Live (indicative)" : "Connecting to live prices…"}
           </p>
         </div>
-        <div className="flex items-center gap-5 rounded-[24px] border border-line bg-surface-muted p-5">
-          <Image src="/images/fees/calculator/chart-curruncy.webp" alt="Chart" width={330} height={211} className="hidden h-auto w-32 sm:block" />
+        <div className="flex items-center gap-5 rounded-[1.75rem] bg-surface-muted p-5 ring-1 ring-brand-300/40">
+          <svg aria-hidden viewBox="0 0 120 76" className="hidden h-auto w-32 shrink-0 sm:block">
+            <rect width="120" height="76" rx="16" fill="var(--color-brand-800)" />
+            {[
+              [16, 44, 18, 34, 58],
+              [30, 36, 14, 26, 52],
+              [44, 40, 20, 30, 56],
+              [58, 28, 14, 20, 46],
+              [72, 32, 16, 24, 52],
+              [86, 20, 18, 12, 44],
+              [100, 16, 14, 10, 36],
+            ].map(([x, y, h, top, bottom], i) => (
+              <g key={x} stroke={i % 3 === 2 ? "var(--color-brand-400)" : "var(--color-gold-400)"} fill={i % 3 === 2 ? "var(--color-brand-400)" : "var(--color-gold-400)"}>
+                <path d={`M${x} ${top}V${bottom}`} strokeWidth="1.5" />
+                <rect x={x - 4} y={y} width="8" height={h} rx="1.5" stroke="none" />
+              </g>
+            ))}
+          </svg>
           <div>
             <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">
-              <Image src="/images/fees/calculator/trade-smarter-vector.svg.webp" alt="Trade Smarter Vector" width={20} height={20} />
+              <Tile glyph="globe" size="sm" />
               Currency Terms
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {CURRENCY_TERMS.map((term) => (
-                <li key={term} className="rounded-full bg-white px-3 py-1 text-xs text-ink">
+                <li key={term} className="rounded-full bg-white px-3 py-1 text-xs text-ink ring-1 ring-brand-300/40">
                   {term}
                 </li>
               ))}
