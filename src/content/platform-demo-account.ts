@@ -1,6 +1,5 @@
 import type { FaqItem } from "@/components/inner/Faq";
-
-const img = (file: string) => `/images/platform/demo-account/${file}`;
+import type { GlyphName } from "@/components/platform/PlatformArt";
 
 export const demoHero = {
   title: "Demo Account",
@@ -14,12 +13,10 @@ export const demoWhatIs = {
     "Whether you’re in Thailand or anywhere else, demo trading helps you gain confidence and understand market dynamics before moving to live trading.",
     "At Pipze, we believe trading mastery is a journey. Our Demo Account gives you the perfect platform to experiment, analyze trends, and build your trading expertise at your own pace.",
   ],
-  image: { src: img("demo-account.webp"), width: 1016, height: 936, alt: "Pipze Demo Account" },
 };
 
 export const demoWhy = {
   title: "Why Trade Demo?",
-  image: { src: img("virtual-payment.webp"), width: 1207, height: 805, alt: "Trading App Screenshot" },
   points: [
     {
       title: "Trade With Virtual Funds",
@@ -49,13 +46,13 @@ export const demoInstruments = {
   title: "Demo Trade With These Instruments",
   text: "Diversify your trading with forex, stocks, commodities and more, without any initial capital outlay or deposits required.",
   items: [
-    { label: "Forex", src: img("forex.webp"), width: 499, height: 499 },
-    { label: "Indices", src: img("indicies.webp"), width: 404, height: 444 },
-    { label: "Commodities", src: img("soft-commodities.webp"), width: 418, height: 446 },
-    { label: "ETFs", src: img("etf.webp"), width: 260, height: 260 },
-    { label: "Share CFDs", src: img("share-cfd.webp"), width: 466, height: 492 },
-    { label: "Bonds", src: img("bonds.webp"), width: 242, height: 242 },
-  ],
+    { label: "Forex", glyph: "coins" },
+    { label: "Indices", glyph: "chart" },
+    { label: "Commodities", glyph: "drop" },
+    { label: "ETFs", glyph: "pie" },
+    { label: "Share CFDs", glyph: "building" },
+    { label: "Bonds", glyph: "scroll" },
+  ] satisfies { label: string; glyph: GlyphName }[],
 };
 
 export const demoFaq: FaqItem[] = [

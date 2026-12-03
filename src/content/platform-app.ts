@@ -1,8 +1,7 @@
 import type { FaqItem } from "@/components/inner/Faq";
+import type { ScreenKind } from "@/components/platform/PlatformArt";
 
-const img = (file: string) => `/images/platform/app/${file}`;
-
-export type JourneyStep = { title: string; text: string; cta: string; href: string; image: string; width: number; height: number };
+export type JourneyStep = { title: string; text: string; cta: string; href: string; screen: ScreenKind };
 
 export const appHero = {
   eyebrow: "Mobile Trading Experience",
@@ -14,10 +13,6 @@ export const appWhy = [
     title: "Accessibility to",
     accent: "1,000+ instruments",
     text: ["Discover a world of trading opportunities with the Pipze App. Gain instant access to 1,000+ markets including forex, commodities, indices, shares, ETFs, bonds, and more."],
-    image: img("m-02.png"),
-    alt: "Instruments",
-    width: 617,
-    height: 1300,
   },
   {
     title: "Powerful trading tools",
@@ -26,10 +21,6 @@ export const appWhy = [
       "Boost your trading with powerful tools including a range of technical indicators, customizable charting tools, and 10 timeframes for precise analysis.",
       "Seamlessly manage orders, create watchlists and stay informed with alerts and a news calendar.",
     ],
-    image: img("m-03.png"),
-    alt: "Trading Tools",
-    width: 1026,
-    height: 470,
   },
 ];
 
@@ -48,45 +39,35 @@ export const appJourney: JourneyStep[] = [
     text: "Register in minutes with our streamlined application process. Verify your identity and get ready to trade global markets.",
     cta: "Open Account",
     href: demo,
-    image: img("open-account.png"),
-    width: 617,
-    height: 1300,
+    screen: "account",
   },
   {
     title: "Browse Markets",
     text: "Explore over 1,000 instruments across Forex, Commodities, Indices, and Shares. Use our advanced search to find your favorites.",
     cta: "Explore Markets",
     href: demo,
-    image: img("browes.png"),
-    width: 617,
-    height: 1300,
+    screen: "markets",
   },
   {
     title: "Trade on the go",
     text: "Access the Global Markets and execute trades in seconds. Use one-tap trading and manage risk with Stop Loss and Take Profit orders.",
     cta: "View More",
     href: demo,
-    image: img("trade-01.png"),
-    width: 617,
-    height: 1300,
+    screen: "trade",
   },
   {
     title: "Discover Analysis",
     text: "Stay informed with integrated news feeds, economic calendars, and daily market analysis from our expert analysts.",
     cta: "Discover More",
     href: demo,
-    image: img("discover.png"),
-    width: 617,
-    height: 1300,
+    screen: "news",
   },
   {
     title: "Diversify Portfolio",
     text: "Build a balanced portfolio by trading multiple asset classes from a single account. Monitor performance and adjust strategy on the fly.",
     cta: "Start Trading",
     href: demo,
-    image: img("dirvecy.png"),
-    width: 617,
-    height: 1300,
+    screen: "portfolio",
   },
 ];
 

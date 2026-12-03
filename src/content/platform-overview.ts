@@ -1,8 +1,6 @@
 import type { FaqItem } from "@/components/inner/Faq";
 import type { PlatformFeature } from "@/content/platform-shared";
 
-const img = (file: string) => `/images/platform/overview/${file}`;
-
 export const overviewHero = {
   title: "Pipze Trading Platforms: Powerful Web & Mobile Apps",
   text: "Intuitive, secure and with super-fast execution, our mobile and web platforms continue to set the industry standard.",
@@ -12,16 +10,13 @@ export type PlatformShot = {
   id: "mobile" | "web" | "desktop";
   label: string;
   caption: string;
-  image: string;
-  width: number;
-  height: number;
 };
 
 // Hero switcher: one live mockup per platform family.
 export const platformShots: PlatformShot[] = [
-  { id: "mobile", label: "Mobile", caption: "Mobile trading apps", image: img("app-phone1.webp"), width: 935, height: 1080 },
-  { id: "web", label: "Web", caption: "Web trading platform", image: img("pipze-website-image.webp"), width: 658, height: 546 },
-  { id: "desktop", label: "Desktop", caption: "MetaTrader 5 (MT5)", image: img("studio-desktop1.webp"), width: 550, height: 514 },
+  { id: "mobile", label: "Mobile", caption: "Mobile trading apps" },
+  { id: "web", label: "Web", caption: "Web trading platform" },
+  { id: "desktop", label: "Desktop", caption: "MetaTrader 5 (MT5)" },
 ];
 
 export const overviewWebFeatures: PlatformFeature[] = [

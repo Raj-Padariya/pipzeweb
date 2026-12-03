@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -6,6 +5,7 @@ import { PageHero } from "@/components/inner/PageHero";
 import { StartTrading } from "@/components/home/StartTrading";
 import { JourneySteps } from "@/components/platform/JourneySteps";
 import { StoreBadges } from "@/components/platform/StoreBadges";
+import { ArtPanel, AppScreen, Glyph, PhoneMock, darkCard } from "@/components/platform/PlatformArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -55,21 +55,31 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
         </Section>
 
         <Section tone="muted">
-          <div className="grid items-center gap-10 overflow-hidden rounded-[32px] bg-brand-700 p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-14">
-            <div>
-              <h2 className="font-display text-3xl font-bold sm:text-4xl">{mobileGuideIntro.title}</h2>
-              <p className="mt-4 max-w-md text-white/80">{mobileGuideIntro.text}</p>
+          <ArtPanel id={`mobile-guide-${content.os}`} glyph="play">
+            <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-14">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">{mobileGuideIntro.title}</h2>
+                <p className="mt-4 max-w-md text-muted">{mobileGuideIntro.text}</p>
+              </div>
+              <Reveal variant="right">
+                <div role="img" aria-label="Web Trading Guide" className="relative grid aspect-[8/5] place-items-center overflow-hidden rounded-[1.25rem] bg-white/5 ring-1 ring-white/15">
+                  <div className="absolute bottom-[-30%] left-[8%] w-[28%] -rotate-6">
+                    <PhoneMock>
+                      <AppScreen kind="chart" />
+                    </PhoneMock>
+                  </div>
+                  <div className="absolute top-[-25%] right-[8%] w-[28%] rotate-6">
+                    <PhoneMock>
+                      <AppScreen kind="quotes" />
+                    </PhoneMock>
+                  </div>
+                  <span className="relative grid size-20 place-items-center rounded-full bg-gold-400 text-brand-950 shadow-[0_18px_40px_-12px_rgb(253_206_42/0.6)]">
+                    <Glyph name="play" className="size-10" strokeWidth={1.6} />
+                  </span>
+                </div>
+              </Reveal>
             </div>
-            <Reveal variant="right">
-              <Image
-                src={content.guideImage}
-                alt="Web Trading Guide"
-                width={600}
-                height={376}
-                className="h-auto w-full rounded-2xl ring-1 ring-white/15"
-              />
-            </Reveal>
-          </div>
+          </ArtPanel>
         </Section>
 
         {content.master && (
@@ -104,7 +114,7 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
             }
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-            <Reveal className="band-card flex flex-col overflow-hidden rounded-[32px] lg:row-span-2">
+            <Reveal className={`flex flex-col overflow-hidden lg:row-span-2 ${darkCard}`}>
               <div className="p-6 sm:p-8">
                 <h3 className="font-display text-2xl font-bold text-ink">{mobileWhy[0].title}</h3>
                 {mobileWhy[0].text.map((p) => (
@@ -113,19 +123,18 @@ export function MobileMt5View({ content, heroPanel }: MobileMt5ViewProps) {
                   </p>
                 ))}
               </div>
-              <div className="mt-auto px-6 pb-6 sm:px-8 sm:pb-8">
-                <Image
-                  src={content.instrument.src}
-                  alt="Trading App Screenshot"
-                  width={content.instrument.width}
-                  height={content.instrument.height}
-                  className="mx-auto h-auto w-full max-w-md"
-                />
+              <div role="img" aria-label="Trading App Screenshot" className="relative mt-auto h-64 overflow-hidden px-6 sm:px-8">
+                <PhoneMock className="absolute top-0 left-1/2 w-44 -translate-x-[110%] -rotate-6">
+                  <AppScreen kind="markets" />
+                </PhoneMock>
+                <PhoneMock className="absolute top-6 left-1/2 w-44 translate-x-[10%] rotate-6">
+                  <AppScreen kind="trade" />
+                </PhoneMock>
               </div>
             </Reveal>
             {mobileWhy.slice(1).map((item, i) => (
-              <Reveal key={item.title} delay={(i + 1) * 80} className="band-card rounded-[32px] p-6 sm:p-8">
-                <span className="grid size-10 place-items-center rounded-xl bg-brand-700 font-display text-sm font-bold text-white">{`0${i + 2}`}</span>
+              <Reveal key={item.title} delay={(i + 1) * 80} className={`p-6 sm:p-8 hover:-translate-y-1 ${darkCard}`}>
+                <span className="grid size-10 place-items-center rounded-full bg-gold-400 font-display text-sm font-bold text-brand-950">{`0${i + 2}`}</span>
                 <h3 className="mt-4 font-display text-xl font-bold text-ink">{item.title}</h3>
                 {item.text.map((p) => (
                   <p key={p} className="mt-3 text-sm leading-relaxed text-muted">

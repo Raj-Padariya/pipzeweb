@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -8,6 +7,7 @@ import { PlatformSwitcherPanel } from "@/components/platform/PlatformSwitcherPan
 import { PlatformFeatureList } from "@/components/platform/PlatformFeatureList";
 import { PlatformFaq } from "@/components/platform/PlatformFaq";
 import { StoreBadges } from "@/components/platform/StoreBadges";
+import { ArtPanel, AppScreen, FloatChip, Glyph, PhoneMock, ScreenMock, TerminalScreen, darkCard } from "@/components/platform/PlatformArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -20,8 +20,6 @@ export const metadata: Metadata = {
   title: "Pipze Trading Platforms: Powerful Web & Mobile Apps | Pipze",
   description: overviewHero.text,
 };
-
-const img = (file: string) => `/images/platform/overview/${file}`;
 
 const switcherActions = {
   mobile: { label: "Get the app", href: "/forex-trading-platforms/app" },
@@ -58,9 +56,17 @@ export default function PlatformOverviewPage() {
 
         <Section tone="light">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-16">
-            <Reveal variant="left" className="relative mx-auto w-full max-w-md">
-              <div aria-hidden className="absolute inset-x-8 top-10 bottom-0 -z-10 rounded-[40px] bg-brand-700/8" />
-              <Image src={img("app-phone1.webp")} alt="Pipze mobile trading app" width={935} height={1080} className="h-auto w-full" />
+            <Reveal variant="left" className="mx-auto w-full max-w-md">
+              <ArtPanel id="overview-app" glyph="phone" className="px-8 pt-10 pb-0">
+                <div role="img" aria-label="Pipze mobile trading app" className="relative mx-auto h-[26rem] max-w-xs overflow-hidden">
+                  <PhoneMock className="absolute top-8 left-0 w-40 -rotate-6">
+                    <AppScreen kind="markets" />
+                  </PhoneMock>
+                  <PhoneMock className="absolute top-0 right-0 w-44 rotate-3">
+                    <AppScreen kind="trade" />
+                  </PhoneMock>
+                </div>
+              </ArtPanel>
             </Reveal>
             <div>
               <SectionHeading
@@ -105,26 +111,23 @@ export default function PlatformOverviewPage() {
               </div>
             </div>
             <Reveal variant="right" className="relative mx-auto w-full max-w-lg pb-16 sm:pb-24">
-              <Image
-                src={img("pipze-website-image.webp")}
-                alt="Pipze Web Trader in the browser"
-                width={658}
-                height={546}
-                className="h-auto w-[88%] rounded-3xl border border-line bg-white shadow-xl shadow-brand-700/8"
-              />
-              <Image
-                src={img("studio-desktop1.webp")}
-                alt="Pipze trading platform on desktop"
-                width={550}
-                height={514}
-                className="absolute right-0 bottom-0 h-auto w-[52%] rounded-3xl border border-line bg-white shadow-2xl shadow-brand-700/10 transition-transform duration-500 hover:-translate-y-2"
-              />
+              <div role="img" aria-label="Pipze Web Trader in the browser" className="w-[88%]">
+                <ScreenMock kind="browser" title="Pipze Web Trader">
+                  <TerminalScreen seed={4} />
+                </ScreenMock>
+              </div>
+              <div role="img" aria-label="Pipze trading platform on desktop" className="absolute right-0 bottom-0 w-[52%] transition-transform duration-500 hover:-translate-y-2">
+                <ScreenMock kind="desktop">
+                  <AppScreen kind="chart" wide />
+                </ScreenMock>
+              </div>
+              <FloatChip glyph="globe" label="Web Trader" className="absolute top-4 -right-2 motion-safe:animate-[float_6s_ease-in-out_infinite]" />
             </Reveal>
           </div>
         </Section>
 
         <Section tone="dark" glow="top">
-          <div className="band-card rounded-[32px] p-6 sm:p-10 lg:p-12">
+          <div className={`relative overflow-hidden p-6 sm:p-10 lg:p-12 ${darkCard}`}>
             <div className="flex flex-col gap-10">
               <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <SectionHeading
@@ -141,11 +144,9 @@ export default function PlatformOverviewPage() {
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 {mt5Download.points.map((point, i) => (
-                  <Reveal key={point} delay={i * 60} className="flex gap-4 rounded-2xl bg-surface-muted p-4 sm:p-5">
-                    <span aria-hidden className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-brand-700 text-white">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} className="size-3.5">
-                        <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
+                  <Reveal key={point} delay={i * 60} className="flex gap-4 rounded-[1.25rem] bg-white/5 p-4 ring-1 ring-white/10 sm:p-5">
+                    <span aria-hidden className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                      <Glyph name="check" className="size-3.5" strokeWidth={2.4} />
                     </span>
                     <p className="text-sm leading-relaxed text-ink sm:text-base">{point}</p>
                   </Reveal>

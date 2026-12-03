@@ -1,8 +1,7 @@
 import { links } from "@/content/site";
+import type { GlyphName, OsName } from "@/components/platform/PlatformArt";
 
 export type DesktopOs = "windows" | "mac";
-
-export type ImageRef = { src: string; width: number; height: number; alt: string };
 
 export type DesktopMt5Content = {
   os: DesktopOs;
@@ -10,35 +9,28 @@ export type DesktopMt5Content = {
   heroTitle: string;
   heroAccent: string;
   heroText: string;
-  why: { title: string; intro: string[]; points: { title?: string; text: string }[]; image: ImageRef; cta: { label: string; href: string } };
-  analysis: { title: string; text: string; image: ImageRef }[];
-  journey: { title: string; text: string; image: ImageRef };
-  downloads: { label: string; href: string; icon: ImageRef }[];
+  why: { title: string; intro: string[]; points: { title?: string; text: string }[]; cta: { label: string; href: string } };
+  analysis: { title: string; text: string; glyph: GlyphName }[];
+  journey: { title: string; text: string };
+  downloads: { label: string; href: string; os: OsName }[];
 };
 
-const img = (os: DesktopOs, file: string, width: number, height: number, alt: string): ImageRef => ({
-  src: `/images/platform/${os}/${file}`,
-  width,
-  height,
-  alt,
-});
-
-function analysis(os: DesktopOs, lastText: string) {
+function analysis(lastText: string) {
   return [
-    { title: "Track your movements", text: "Automatically record drawing changes on chart", image: img(os, "track-your-movements.webp", 284, 284, "Track your movements") },
-    { title: "Adaptive & Scalable", text: "Monitor multiple assets simultaneously via multi-window design", image: img(os, "adaptive-scalable.webp", 268, 284, "Adaptive & Scalable") },
-    { title: "Analysis Oriented", text: "Capture detailed price changes through 9 time periods", image: img(os, "analysis-oriented.webp", 301, 302, "Analysis Oriented") },
-    { title: "Intuitive & User Friendly", text: "Operate charts easily", image: img(os, "intuitive-user-friendly.webp", 248, 324, "Intuitive & User Friendly") },
-    { title: "Advanced Charting Tools", text: lastText, image: img(os, "advanced-charting-tools.webp", 301, 251, "Advanced Charting Tools") },
+    { title: "Track your movements", text: "Automatically record drawing changes on chart", glyph: "move" as const },
+    { title: "Adaptive & Scalable", text: "Monitor multiple assets simultaneously via multi-window design", glyph: "windows" as const },
+    { title: "Analysis Oriented", text: "Capture detailed price changes through 9 time periods", glyph: "target" as const },
+    { title: "Intuitive & User Friendly", text: "Operate charts easily", glyph: "tap" as const },
+    { title: "Advanced Charting Tools", text: lastText, glyph: "candles" as const },
   ];
 }
 
-function downloads(os: DesktopOs, android: string, mac: string) {
+function downloads(android: string, mac: string) {
   return [
-    { label: "iOS", href: links.mt5Ios, icon: img(os, "apple-icon.webp", 25, 30, "iOS") },
-    { label: "Android", href: android, icon: img(os, "android-icon.webp", 24, 28, "Android") },
-    { label: "Windows", href: links.mt5Windows, icon: img(os, "windows-icon.webp", 24, 24, "Windows") },
-    { label: "Mac", href: mac, icon: img(os, "mac-icon.webp", 28, 26, "Mac") },
+    { label: "iOS", href: links.mt5Ios, os: "apple" as const },
+    { label: "Android", href: android, os: "android" as const },
+    { label: "Windows", href: links.mt5Windows, os: "windows" as const },
+    { label: "Mac", href: mac, os: "apple" as const },
   ];
 }
 
@@ -65,17 +57,15 @@ export const windowsMt5: DesktopMt5Content = {
       { title: "Mobile Access", text: "Trade on the go via MT5 apps for iOS and Android, ensuring your portfolio is always within reach." },
       { title: "Advanced Notification System", text: "Stay ahead with customizable alerts and signals that keep you informed about market movements." },
     ],
-    image: img("windows", "why-choose-metatrader-5-with-pipze.webp", 739, 708, "Why Choose MetaTrader 5 with Pipze"),
     cta: { label: "Download App", href: links.mt5Windows },
   },
-  analysis: analysis("windows", "Provide access to professional-grade charting platforms"),
+  analysis: analysis("Provide access to professional-grade charting platforms"),
   journey: {
     title: "Start your trading journey",
     text: "Experience the full-featured online trading platform Pipze Trading Terminal using your Windows PC. With its powerful analysis tools, a wide variety of instrument options and fully scalable and mobile compatible programs, Pipze Trading Terminal is one of the most popular Forex trading platforms in the world.",
-    image: img("windows", "laptop-min.webp", 1920, 996, "Laptop Min"),
   },
   // Live points the Mac tile at the iOS link; use the real macOS installer.
-  downloads: downloads("windows", links.mt5Android, links.mt5Mac),
+  downloads: downloads(links.mt5Android, links.mt5Mac),
 };
 
 export const macMt5: DesktopMt5Content = {
@@ -100,14 +90,12 @@ export const macMt5: DesktopMt5Content = {
       { text: "Accessible on Mac, PC, iOS, and Android devices" },
       { text: "Features an advanced notification and signal system" },
     ],
-    image: img("mac", "mac.webp", 1350, 1080, "Pipze Trading Terminal for Mac"),
     cta: { label: "Download MT5 MacOs", href: links.mt5Mac },
   },
-  analysis: analysis("mac", "Create a more humane strategy with custom technical indicator programs"),
+  analysis: analysis("Create a more humane strategy with custom technical indicator programs"),
   journey: {
     title: "The ideal trading platform for beginners",
     text: "Pipze Trading Terminal is a beginner-friendly trading platform that features a simple and intuitive user interface despite its advanced trading functions. It allows one-click trading and offers a demo account for newcomers for practicing. Start your Pipze Trading Terminal journey with the help of our user guide.",
-    image: img("mac", "chart.webp", 1920, 858, "Chart"),
   },
-  downloads: downloads("mac", links.pipzeAiApp, links.mt5Mac),
+  downloads: downloads(links.pipzeAiApp, links.mt5Mac),
 };

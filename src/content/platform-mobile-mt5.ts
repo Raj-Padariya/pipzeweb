@@ -1,9 +1,8 @@
 import type { JourneyStep } from "@/content/platform-app";
+import type { ScreenKind } from "@/components/platform/PlatformArt";
 import { links } from "@/content/site";
 
 export type MobileOs = "android" | "ios";
-
-const img = (os: MobileOs, file: string) => `/images/platform/${os}/${file}`;
 
 // Copy that both pipze.com pages repeat word for word.
 export const mobileGuideIntro = {
@@ -34,30 +33,23 @@ export const mobileWhy = [
   },
 ];
 
-const guideSteps = [
+const guideSteps: { title: string; text: string; screen: ScreenKind }[] = [
   {
     title: "Quotes",
     text: "The Quotes section in MT5 displays real-time bid and ask prices, spreads, highs, lows, and time updates for each trading instrument.",
+    screen: "quotes",
   },
   {
     title: "Charts",
     text: "The Charts section in MT5 provides real-time visual representation of price movements using candlesticks, bars, or lines for technical analysis.",
+    screen: "chart",
   },
-  { title: "Trade", text: "Track and manage your open trades instantly." },
-  { title: "History", text: "Review all your past trades and orders." },
-  { title: "Setting", text: "Customize your platform preferences easily." },
+  { title: "Trade", text: "Track and manage your open trades instantly.", screen: "positions" },
+  { title: "History", text: "Review all your past trades and orders.", screen: "history" },
+  { title: "Setting", text: "Customize your platform preferences easily.", screen: "settings" },
 ];
 
-function guide(os: MobileOs): JourneyStep[] {
-  const size = os === "android" ? { width: 659, height: 1080 } : { width: 563, height: 1080 };
-  return guideSteps.map((step, i) => ({
-    ...step,
-    cta: "Trade Now",
-    href: links.register,
-    image: img(os, os === "android" ? `android-${i + 1}.webp` : `iphone${i + 1}.webp`),
-    ...size,
-  }));
-}
+const guide: JourneyStep[] = guideSteps.map((step) => ({ ...step, cta: "Trade Now", href: links.register }));
 
 export type MobileMt5Content = {
   os: MobileOs;
@@ -70,8 +62,6 @@ export type MobileMt5Content = {
   about: string[];
   /** Extra iOS-only block ("Master the Markets with One Powerful App"). */
   master?: { title: string; text: string[] };
-  instrument: { src: string; width: number; height: number };
-  guideImage: string;
   guide: JourneyStep[];
 };
 
@@ -89,9 +79,7 @@ export const androidMt5: MobileMt5Content = {
     "With Pipze, you can enjoy a quick account setup and manage your funds effortlessly through a secure, built-in deposit and withdrawal system. Stay ahead with real-time market commentary, live financial news, and expert-driven analysis right inside the app.",
     "Harness the freedom of mobile trading with the Pipze App — trade anytime, anywhere with confidence.",
   ],
-  instrument: { src: img("android", "instrument.webp"), width: 691, height: 461 },
-  guideImage: img("android", "platforms-android.webp"),
-  guide: guide("android"),
+  guide,
 };
 
 export const iosMt5: MobileMt5Content = {
@@ -115,7 +103,5 @@ export const iosMt5: MobileMt5Content = {
       "Whether you are a beginner or a seasoned pro, the Pipze iOS app ensures you never miss a trading opportunity, offering secure and reliable trading on the go.",
     ],
   },
-  instrument: { src: img("ios", "instrument.webp"), width: 380, height: 257 },
-  guideImage: img("ios", "platforms-android.webp"),
-  guide: guide("ios"),
+  guide,
 };
