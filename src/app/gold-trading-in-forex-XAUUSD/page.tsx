@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { GoldSpotPanel } from "@/components/inner/GoldSpotPanel";
 import { GoldPipTable } from "@/components/inner/GoldPipTable";
 import { ForexLiveTable } from "@/components/inner/ForexLiveTable";
+import { MarketArt } from "@/components/home5/MarketArt";
+import { Glyph } from "@/components/art/Art";
+import { AppScreen, ArtPanel, PhoneMock } from "@/components/platform/PlatformArt";
 import { StartTrading } from "@/components/home/StartTrading";
 import { MarketDataProvider } from "@/components/market/MarketDataProvider";
 import { Section } from "@/components/ui/Section";
@@ -66,15 +68,10 @@ export default function GoldTradingPage() {
                 </Reveal>
               </div>
               <Reveal variant="right" className="relative mx-auto w-full max-w-sm">
-                <div aria-hidden className="absolute inset-6 -z-10 rounded-full bg-gold-400/30 blur-3xl" />
-                <Image
-                  src="/images/markets/gold/hero-bg.png"
-                  alt=""
-                  width={640}
-                  height={640}
-                  className="h-auto w-full transition-transform duration-700 hover:rotate-3"
-                />
-                <p className="absolute right-0 bottom-6 left-0 mx-auto w-fit rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg">
+                <ArtPanel id="gold-xau" glyph="coins" className="px-4 pt-6 pb-20">
+                  <MarketArt market="metals" className="h-auto w-full transition-transform duration-700 hover:rotate-3" />
+                </ArtPanel>
+                <p className="absolute right-0 bottom-6 left-0 mx-auto w-fit rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink ring-1 ring-brand-300/40 shadow-lg">
                   XAU = <span className="text-gold-500">Aurum</span> · USD = U.S. Dollar
                 </p>
               </Reveal>
@@ -127,12 +124,12 @@ export default function GoldTradingPage() {
                 <li key={step.title}>
                   <Reveal
                     delay={i * 80}
-                    className="band-card group relative h-full overflow-hidden rounded-[24px] p-6 transition hover:-translate-y-1"
+                    className="band-card group relative h-full overflow-hidden p-6 transition hover:-translate-y-1"
                   >
                     <span aria-hidden className="absolute -top-4 -right-2 font-display text-8xl font-bold text-gold-400/15 transition group-hover:text-gold-400/30">
                       {i + 1}
                     </span>
-                    <span className="relative grid size-10 place-items-center rounded-xl bg-brand-700 font-display text-lg font-bold text-gold-400">{i + 1}</span>
+                    <span className="relative grid size-10 place-items-center rounded-full bg-gold-400 font-display text-lg font-bold text-brand-950">{i + 1}</span>
                     <h3 className="relative mt-5 text-lg font-semibold text-ink">{step.title}</h3>
                     <p className="relative mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
                   </Reveal>
@@ -157,9 +154,9 @@ export default function GoldTradingPage() {
                     <li key={driver.title}>
                       <Reveal
                         delay={i * 60}
-                        className="flex items-start gap-4 rounded-2xl border border-line bg-white p-4 transition hover:translate-x-1 hover:border-brand-500/30"
+                        className="flex items-start gap-4 rounded-[1.25rem] bg-white p-4 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] transition hover:translate-x-1"
                       >
-                        <span className="font-display text-lg font-bold text-gold-500 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-xs font-bold text-brand-950 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                         <p className="text-sm leading-relaxed text-muted">
                           <span className="font-semibold text-ink">{driver.title}:</span> {driver.text}
                         </p>
@@ -168,15 +165,21 @@ export default function GoldTradingPage() {
                   ))}
                 </ol>
               </div>
-              <Reveal variant="right" className="brand-panel relative mx-auto flex w-full max-w-md justify-center overflow-hidden rounded-[32px] px-10 pt-10">
-                <Image src="/images/markets/gold/trade-01.png" alt="Pipze app showing gold trading" width={617} height={1300} className="h-auto w-56" />
+              <Reveal variant="right" className="mx-auto w-full max-w-md">
+                <ArtPanel id="gold-app" glyph="candles" className="px-10 pt-10">
+                  <div role="img" aria-label="Pipze app showing gold trading" className="mx-auto w-56 translate-y-6">
+                    <PhoneMock>
+                      <AppScreen kind="trade" />
+                    </PhoneMock>
+                  </div>
+                </ArtPanel>
               </Reveal>
             </div>
           </Section>
 
           <Section tone="light" className="pt-0!">
-            <Reveal className="brand-panel on-brand relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-              <Image src="/images/markets/gold/gold-big.svg" alt="" width={56} height={56} aria-hidden className="absolute -right-6 -bottom-10 -z-10 size-48 rotate-12 rounded-[2rem] opacity-30" />
+            <Reveal className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] p-8 ring-1 ring-white/10 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+              <Glyph name="gold" strokeWidth={1.2} className="absolute -right-6 -bottom-10 -z-10 size-48 rotate-12 text-gold-400/30" />
               <div className="max-w-2xl">
                 <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
                   Start Trading <span className="text-gold-400">Gold Today</span>

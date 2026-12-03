@@ -2,6 +2,9 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { AccountComparisonTable } from "@/components/inner/AccountComparisonTable";
 import { Faq, type FaqItem } from "@/components/inner/Faq";
+import { ArtPanel, GlyphTile } from "@/components/art/Art";
+import { AppScreen, PhoneMock, ScreenMock, TerminalScreen } from "@/components/platform/PlatformArt";
+import { MarketArt, type MarketKey } from "@/components/home5/MarketArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,11 +13,11 @@ import { links } from "@/content/site";
 import { forexAccountsText, forexAwards, forexMt5Stats, forexSteps, forexWhyTrade } from "@/content/forex-market";
 
 // The live Forex / Indices / Commodities / Shares pages share these lower sections word for word;
-// only the "why trade" heading and illustrations, the account figures and the FAQs differ.
+// only the "why trade" heading, the account figures and the FAQs differ.
+
+const lightCard = "rounded-[1.75rem] bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]";
 
 type MarketDetailSectionsProps = {
-  /** Folder under /images/markets holding this page's live why-trade illustrations. */
-  imageDir: string;
   whyTitle: ReactNode;
   /** Live wording of the five getting-started steps differs slightly per market page. */
   steps?: readonly string[];
@@ -24,12 +27,47 @@ type MarketDetailSectionsProps = {
   faqs: FaqItem[];
   /** Page-specific section the live page places between "why trade" and the getting-started steps. */
   beforeSteps?: ReactNode;
-  /** Live Shares page shows its own illustration beside the steps instead of the phone mockup. */
-  stepsImage?: { src: string; width: number; height: number; alt: string };
+  /** Scene beside the steps: the phone app (default) or, on Shares, a laptop terminal. */
+  stepsArt?: "phone" | "terminal";
 };
 
+/** Card beside the live-price tables (replaces the old "Globally STP Broker" banner image). */
+export function MarketStpCard({ market }: { market: MarketKey }) {
+  return (
+    <ArtPanel id={`stp-${market}`} glyph="globe" className="flex flex-col items-center text-center">
+      <MarketArt market={market} className="mx-auto h-auto w-full max-w-xs" />
+      <p className="mt-2 text-[11px] font-bold tracking-[0.16em] text-gold-400 uppercase">Empowering Traders Worldwide</p>
+      <p className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">Globally STP Broker</p>
+    </ArtPanel>
+  );
+}
+
+const LEAVES = [
+  [40, 88, -60],
+  [30, 80, -42],
+  [22, 68, -26],
+  [17, 55, -12],
+  [16, 42, 4],
+  [18, 30, 18],
+  [23, 18, 34],
+] as const;
+
+function Laurel({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 120 100" className={className}>
+      {[false, true].map((mirror) => (
+        <g key={String(mirror)} transform={mirror ? "translate(120 0) scale(-1 1)" : undefined}>
+          <path d="M46 94C20 82 10 52 23 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+          {LEAVES.map(([x, y, r]) => (
+            <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="8" ry="3.4" fill="currentColor" transform={`rotate(${r} ${x} ${y})`} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function MarketDetailSections({
-  imageDir,
   whyTitle,
   steps = forexSteps,
   accounts,
@@ -37,7 +75,7 @@ export function MarketDetailSections({
   accountRows,
   faqs,
   beforeSteps,
-  stepsImage,
+  stepsArt = "phone",
 }: MarketDetailSectionsProps) {
   return (
     <>
@@ -46,19 +84,8 @@ export function MarketDetailSections({
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {forexWhyTrade.map((p, i) => (
             <li key={p.title}>
-              <Reveal
-                delay={(i % 4) * 80}
-                className="group h-full rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-500/30 hover:shadow-[0_24px_40px_-24px_rgb(95_37_158/0.45)]"
-              >
-                <span className="grid size-20 place-items-center rounded-2xl bg-surface-muted transition-colors group-hover:bg-brand-700/10">
-                  <Image
-                    src={`/images/markets/${imageDir}/${p.image}.webp`}
-                    alt=""
-                    width={56}
-                    height={56}
-                    className="size-14 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
-                  />
-                </span>
+              <Reveal delay={(i % 4) * 80} className={`group h-full p-6 transition hover:-translate-y-1 ${lightCard}`}>
+                <GlyphTile name={p.glyph} className="transition-transform duration-300 group-hover:-rotate-6" />
                 <h3 className="mt-5 text-lg font-semibold text-ink">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
               </Reveal>
@@ -91,39 +118,36 @@ export function MarketDetailSections({
               {steps.map((step, i) => (
                 <li key={step} className="relative">
                   <Reveal delay={i * 90} className="flex items-center gap-4">
-                    <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-brand-700 font-display text-base font-bold text-gold-400 ring-8 ring-surface-muted">
+                    <span className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-base font-bold text-brand-950 ring-8 ring-surface-muted">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="flex-1 rounded-2xl border border-line bg-white px-5 py-4 text-sm leading-relaxed font-medium text-ink transition hover:border-brand-500/30">
-                      {step}
-                    </p>
+                    <p className={`flex-1 px-5 py-4 text-sm leading-relaxed font-medium text-ink transition hover:-translate-y-0.5 ${lightCard}`}>{step}</p>
                   </Reveal>
                 </li>
               ))}
             </ol>
           </div>
 
-          {stepsImage ? (
-            <Reveal variant="right" className="relative mx-auto w-full max-w-md">
-              <div aria-hidden className="absolute inset-6 -z-10 rounded-[32px] bg-gradient-to-br from-brand-700/15 to-gold-400/25" />
-              <Image src={stepsImage.src} alt={stepsImage.alt} width={stepsImage.width} height={stepsImage.height} className="h-auto w-full" />
-            </Reveal>
-          ) : (
           <Reveal variant="right" className="relative mx-auto w-full max-w-md">
-            <div aria-hidden className="absolute inset-x-6 top-16 bottom-0 rounded-[32px] bg-brand-700" />
-            <div aria-hidden className="absolute inset-x-6 top-16 bottom-0 rounded-[32px] bg-[radial-gradient(circle_at_30%_20%,rgb(253_206_42/0.35),transparent_55%)]" />
-            <Image
-              src="/images/markets/shared/trade-steps-phone.png"
-              alt="Pipze mobile app showing live prices"
-              width={617}
-              height={1300}
-              className="relative mx-auto h-auto w-56 drop-shadow-2xl sm:w-64"
-            />
-            <span className="absolute top-24 -left-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-800 shadow-lg sm:left-0">
-              Trade on the go
-            </span>
+            {stepsArt === "terminal" ? (
+              <ArtPanel id="steps-terminal" glyph="desktop" className="py-10">
+                <div role="img" aria-label="How Does Forex Trading Work With Pipze">
+                  <ScreenMock kind="laptop" title="MetaTrader 5">
+                    <TerminalScreen symbol="AAPL" seed={9} />
+                  </ScreenMock>
+                </div>
+              </ArtPanel>
+            ) : (
+              <ArtPanel id="steps-phone" glyph="phone" className="flex justify-center py-10">
+                <div role="img" aria-label="Pipze mobile app showing live prices">
+                  <PhoneMock className="w-56 sm:w-60">
+                    <AppScreen kind="markets" />
+                  </PhoneMock>
+                </div>
+                <span className="absolute top-12 left-4 rounded-full bg-gold-400 px-3.5 py-1.5 text-xs font-semibold text-brand-950 shadow-lg">Trade on the go</span>
+              </ArtPanel>
+            )}
           </Reveal>
-          )}
         </div>
       </Section>
 
@@ -139,15 +163,9 @@ export function MarketDetailSections({
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {forexAwards.map((award, i) => (
             <li key={award.title}>
-              <Reveal delay={i * 70} className="group flex h-full flex-col items-center rounded-[24px] border border-line bg-white p-6 text-center transition hover:border-gold-400">
+              <Reveal delay={i * 70} className={`group flex h-full flex-col items-center p-6 text-center transition hover:-translate-y-1 ${lightCard}`}>
                 <span className="relative grid h-24 w-28 place-items-center">
-                  <Image
-                    src="/images/markets/shared/awards.webp"
-                    alt=""
-                    width={240}
-                    height={203}
-                    className="absolute inset-0 size-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
+                  <Laurel className="absolute inset-0 size-full text-gold-400 transition-transform duration-300 group-hover:scale-105" />
                   <span className="relative font-display text-lg font-bold text-brand-700">{award.title.slice(-4)}</span>
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-ink">{award.title}</h3>
@@ -159,10 +177,10 @@ export function MarketDetailSections({
       </Section>
 
       <Section tone="dark" glow="center">
-        <Reveal className="grid gap-10 overflow-hidden rounded-[32px] bg-brand-700 p-8 text-white sm:p-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
+        <Reveal className="band-card grid gap-10 overflow-hidden p-8 text-white sm:p-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
           <div>
             <div className="flex items-center gap-4">
-              <Image src="/images/markets/shared/mt5-card.webp" alt="" width={64} height={64} className="size-14 rounded-2xl" />
+              <GlyphTile name="candles" tone="dark" />
               <div>
                 <p className="text-[11px] font-bold tracking-[0.16em] text-gold-400 uppercase">Forex Trading Platforms</p>
                 <h2 className="font-display text-4xl font-bold sm:text-5xl">MT5</h2>
@@ -170,7 +188,7 @@ export function MarketDetailSections({
             </div>
             <dl className="mt-8 grid grid-cols-2 gap-3">
               {forexMt5Stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse rounded-2xl border border-white/15 bg-white/5 p-4 transition hover:bg-white/10">
+                <div key={s.label} className="flex flex-col-reverse rounded-2xl bg-white/5 p-4 ring-1 ring-white/15 transition hover:bg-white/10">
                   <dt className="mt-1 text-sm text-white/75">{s.label}</dt>
                   <dd className="font-display text-3xl font-bold text-gold-400">{s.value}</dd>
                 </div>
@@ -185,17 +203,21 @@ export function MarketDetailSections({
               </a>
             </div>
           </div>
-          <Image
-            src="/images/markets/shared/mt5-platform.webp"
-            alt="Pipze MT5 platform on desktop, laptop, tablet and phone"
-            width={2220}
-            height={1198}
-            className="h-auto w-full transition-transform duration-500 hover:scale-[1.02]"
-          />
+          <div role="img" aria-label="Pipze MT5 platform on desktop, laptop, tablet and phone" className="relative mx-auto w-full max-w-xl pb-4">
+            <ScreenMock kind="desktop" title="MetaTrader 5" className="transition-transform duration-500 hover:scale-[1.02]">
+              <TerminalScreen symbol="EURUSD" seed={6} />
+            </ScreenMock>
+            <ScreenMock kind="laptop" className="absolute bottom-0 -left-4 hidden w-[48%] sm:block">
+              <AppScreen kind="chart" wide />
+            </ScreenMock>
+            <PhoneMock className="absolute -right-2 bottom-0 w-[24%] min-w-24">
+              <AppScreen kind="quotes" />
+            </PhoneMock>
+          </div>
         </Reveal>
       </Section>
 
-      <Section tone="light" id="account-comparison" className="bg-[url(/images/markets/shared/plans-bg.webp)] bg-cover bg-center">
+      <Section tone="light" id="account-comparison">
         <SectionHeading
           eyebrow="Empowering Traders Worldwide"
           title={

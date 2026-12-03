@@ -12,8 +12,6 @@ export default function TradingOverviewPage() {
   return (
     <TradingOverviewView
       pageLabel="Overview"
-      banner="/images/trading/overview/banner.webp"
-      introImage="/images/trading/overview/tradingbrokerplatform.webp"
       comparison={{ eyebrow: "Accounts", accounts: comparisonAccounts, recommended: recommendedAccount, rows: comparisonRows }}
       whyChoose={whyChoosePoints}
       faqs={overviewFaqs}

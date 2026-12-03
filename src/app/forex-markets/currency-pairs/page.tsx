@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { ForexPairAnatomy } from "@/components/inner/ForexPairAnatomy";
 import { ForexLiveTable } from "@/components/inner/ForexLiveTable";
-import { MarketDetailSections } from "@/components/inner/MarketDetailSections";
+import { MarketDetailSections, MarketStpCard } from "@/components/inner/MarketDetailSections";
 import { StartTrading } from "@/components/home/StartTrading";
 import { MarketDataProvider } from "@/components/market/MarketDataProvider";
 import { Section } from "@/components/ui/Section";
@@ -54,7 +53,6 @@ export default function ForexCurrencyPairsPage() {
               </>
             }
             aside={<ForexPairAnatomy />}
-            banner="/images/markets/forex/banner.webp"
           />
 
           <Section tone="light">
@@ -94,14 +92,8 @@ export default function ForexCurrencyPairsPage() {
               <Reveal>
                 <ForexLiveTable />
               </Reveal>
-              <Reveal variant="right" className="overflow-hidden rounded-[1.75rem] lg:sticky lg:top-28 lg:self-start">
-                <Image
-                  src="/images/markets/forex/popular-bg.webp"
-                  alt="Empowering Traders Worldwide — Globally STP Broker"
-                  width={600}
-                  height={376}
-                  className="h-auto w-full"
-                />
+              <Reveal variant="right" className="lg:sticky lg:top-28 lg:self-start">
+                <MarketStpCard market="forex" />
               </Reveal>
             </div>
             <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -113,7 +105,6 @@ export default function ForexCurrencyPairsPage() {
           </Section>
 
           <MarketDetailSections
-            imageDir="forex"
             whyTitle={
               <>
                 Why trade forex with <span>Pipze?</span>

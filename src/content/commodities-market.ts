@@ -35,21 +35,21 @@ export const commodityFamilies = [
 export const commodityTypesIntro =
   "Pipze provides you the opportunity to diversify your trading portfolio with access to precious metals, various forms of energy and soft commodities.";
 
-export const commodityTypes = [
+export const commodityTypes: { title: string; text: string; art: { scene: "energies" | "forex" | "stocks"; label: string } }[] = [
   {
     title: "Oil & Commodities",
     text: "Trade global markets with confidence through Pipze’s Oil & Commodities trading platform. Access top instruments like Crude Oil, Natural Gas, Gold, and Silver with tight spreads and fast execution. Whether you're hedging against inflation or speculating on price movements, our platform provides real-time data and powerful tools to help you make informed decisions. Enjoy leverage, market insights, and zero commission trading on select assets. Pipze ensures a seamless experience across web and mobile. All trades are secured with advanced encryption and instant execution. Start trading commodities with confidence — anytime, anywhere. Discover the power of Pipze in global commodity markets.",
-    image: { src: "/images/markets/commodities/explore-second.webp", width: 1121, height: 768, alt: "Oil & Commodities" },
+    art: { scene: "energies", label: "Oil & Commodities" },
   },
   {
     title: "Currencies & Indices",
     text: "Explore global opportunities with Pipze’s Currencies & Indices trading. Access all major forex pairs like EUR/USD, GBP/JPY, and more with tight spreads and real-time execution. Trade global stock indices including the S&P 500, NASDAQ, DAX, and FTSE with powerful insights and tools. Whether you're a beginner or pro, Pipze offers a fast, intuitive platform for strategic trading. Get market updates, leverage options, and risk control features at your fingertips. All trades are protected with secure technology and zero hidden charges. Stay ahead with deep liquidity and accurate pricing. Start trading global currencies and indices confidently on Pipze.",
-    image: { src: "/images/markets/commodities/currency-indicies.webp", width: 1024, height: 1024, alt: "Currencies & Indices" },
+    art: { scene: "forex", label: "Currencies & Indices" },
   },
   {
     title: "Stocks & Bonds",
     text: "Take control of your investments with Pipze’s Stocks & Bonds trading platform. Access a wide range of global stocks — from tech giants to emerging market leaders — all in one place. Invest in bonds for more stable, long-term returns and diversify your portfolio with confidence. Pipze offers real-time market data, seamless execution, and advanced charting tools to support smarter decisions. Enjoy zero commission on selected assets, and flexible investment options tailored to your goals. Our secure platform ensures full transparency and protection for your funds. Whether you're trading for growth or stability, Pipze gives you the edge. Start investing in the world’s top companies and bonds today.",
-    image: { src: "/images/markets/commodities/stocks-bonds.webp", width: 900, height: 590, alt: "Stocks & Bonds" },
+    art: { scene: "stocks", label: "Stocks & Bonds" },
   },
 ];
 

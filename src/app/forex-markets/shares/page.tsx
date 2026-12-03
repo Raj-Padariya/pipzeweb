@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { SharesSessionPanel } from "@/components/inner/SharesSessionPanel";
 import { ForexLiveTable } from "@/components/inner/ForexLiveTable";
-import { MarketDetailSections } from "@/components/inner/MarketDetailSections";
+import { MarketDetailSections, MarketStpCard } from "@/components/inner/MarketDetailSections";
 import { StartTrading } from "@/components/home/StartTrading";
 import { MarketDataProvider } from "@/components/market/MarketDataProvider";
 import { Section } from "@/components/ui/Section";
@@ -47,7 +46,6 @@ export default function SharesPage() {
               </>
             }
             aside={<SharesSessionPanel />}
-            banner="/images/markets/shares/banner.webp"
           />
 
           <Section tone="light">
@@ -82,14 +80,8 @@ export default function SharesPage() {
               <Reveal>
                 <ForexLiveTable category="shares" title="Popular shares" maxRows={10} />
               </Reveal>
-              <Reveal variant="right" className="overflow-hidden rounded-[1.75rem] lg:sticky lg:top-28 lg:self-start">
-                <Image
-                  src="/images/markets/shares/popular-bg.webp"
-                  alt="Empowering Traders Worldwide — Globally STP Broker"
-                  width={1024}
-                  height={641}
-                  className="h-auto w-full"
-                />
+              <Reveal variant="right" className="lg:sticky lg:top-28 lg:self-start">
+                <MarketStpCard market="indices" />
               </Reveal>
             </div>
             <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -101,19 +93,13 @@ export default function SharesPage() {
           </Section>
 
           <MarketDetailSections
-            imageDir="shares"
             whyTitle={
               <>
                 Why Trade Shares with <span>Pipze?</span>
               </>
             }
             steps={sharesSteps}
-            stepsImage={{
-              src: "/images/markets/shares/how-does-forex-trading-work-with-pipze.webp",
-              width: 612,
-              height: 537,
-              alt: "How Does Forex Trading Work With Pipze",
-            }}
+            stepsArt="terminal"
             accounts={forexAccounts}
             recommended={forexRecommendedAccount}
             accountRows={sharesAccountRows}

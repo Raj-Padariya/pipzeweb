@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { useMarketData } from "@/components/market/MarketDataProvider";
+import { MarketIcon } from "@/components/home5/MarketArt";
 
 const MAX_POINTS = 40;
 
@@ -30,11 +30,13 @@ export function GoldSpotPanel() {
   const points = history.map((v, i) => `${(i / Math.max(history.length - 1, 1)) * 100},${36 - ((v - min) / range) * 32}`).join(" ");
 
   return (
-    <div className="glass relative overflow-hidden rounded-[28px] p-6 sm:p-8">
+    <div className="relative overflow-hidden rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] sm:p-8">
       <div aria-hidden className="absolute -top-16 -right-16 size-48 rounded-full bg-gold-400/25 blur-3xl" />
       <div className="relative flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Image src="/images/markets/gold/gold-big.svg" alt="Gold Bars" width={56} height={56} className="size-12 rounded-2xl" />
+          <span role="img" aria-label="Gold Bars" className="grid size-12 place-items-center rounded-2xl bg-gold-400 text-brand-950 shadow-[0_12px_24px_-12px_rgb(253_206_42/0.9)]">
+            <MarketIcon market="metals" className="size-7" />
+          </span>
           <div>
             <p className="font-semibold text-ink">Gold Spot / U.S. Dollar</p>
             <p className="text-xs tracking-wide text-muted">XAUUSD · PIPZE</p>

@@ -11,7 +11,7 @@ export function IndicesWorldPanel() {
   const bySymbol = new Map(quotes.filter((q) => q.category === "indices").map((q) => [q.name, q]));
 
   return (
-    <div className="glass relative rounded-[28px] p-6 sm:p-8">
+    <div className="relative rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] sm:p-8">
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Global Indices</p>

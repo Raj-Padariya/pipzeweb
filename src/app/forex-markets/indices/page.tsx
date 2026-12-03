@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { IndicesWorldPanel } from "@/components/inner/IndicesWorldPanel";
 import { PopularIndicesCards } from "@/components/inner/PopularIndicesCards";
 import { ForexLiveTable } from "@/components/inner/ForexLiveTable";
-import { MarketDetailSections } from "@/components/inner/MarketDetailSections";
+import { MarketDetailSections, MarketStpCard } from "@/components/inner/MarketDetailSections";
 import { StartTrading } from "@/components/home/StartTrading";
 import { MarketDataProvider } from "@/components/market/MarketDataProvider";
 import { Section } from "@/components/ui/Section";
@@ -48,7 +47,6 @@ export default function IndicesPage() {
               </>
             }
             aside={<IndicesWorldPanel />}
-            banner="/images/markets/indices/banner.webp"
           />
 
           <Section tone="light">
@@ -70,7 +68,7 @@ export default function IndicesPage() {
                 </Reveal>
 
               </div>
-              <Reveal variant="right" className="rounded-[28px] border border-line bg-surface-muted p-5 sm:p-7 lg:self-center">
+              <Reveal variant="right" className="rounded-[1.75rem] bg-white p-5 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] sm:p-7 lg:self-center">
                 <p className="text-sm font-semibold text-ink">Some of the most traded stock market indices include:</p>
                 <div className="mt-4">
                   <PopularIndicesCards />
@@ -93,14 +91,8 @@ export default function IndicesPage() {
               <Reveal>
                 <ForexLiveTable category="indices" title="Global indices" maxRows={11} />
               </Reveal>
-              <Reveal variant="right" className="overflow-hidden rounded-[1.75rem] lg:sticky lg:top-28 lg:self-start">
-                <Image
-                  src="/images/markets/indices/popular-bg.webp"
-                  alt="Empowering Traders Worldwide — Globally STP Broker"
-                  width={600}
-                  height={376}
-                  className="h-auto w-full"
-                />
+              <Reveal variant="right" className="lg:sticky lg:top-28 lg:self-start">
+                <MarketStpCard market="indices" />
               </Reveal>
             </div>
             <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -112,7 +104,6 @@ export default function IndicesPage() {
           </Section>
 
           <MarketDetailSections
-            imageDir="indices"
             whyTitle={
               <>
                 Why Trade Indices with <span>Pipze?</span>

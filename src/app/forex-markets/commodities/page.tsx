@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { CommodityFamiliesPanel } from "@/components/inner/CommodityFamiliesPanel";
 import { ForexLiveTable } from "@/components/inner/ForexLiveTable";
-import { MarketDetailSections } from "@/components/inner/MarketDetailSections";
+import { MarketDetailSections, MarketStpCard } from "@/components/inner/MarketDetailSections";
+import { ArtPanel, ScreenMock, TerminalScreen } from "@/components/platform/PlatformArt";
+import { MarketArt } from "@/components/home5/MarketArt";
 import { StartTrading } from "@/components/home/StartTrading";
 import { MarketDataProvider } from "@/components/market/MarketDataProvider";
 import { Section } from "@/components/ui/Section";
@@ -55,7 +56,6 @@ export default function CommoditiesPage() {
               </>
             }
             aside={<CommodityFamiliesPanel />}
-            banner="/images/markets/commodities/banner.webp"
           />
 
           <Section tone="light">
@@ -90,14 +90,8 @@ export default function CommoditiesPage() {
               <Reveal>
                 <ForexLiveTable category={["metals", "energies"]} title="Commodities" maxRows={10} />
               </Reveal>
-              <Reveal variant="right" className="overflow-hidden rounded-[1.75rem] lg:sticky lg:top-28 lg:self-start">
-                <Image
-                  src="/images/markets/commodities/popular-bg.webp"
-                  alt="Empowering Traders Worldwide — Globally STP Broker"
-                  width={600}
-                  height={376}
-                  className="h-auto w-full"
-                />
+              <Reveal variant="right" className="lg:sticky lg:top-28 lg:self-start">
+                <MarketStpCard market="metals" />
               </Reveal>
             </div>
             <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -109,7 +103,6 @@ export default function CommoditiesPage() {
           </Section>
 
           <MarketDetailSections
-            imageDir="commodities"
             whyTitle={
               <>
                 Why Trade Commodities with <span>Pipze?</span>
@@ -136,17 +129,18 @@ export default function CommoditiesPage() {
                     <div key={type.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                       <Reveal variant={i % 2 ? "right" : undefined} className={i % 2 ? "lg:order-2" : undefined}>
                         <div className="group relative">
-                          <div aria-hidden className="absolute -inset-3 -z-10 rounded-[32px] bg-gradient-to-br from-brand-700/10 to-gold-400/20 transition group-hover:-inset-4" />
-                          <div className="overflow-hidden rounded-[28px]">
-                            <Image
-                              src={type.image.src}
-                              alt={type.image.alt}
-                              width={type.image.width}
-                              height={type.image.height}
-                              className="aspect-[4/3] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                          </div>
-                          <span className="absolute -top-5 left-6 grid size-14 place-items-center rounded-2xl bg-gold-400 font-display text-xl font-bold text-brand-950 shadow-lg">
+                          <ArtPanel id={`commodity-${i}`} glyph={type.art.scene === "stocks" ? "building" : "globe"} className="aspect-[4/3]">
+                            <div role="img" aria-label={type.art.label} className="grid h-full place-items-center p-6 transition-transform duration-700 group-hover:scale-105 sm:p-10">
+                              {type.art.scene === "stocks" ? (
+                                <ScreenMock kind="browser" className="w-full max-w-md">
+                                  <TerminalScreen symbol="AAPL" seed={12} />
+                                </ScreenMock>
+                              ) : (
+                                <MarketArt market={type.art.scene} className="h-full w-auto max-w-full" />
+                              )}
+                            </div>
+                          </ArtPanel>
+                          <span className="absolute -top-5 left-6 grid size-14 place-items-center rounded-full bg-gold-400 font-display text-xl font-bold text-brand-950 shadow-lg">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                         </div>

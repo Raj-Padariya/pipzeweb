@@ -26,19 +26,16 @@ export const marketsComparisonRows: { label: string; values: string[] }[] = [
   { label: "Swap-Free Option", values: ["Available on request", "Available on request", "Available on request", "Available"] },
 ];
 
-const marketImg = "/images/markets/market";
-
-// Live reuses instrument.webp for the last point too.
 export const marketsWhyChoose: WhyChoosePoint[] = [
-  { title: "Accessibility to Popular Instruments", text: "Trade 1,000+ instruments across a wide range of asset classes.", image: `${marketImg}/instrument.webp` },
-  { title: "Tight, Competitive Spreads", text: "Trade popular products at minimal cost with tight spreads from 0.0.", image: `${marketImg}/spread.webp` },
-  { title: "Trade Wherever, Whenever", text: "Buy and sell anytime. React swiftly to market news on our platform & mobile app.", image: `${marketImg}/trade-anywhere.webp` },
-  { title: "Free Educational Materials", text: "Enhance your trading skills with free educational resources from our academy.", image: `${marketImg}/education-material.webp` },
-  { title: "Fair and Transparent Fees", text: "Start trading with $0 deposit fees and no hidden charges.", image: `${marketImg}/fare-price.webp` },
+  { title: "Accessibility to Popular Instruments", text: "Trade 1,000+ instruments across a wide range of asset classes.", glyph: "globe" },
+  { title: "Tight, Competitive Spreads", text: "Trade popular products at minimal cost with tight spreads from 0.0.", glyph: "percent" },
+  { title: "Trade Wherever, Whenever", text: "Buy and sell anytime. React swiftly to market news on our platform & mobile app.", glyph: "phone" },
+  { title: "Free Educational Materials", text: "Enhance your trading skills with free educational resources from our academy.", glyph: "book" },
+  { title: "Fair and Transparent Fees", text: "Start trading with $0 deposit fees and no hidden charges.", glyph: "scale" },
   {
     title: "Risk Mitigation Tools",
     text: "Negative balance protection, price alerts, and stop-loss to trade safely. Access global markets using powerful MetaTrader 5 accounts.",
-    image: `${marketImg}/instrument.webp`,
+    glyph: "shield",
   },
 ];
 

@@ -11,10 +11,12 @@ export type Instrument = {
   hours: string;
 };
 
+export type InstrumentIconName = "forex" | "metals" | "indices" | "energies" | "crypto" | "shares";
+
 export type InstrumentCategory = {
   id: string;
   label: string;
-  icon: string;
+  icon: InstrumentIconName;
   instruments: Instrument[];
 };
 
@@ -35,7 +37,7 @@ export const instrumentCategories: InstrumentCategory[] = [
   {
     id: "forex",
     label: "Forex",
-    icon: "/images/instruments/forex.png",
+    icon: "forex",
     instruments: rows(FOREX_HOURS, [
       "EUR/USD|100000|0|5|0.01|100|1:500",
       "GBP/USD|100000|0|5|0.01|100|1:500",
@@ -68,13 +70,13 @@ export const instrumentCategories: InstrumentCategory[] = [
   {
     id: "metals",
     label: "Metals",
-    icon: "/images/instruments/metals.png",
+    icon: "metals",
     instruments: rows(CFD_HOURS, ["XAU/USD|100|0.9|5|0.01|20|1:500", "XAG/USD|5000|1.5|5|0.01|15|1:500"]),
   },
   {
     id: "indices",
     label: "Indices",
-    icon: "/images/instruments/indices.png",
+    icon: "indices",
     instruments: rows(CFD_HOURS, [
       "AU200|1|1.2|5|0.01|1000|1:500",
       "D40|1|2.0|5|0.01|1000|1:500",
@@ -92,14 +94,14 @@ export const instrumentCategories: InstrumentCategory[] = [
   {
     id: "energy",
     label: "Energy",
-    icon: "/images/instruments/energy.png",
+    icon: "energies",
     // "BREBRENTNT" is exactly how the live site lists Brent; kept as-is.
     instruments: rows(ENERGY_HOURS, ["CRUDE|1000|1.0|5 USD|0.01|40|1:100", "BREBRENTNT|1000|1.0|5 USD|0.01|20|1:100", "NATGAS|10000|1.3|5 USD|0.01|20|1:100"]),
   },
   {
     id: "crypto",
     label: "Crypto",
-    icon: "/images/instruments/crypto.png",
+    icon: "crypto",
     instruments: rows(FOREX_HOURS, [
       "BTC/USD|1|1700|5 USD|0.01|10|1:5000",
       "ETH/USD|1|10|5 USD|0.01|50|1:5000",
@@ -117,7 +119,7 @@ export const instrumentCategories: InstrumentCategory[] = [
   {
     id: "shares",
     label: "Share",
-    icon: "/images/instruments/shares.png",
+    icon: "shares",
     instruments: rows(SHARE_HOURS, [
       "Amazon|1|0.5|5 USD|1|1000|1:500",
       "Apple|1|0.5|5 USD|1|1000|1:500",

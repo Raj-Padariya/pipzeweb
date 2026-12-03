@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useId, useState } from "react";
+import { InstrumentIcon } from "@/components/inner/InstrumentIcon";
 import type { InstrumentCategory } from "@/content/trading-instruments";
 
 const PAGE_SIZES = [5, 10, 15];
@@ -44,7 +44,7 @@ export function InstrumentsExplorer({ categories, disclaimer }: { categories: In
       <div
         role="tablist"
         aria-label="Instrument categories"
-        className="grid grid-cols-3 gap-1.5 rounded-[1.75rem] border border-line bg-white p-1.5 shadow-sm lg:flex"
+        className="grid grid-cols-3 gap-1.5 rounded-[1.75rem] bg-white p-1.5 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] lg:flex"
       >
         {categories.map((c, i) => {
           const selected = i === active;
@@ -58,7 +58,7 @@ export function InstrumentsExplorer({ categories, disclaimer }: { categories: In
               aria-controls={panelId}
               onClick={() => selectCategory(i)}
               className={`group relative flex min-h-20 min-w-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-[1.4rem] px-3 py-3 text-center transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:flex-row lg:justify-start lg:gap-3 lg:text-left ${
-                selected ? "bg-brand-700 text-white shadow-lg shadow-brand-700/25 lg:flex-[2.1]" : "text-ink hover:bg-brand-700/[0.05] lg:flex-1"
+                selected ? "bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] text-white shadow-lg shadow-brand-700/25 lg:flex-[2.1]" : "text-ink hover:bg-brand-700/[0.05] lg:flex-1"
               }`}
             >
               <span className="relative grid size-11 shrink-0 place-items-center">
@@ -70,10 +70,10 @@ export function InstrumentsExplorer({ categories, disclaimer }: { categories: In
                 )}
                 <span
                   className={`grid size-11 place-items-center rounded-full transition duration-300 ${
-                    selected ? "bg-white" : "bg-brand-700/[0.06] group-hover:-rotate-12 group-hover:scale-110"
+                    selected ? "bg-gold-400 text-brand-950" : "bg-brand-700/[0.06] text-brand-700 group-hover:-rotate-12 group-hover:scale-110"
                   }`}
                 >
-                  <Image src={c.icon} alt="" width={26} height={26} className="size-6.5 object-contain" />
+                  <InstrumentIcon name={c.icon} className="size-6" />
                 </span>
               </span>
 
@@ -103,7 +103,7 @@ export function InstrumentsExplorer({ categories, disclaimer }: { categories: In
         id={panelId}
         role="tabpanel"
         aria-labelledby={`${panelId}-tab-${active}`}
-        className="mt-6 overflow-hidden rounded-[28px] border border-line bg-white shadow-sm"
+        className="mt-6 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]"
       >
         <div className="flex flex-col gap-4 border-b border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>

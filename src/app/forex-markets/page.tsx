@@ -13,9 +13,7 @@ export default function ForexMarketsPage() {
   return (
     <TradingOverviewView
       pageLabel="Market"
-      banner="/images/markets/market/banner.webp"
-      introImage="/images/markets/market/trading-with-pipze.webp"
-      comparisonCta={{ background: "/images/markets/market/chart.webp", person: "/images/markets/market/person.webp" }}
+      comparisonCta
       heroAside={
         <MarketDataProvider>
           <MarketPulsePanel />

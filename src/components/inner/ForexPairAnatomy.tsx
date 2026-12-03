@@ -9,7 +9,7 @@ export function ForexPairAnatomy() {
   const flash = eurusd?.direction === "up" ? "animate-flash-up text-up" : eurusd?.direction === "down" ? "animate-flash-down text-down" : "text-ink";
 
   return (
-    <div className="glass relative rounded-[28px] p-6 sm:p-8">
+    <div className="relative rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">How a pair works</p>
         <span className="flex items-center gap-2 text-xs font-medium text-muted">

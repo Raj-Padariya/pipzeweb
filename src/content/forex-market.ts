@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/inner/Faq";
+import type { GlyphName } from "@/components/art/Art";
 
 
 // Copy taken verbatim from https://www.pipze.com/forex-markets/currency-pairs.
@@ -19,49 +20,48 @@ export const forexIntro = [
 export const forexQuotesNote =
   "The provided fees are indicative only and change over time. For the most up-to-date and accurate information, please refer to our trading platforms.";
 
-// `image` is the live illustration filename; each market page has its own copy at /images/markets/<market>/<image>.webp.
-export type MarketWhyPoint = { title: string; text: string; image: string };
+export type MarketWhyPoint = { title: string; text: string; glyph: GlyphName };
 
 export const forexWhyTrade: MarketWhyPoint[] = [
   {
     title: "Accessibility to Commodity Market",
     text: "Discover the potential of taking both long and short positions on various commodities such as precious metals and soft commodities.",
-    image: "accessibility-to-commodity-market",
+    glyph: "globe",
   },
   {
     title: "Tight Spreads on Pipze Zero Spread Accounts",
     text: "With tight spreads starting from 0.0 pips, trade the world's most traded commodity products at minimal cost.",
-    image: "tight-spreads-on-pipze-raw-ecn-accounts",
+    glyph: "percent",
   },
   {
     title: "Trade On The Go",
     text: "Buy and sell commodities anytime. React swiftly to market news with our trading platform and mobile app.",
-    image: "trade-on-the-go",
+    glyph: "phone",
   },
   {
     title: "Low & Transparent Costs",
     text: "Explore low costs starting from $0 per trade and transparent commission fees. Visit our \"All Instruments\" page to learn more.",
-    image: "low-transparent",
+    glyph: "coins",
   },
   {
     title: "Free Educational Materials",
     text: "Equip yourself with comprehensive commodity trading knowledge through free educational materials available in our academy.",
-    image: "free-educational-materials",
+    glyph: "book",
   },
   {
     title: "Trade Bull & Bear Markets",
     text: "Flexibility to trade both rising and falling commodity markets, ensuring opportunities in all market conditions.",
-    image: "bull-bear",
+    glyph: "candles",
   },
   {
     title: "Risk Management Tools",
     text: "Pipze offers negative balance protection, price alerts, and stop-loss tools to help you manage your downside risk effectively.",
-    image: "risk-management-tool",
+    glyph: "shield",
   },
   {
     title: "MT5 Accounts",
     text: "Get access to the commodity markets with powerful Meta Trader 5 trading platforms, providing advanced tools and features.",
-    image: "mt5",
+    glyph: "desktop",
   },
 ];
 

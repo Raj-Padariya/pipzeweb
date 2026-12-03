@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/inner/Faq";
+import type { WhyChoosePoint } from "@/components/inner/TradingOverviewView";
 
 // Copy taken verbatim from https://www.pipze.com/forex-trading/overview.
 
@@ -42,14 +43,12 @@ export const comparisonRows: { label: string; values: string[] }[] = [
   { label: "Swap-Free Option", values: ["Available on request", "Available on request", "Available on request", "Not Available", "Available"] },
 ];
 
-const overviewImg = "/images/trading/overview";
-
-export const whyChoosePoints = [
-  { title: "Fast withdrawal and deposit", text: "Deposit instantly and withdraw your profits without delay.", image: `${overviewImg}/fast-withdhrwal.webp` },
-  { title: "Deep liquidity", text: "Trade confidently with institutional-grade deep liquidity.", image: `${overviewImg}/deep-liquidity.webp` },
-  { title: "Fast order execution", text: "Your trades, filled instantly — no delays, no re-quotes.", image: `${overviewImg}/bitcoin.webp` },
-  { title: "24/7 Customer Support", text: "Get expert help anytime with our 24/7 support team.", image: `${overviewImg}/twentyfour.webp` },
-  { title: "Spread starts from 0.0 pips", text: "Trade with ultra-tight spreads starting at 0.0 pips.", image: `${overviewImg}/sprad-0.0.webp` },
+export const whyChoosePoints: WhyChoosePoint[] = [
+  { title: "Fast withdrawal and deposit", text: "Deposit instantly and withdraw your profits without delay.", glyph: "wallet" },
+  { title: "Deep liquidity", text: "Trade confidently with institutional-grade deep liquidity.", glyph: "layers" },
+  { title: "Fast order execution", text: "Your trades, filled instantly — no delays, no re-quotes.", glyph: "bolt" },
+  { title: "24/7 Customer Support", text: "Get expert help anytime with our 24/7 support team.", glyph: "headset" },
+  { title: "Spread starts from 0.0 pips", text: "Trade with ultra-tight spreads starting at 0.0 pips.", glyph: "percent" },
 ];
 
 export const spreadBrokers = ["Pipze", "Pepperstone", "Exness", "FXTM"] as const;

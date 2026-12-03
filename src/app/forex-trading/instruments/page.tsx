@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 import { PageHero } from "@/components/inner/PageHero";
 import { InstrumentsExplorer } from "@/components/inner/InstrumentsExplorer";
+import { InstrumentIcon } from "@/components/inner/InstrumentIcon";
+import { ArtPanel } from "@/components/art/Art";
 import { StartTrading } from "@/components/home/StartTrading";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
@@ -18,12 +19,14 @@ export const metadata: Metadata = {
 
 function HeroPanel() {
   return (
-    <div className="glass relative rounded-[28px] p-6 sm:p-8">
+    <div className="relative rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] sm:p-8">
       <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Markets on Pipze</p>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {instrumentCategories.map((c) => (
-          <li key={c.id} className="rounded-2xl border border-line bg-white p-4">
-            <Image src={c.icon} alt="" width={28} height={28} className="size-7 object-contain" />
+          <li key={c.id} className="rounded-2xl bg-surface-muted p-4 ring-1 ring-brand-300/30 transition hover:-translate-y-0.5">
+            <span className="grid size-10 place-items-center rounded-xl bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] text-gold-400">
+              <InstrumentIcon name={c.icon} className="size-5" />
+            </span>
             <p className="mt-3 font-display text-2xl font-bold text-brand-700 tabular-nums">{c.instruments.length}</p>
             <p className="text-xs text-muted">{c.label}</p>
           </li>
@@ -58,7 +61,6 @@ export default function TradingInstrumentsPage() {
             </>
           }
           aside={<HeroPanel />}
-          banner="/images/trading/instruments/banner.webp"
         />
 
         {/* Same surface as the hero, so drop the top padding to keep the table close under it. */}
@@ -67,8 +69,7 @@ export default function TradingInstrumentsPage() {
         </Section>
 
         <Section tone="dark" glow="top">
-          <div className="brand-panel on-brand relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-[2rem] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <Image src="/images/trading/instruments/forex-acc-bg.webp" alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="-z-10 object-cover opacity-70" />
+          <ArtPanel id="instruments-cta" glyph="rocket" className="flex flex-col items-start gap-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
                 {instrumentsPage.cta.title}
@@ -79,7 +80,7 @@ export default function TradingInstrumentsPage() {
             <ButtonLink href={links.register} size="lg">
               Open Live Account Now
             </ButtonLink>
-          </div>
+          </ArtPanel>
         </Section>
 
         <StartTrading />
