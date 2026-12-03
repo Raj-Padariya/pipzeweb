@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { AppScreen, PhoneMock, ScreenMock, TerminalScreen, lightCard } from "@/components/platform/PlatformArt";
 import type { PlatformShot } from "@/content/platform-overview";
 
 type PlatformSwitcherPanelProps = {
@@ -40,8 +40,8 @@ export function PlatformSwitcherPanel({ shots, actions }: PlatformSwitcherPanelP
   const action = actions[shot.id];
 
   return (
-    <div className="rounded-[28px] border border-line bg-white p-4 shadow-xl shadow-brand-700/8 sm:p-6">
-      <div role="tablist" aria-label="Pipze platforms" onKeyDown={onKeyDown} className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-muted p-1">
+    <div className={`p-4 sm:p-6 ${lightCard}`}>
+      <div role="tablist" aria-label="Pipze platforms" onKeyDown={onKeyDown} className="grid grid-cols-3 gap-1 rounded-full bg-surface-muted p-1">
         {shots.map((s, i) => {
           const selected = i === active;
           return (
@@ -57,7 +57,7 @@ export function PlatformSwitcherPanel({ shots, actions }: PlatformSwitcherPanelP
               aria-controls="platform-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
-              className={`relative min-h-10 overflow-hidden rounded-xl text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
+              className={`relative min-h-10 overflow-hidden rounded-full text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
                 selected ? "bg-white text-brand-700 shadow-sm" : "text-muted hover:text-ink"
               }`}
             >
@@ -75,23 +75,25 @@ export function PlatformSwitcherPanel({ shots, actions }: PlatformSwitcherPanelP
       </div>
 
       <div id="platform-panel" role="tabpanel" aria-labelledby={`platform-tab-${shot.id}`} className="mt-4">
-        <div className="relative grid h-64 place-items-center overflow-hidden rounded-2xl bg-[linear-gradient(160deg,rgb(95_37_158/0.08),rgb(253_206_42/0.1))] sm:h-72">
-          <Image
-            key={shot.id}
-            src={shot.image}
-            alt={shot.caption}
-            width={shot.width}
-            height={shot.height}
-            priority
-            className="h-56 w-auto max-w-[92%] object-contain motion-safe:animate-[platform-shot-in_0.5s_ease-out] sm:h-64"
-          />
+        <div className="relative grid h-64 place-items-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(160deg,rgb(95_37_158/0.08),rgb(253_206_42/0.1))] sm:h-72">
+          <div key={shot.id} role="img" aria-label={shot.caption} className="flex h-full w-full items-center justify-center p-4 motion-safe:animate-[platform-shot-in_0.5s_ease-out]">
+            {shot.id === "mobile" ? (
+              <PhoneMock className="w-28 sm:w-32">
+                <AppScreen kind="quotes" />
+              </PhoneMock>
+            ) : (
+              <ScreenMock kind={shot.id === "web" ? "browser" : "desktop"} title={shot.caption} className="w-full max-w-sm">
+                <TerminalScreen seed={shot.id === "web" ? 4 : 9} />
+              </ScreenMock>
+            )}
+          </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="font-display text-base font-bold text-ink">{shot.caption}</p>
           <a
             href={action.href}
             {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-4 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-gold-400 px-5 text-sm font-bold text-brand-950 transition hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
           >
             {action.label}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-4" aria-hidden>

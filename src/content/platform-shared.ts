@@ -1,8 +1,8 @@
+import type { GlyphName } from "@/components/platform/PlatformArt";
+
 // Blocks that pipze.com repeats verbatim across several Platform pages.
 export type PlatformFeature = { title: string; text: string };
-export type PlatformImageFeature = PlatformFeature & { image: string; width: number; height: number };
-
-const shared = (file: string) => `/images/platform/web-trading/${file}`;
+export type PlatformGlyphFeature = PlatformFeature & { glyph: GlyphName };
 
 export const tradingViewIntro = {
   eyebrow: "Empowering Traders Worldwide",
@@ -10,74 +10,56 @@ export const tradingViewIntro = {
   text: "Here are the perks a Pipze trading account has to offer.",
 };
 
-export const tradingViewFeatures: PlatformImageFeature[] = [
+export const tradingViewFeatures: PlatformGlyphFeature[] = [
   {
     title: "Trade from charts",
     text: "Create new orders directly from the charts and click and drag to edit existing orders.",
-    image: shared("trade-from-charts.webp"),
-    width: 300,
-    height: 300,
+    glyph: "cursor",
   },
   {
     title: "Over 80 technical indicators",
     text: "Use a wealth of customizable indicators that can be saved to templates to match your trading styles or needs.",
-    image: shared("over-80-technical-indicators.webp"),
-    width: 301,
-    height: 301,
+    glyph: "wave",
   },
   {
     title: "14 time intervals",
     text: "Home in on trading patterns with time frames ranging from one-minute to monthly.",
-    image: shared("14-time-intervals.webp"),
-    width: 300,
-    height: 301,
+    glyph: "clock",
   },
   {
     title: "Multiple chart types",
     text: "Choose from a variety of chart styles and select what information you see.",
-    image: shared("multiple-chart-types.webp"),
-    width: 301,
-    height: 300,
+    glyph: "candles",
   },
   {
     title: "Over 50 drawing tools",
     text: "Plan your next trade with customizable charting and drawing tools.",
-    image: shared("over-50-drawing-tools.webp"),
-    width: 301,
-    height: 300,
+    glyph: "pencil",
   },
   {
     title: "Personalize your workspace",
     text: "Tailor everything from the indicators to the drawing tools and save it as a template.",
-    image: shared("personalize-your-workspace.webp"),
-    width: 300,
-    height: 302,
+    glyph: "sliders",
   },
 ];
 
 export const supportGuidanceTitle = "Trade with support & guidance";
 
-export const supportGuidance: PlatformImageFeature[] = [
+export const supportGuidance: PlatformGlyphFeature[] = [
   {
     title: "FX Trade Signals",
     text: "Amp up your trading with real-time trade signals and analysis tools.",
-    image: shared("bell.webp"),
-    width: 28,
-    height: 32,
+    glyph: "bell",
   },
   {
     title: "Relationship Manager",
     text: "Trained relationship managers are well-equipped to educate and bolster your trading acumen.",
-    image: shared("headphone.webp"),
-    width: 30,
-    height: 32,
+    glyph: "headset",
   },
   {
     title: "Market Analysis",
     text: "Stay informed with real-time market insights from our research team.",
-    image: shared("sheet.webp"),
-    width: 32,
-    height: 32,
+    glyph: "document",
   },
 ];
 

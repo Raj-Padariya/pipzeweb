@@ -2,7 +2,7 @@ import Image from "next/image";
 import { links } from "@/content/site";
 
 const badgeClass =
-  "rounded-xl transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700";
+  "inline-flex rounded-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400";
 
 type StoreBadgesProps = {
   className?: string;
@@ -17,10 +17,10 @@ export function StoreBadges({ className = "", googleHref = links.pipproApp, appl
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a {...linkProps(googleHref)} className={badgeClass}>
-        <Image src="/images/platform/web-trading/google-play.webp" alt="Get it on Google Play" width={378} height={112} className="h-11 w-auto" />
+        <Image src="/images/platform/mt5-broker/google-play.png" alt="Get it on Google Play" width={162} height={48} className="h-11 w-auto" />
       </a>
       <a {...linkProps(appleHref)} className={badgeClass}>
-        <Image src="/images/platform/web-trading/new-store.webp" alt="Download on the App Store" width={378} height={112} className="h-11 w-auto" />
+        <Image src="/images/app-store.png" alt="Download on the App Store" width={162} height={48} className="h-11 w-auto" />
       </a>
     </div>
   );

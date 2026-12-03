@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { ArtPanel, AppScreen, FloatChip, Glyph, GlyphTile, MiniCandles, ScreenMock, TerminalScreen, darkCard, lightCard } from "@/components/platform/PlatformArt";
 import { links } from "@/content/site";
 import type { DesktopMt5Content } from "@/content/platform-desktop-mt5";
 
@@ -47,9 +47,16 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
 
         <Section tone="light">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
-            <Reveal variant="left" className="relative mx-auto w-full max-w-lg">
-              <div aria-hidden className="absolute inset-8 -z-10 rounded-full bg-brand-700/10 blur-2xl" />
-              <Image src={why.image.src} alt={why.image.alt} width={why.image.width} height={why.image.height} className="h-auto w-full" />
+            <Reveal variant="left" className="mx-auto w-full max-w-lg">
+              <ArtPanel id={`desktop-why-${content.os}`} glyph="desktop" className="p-6 sm:p-10">
+                <div role="img" aria-label={why.title} className="relative pt-4 pb-8">
+                  <ScreenMock kind="desktop" title="Pipze Trading Terminal">
+                    <TerminalScreen seed={content.os === "mac" ? 12 : 9} />
+                  </ScreenMock>
+                  <FloatChip glyph="bolt" label="MetaTrader 5" sub="Pipze" className="absolute -top-1 -left-2 motion-safe:animate-[float_6s_ease-in-out_infinite]" />
+                  <FloatChip glyph="shield" label="PipzeMarket-Server" className="absolute right-0 bottom-0 motion-safe:animate-[float_7s_ease-in-out_infinite]" />
+                </div>
+              </ArtPanel>
             </Reveal>
             <div className="flex flex-col items-start">
               <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">{why.title}</h2>
@@ -60,11 +67,9 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
               ))}
               <ul className="mt-6 grid w-full gap-3 sm:grid-cols-2">
                 {why.points.map((point) => (
-                  <li key={point.text} className="flex gap-3 rounded-2xl border border-line bg-white p-4">
-                    <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg bg-brand-700/8 text-brand-700">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="size-3.5">
-                        <path d="m5 12.5 4.5 4.5L19 7.5" />
-                      </svg>
+                  <li key={point.text} className={`flex gap-3 p-4 ${lightCard}`}>
+                    <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                      <Glyph name="check" className="size-3.5" strokeWidth={2.4} />
                     </span>
                     <p className="text-sm leading-relaxed text-muted">
                       {point.title && <strong className="block font-display font-bold text-ink">{point.title}</strong>}
@@ -91,9 +96,10 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {analysis.map((card, i) => (
-              <Reveal key={card.title} delay={i * 70} className="band-card group flex flex-col rounded-[24px] p-5 transition hover:-translate-y-1">
-                <div className="grid h-36 place-items-center rounded-2xl bg-white">
-                  <Image src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} className="h-28 w-auto transition duration-500 group-hover:scale-105" />
+              <Reveal key={card.title} delay={i * 70} className={`group flex flex-col p-5 hover:-translate-y-1 ${darkCard}`}>
+                <div role="img" aria-label={card.title} className="relative grid h-36 place-items-center overflow-hidden rounded-[1.25rem] bg-white/5 ring-1 ring-white/10">
+                  <MiniCandles count={14} seed={i + 3} tone="dark" className="absolute inset-x-3 bottom-3 h-16 w-[calc(100%-1.5rem)] opacity-40" />
+                  <GlyphTile glyph={card.glyph} tone="dark" size="lg" className="relative transition duration-500 group-hover:scale-105" />
                 </div>
                 <h3 className="mt-5 font-display text-base font-bold text-ink">{card.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{card.text}</p>
@@ -103,20 +109,24 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
         </Section>
 
         <Section tone="light">
-          <div className="overflow-hidden rounded-[32px] bg-brand-700 text-white">
+          <ArtPanel id={`desktop-journey-${content.os}`} glyph="rocket">
             <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:p-14">
               <div className="flex flex-col items-start">
-                <h2 className="font-display text-3xl font-bold sm:text-4xl">{journey.title}</h2>
-                <p className="mt-4 text-white/80">{journey.text}</p>
+                <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">{journey.title}</h2>
+                <p className="mt-4 text-muted">{journey.text}</p>
                 <ButtonLink href={links.register} size="lg" className="mt-8">
                   Open Live Account
                 </ButtonLink>
               </div>
               <Reveal variant="right">
-                <Image src={journey.image.src} alt={journey.image.alt} width={journey.image.width} height={journey.image.height} className="h-auto w-full rounded-2xl" />
+                <div role="img" aria-label={journey.title}>
+                  <ScreenMock kind="laptop" title="Pipze Trading Terminal">
+                    <AppScreen kind="chart" wide />
+                  </ScreenMock>
+                </div>
               </Reveal>
             </div>
-          </div>
+          </ArtPanel>
         </Section>
 
         <Section tone="light" className="pt-2!">
@@ -128,12 +138,9 @@ export function DesktopTerminalView({ content, heroPanel }: DesktopTerminalViewP
                 href={d.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-28 flex-col items-center justify-center gap-3 rounded-[22px] border border-line bg-white p-4 transition hover:-translate-y-1 hover:border-brand-700/30 hover:shadow-lg hover:shadow-brand-700/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                className={`group flex min-h-28 flex-col items-center justify-center gap-3 p-4 transition hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${lightCard}`}
               >
-                <span className="grid size-12 place-items-center rounded-xl bg-brand-700/8 transition group-hover:bg-gold-400/30">
-                  {/* The live Android icon is white; darken it to match the other OS icons. */}
-                  <Image src={d.icon.src} alt="" width={d.icon.width} height={d.icon.height} className={`h-6 w-auto ${d.label === "Android" ? "brightness-0" : ""}`} />
-                </span>
+                <GlyphTile os={d.os} size="md" className="transition group-hover:scale-105" />
                 <span className="font-display text-sm font-bold text-ink">{d.label}</span>
               </a>
             ))}
