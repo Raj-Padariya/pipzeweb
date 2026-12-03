@@ -66,7 +66,7 @@ export default function IntroducingBrokerPage() {
       <Header />
       <main className="flex-1">
         <PageHero
-          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/pipze-overview" }, { label: "Introducing Broker" }]}
+          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/overview" }, { label: "Introducing Broker" }]}
           eyebrow="Pipze Introducing Broker"
           title={
             <>

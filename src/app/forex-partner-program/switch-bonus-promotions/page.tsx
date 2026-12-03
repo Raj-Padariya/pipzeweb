@@ -67,7 +67,7 @@ export default function SwitchBonusPage() {
       <Header />
       <main className="flex-1">
         <PageHero
-          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/pipze-overview" }, { label: "Switch Bonus Promotion" }]}
+          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/overview" }, { label: "Switch Bonus Promotion" }]}
           eyebrow="Switch Bonus Promotion"
           title={
             <>

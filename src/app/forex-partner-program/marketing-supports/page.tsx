@@ -63,7 +63,7 @@ export default function MarketingSupportPage() {
       <Header />
       <main className="flex-1">
         <PageHero
-          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/pipze-overview" }, { label: "Marketing Support" }]}
+          crumbs={[{ label: "Home", href: "/" }, { label: "Partner Program", href: "/forex-partner-program/overview" }, { label: "Marketing Support" }]}
           eyebrow="Marketing Support"
           title={
             <>

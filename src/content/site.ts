@@ -152,11 +152,11 @@ export const nav: NavGroup[] = [
   },
   {
     label: "Partner Program",
-    href: "/forex-partner-program/pipze-overview",
+    href: "/forex-partner-program/overview",
     columns: [
       {
         items: [
-          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: "/forex-partner-program/pipze-overview" },
+          { label: "Overview", desc: "Access 1,000+ CFDs across global markets", href: "/forex-partner-program/overview" },
           { label: "Introducing Broker", desc: "Earn commissions by referring clients", href: "/forex-partner-program/introducing-broker" },
           { label: "Switch Bonus Promotion", desc: "CPA & hybrid commission structures", href: "/forex-partner-program/switch-bonus-promotions" },
           { label: "Marketing Support", desc: "CPA & hybrid commission structures", href: "/forex-partner-program/marketing-supports" },
@@ -444,9 +444,9 @@ export const footerColumns: { title: string; href?: string; links: FooterLink[] 
   },
   {
     title: "Partner Program",
-    href: "/forex-partner-program/pipze-overview",
+    href: "/forex-partner-program/overview",
     links: [
-      { label: "Overview", href: "/forex-partner-program/pipze-overview" },
+      { label: "Overview", href: "/forex-partner-program/overview" },
       { label: "Introducing Broker", href: "/forex-partner-program/introducing-broker" },
       { label: "Switch Bonus Promotion", href: "/forex-partner-program/switch-bonus-promotions" },
       { label: "Marketing Support", href: "/forex-partner-program/marketing-supports" },
