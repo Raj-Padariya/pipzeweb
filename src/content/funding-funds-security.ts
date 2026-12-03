@@ -8,7 +8,6 @@ export type SecurityLayer = {
   short: string;
   title: string;
   text: string;
-  image: { file: string; alt: string; width: number; height: number };
 };
 
 export const accountLayers: SecurityLayer[] = [
@@ -17,21 +16,18 @@ export const accountLayers: SecurityLayer[] = [
     short: "Segregated accounts",
     title: "Segregated accounts",
     text: "In accordance with international regulation standards, we use separate accounts to keep our traders' funds segregated from the company's balance sheets. This keeps your funds secure and untouched.",
-    image: { file: "segregated-accounts.webp", alt: "Segregated Accounts", width: 468, height: 468 },
   },
   {
     id: "ssl-protected",
     short: "SSL encryption",
     title: "SSL-protected personal area",
     text: "We use highly secure technology to protect your personal data and financial transactions. SSL-secured profile will keep your data safe and inaccessible to any third parties thanks to strong encryption.",
-    image: { file: "ssl-protected-personal-area.webp", alt: "SSL Protected Personal Area", width: 954, height: 636 },
   },
   {
     id: "account-verification",
     short: "Account verification",
     title: "Account verification",
     text: "We recommend you verify your account by submitting a scan of your personal ID and address proof. This measure will make sure your transactions are authorised and secure.",
-    image: { file: "account-verification.webp", alt: "Account Verification", width: 645, height: 477 },
   },
 ];
 
@@ -41,21 +37,18 @@ export const transactionLayers: SecurityLayer[] = [
     short: "Withdrawal rules",
     title: "Secure withdrawal rules",
     text: "Since withdrawal from a real account becomes available only after email confirmation, only you can access your funds. It is also required that you use the same payment details for deposits and withdrawals. Thus, under no circumstances can we transfer your withdrawal to an unauthorised third party.",
-    image: { file: "secure-withdrawal-rules.webp", alt: "Secure Withdrawal Rules", width: 464, height: 449 },
   },
   {
     id: "3d-secure",
     short: "3D Secure Visa",
     title: "3D Secure Visa authentication",
     text: "We apply the 3D Secure technology when processing credit and debit cards. This technology makes all Visa transactions transparent and safe.",
-    image: { file: "seguridad-digital-en-3d.webp", alt: "Seguridad Digital En 3D", width: 518, height: 502 },
   },
   {
     id: "advanced-protection",
     short: "24/7 monitoring",
     title: "Advanced protection",
     text: "Our technical environment is monitored 24/7 by a dedicated team of professional security engineers and technical specialists. They have developed and maintain top level protection, so any data loss, damage, or other technical issues are highly unlikely.",
-    image: { file: "advanced-protection.webp", alt: "Advanced Protection", width: 498, height: 498 },
   },
 ];
 

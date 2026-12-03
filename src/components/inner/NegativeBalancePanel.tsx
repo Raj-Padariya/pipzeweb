@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { lightCard } from "@/components/inner/FundingFeesArt";
 
 const DEPOSIT = 1000;
 const usd = (value: number) => `$${Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -18,7 +19,7 @@ export function NegativeBalancePanel() {
   const deficitPct = Math.min(100, (compensation / DEPOSIT) * 100);
 
   return (
-    <div className="glass animate-pass-in rounded-[28px] border border-line p-6 sm:p-7">
+    <div className={`animate-pass-in p-6 sm:p-7 ${lightCard}`}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Price gap simulator</p>
@@ -26,7 +27,7 @@ export function NegativeBalancePanel() {
         </div>
         <span
           className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
-            isProtected ? "bg-emerald-50 text-emerald-700" : "bg-surface-muted text-muted"
+            isProtected ? "bg-gold-400 text-brand-950" : "bg-surface-muted text-muted"
           }`}
         >
           {isProtected ? "Protection active" : "Within balance"}
@@ -68,7 +69,7 @@ export function NegativeBalancePanel() {
         className="mt-3 h-10 w-full cursor-pointer accent-brand-700"
       />
 
-      <dl className="mt-4 divide-y divide-line rounded-2xl border border-line bg-white text-sm">
+      <dl className="mt-4 divide-y divide-line rounded-[1.25rem] bg-surface-muted text-sm ring-1 ring-brand-300/40">
         <div className="flex items-center justify-between px-4 py-3">
           <dt className="text-muted">Balance after Stop Out</dt>
           <dd className={`font-mono font-semibold ${rawBalance < 0 ? "text-rose-600" : "text-ink"}`}>

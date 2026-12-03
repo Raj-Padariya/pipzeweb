@@ -1,9 +1,9 @@
 // Live copy from pipze.com/forex-deposits-withdrawals ("Phillipines" typo fixed).
+import type { MethodBrand } from "@/components/inner/FundingFeesArt";
 
 export type FundingMethod = {
   name: string;
-  // Bank Transfer has no logo on the live page; it renders as text.
-  logo?: { file: string; width: number; height: number };
+  brand: MethodBrand;
   minimum: string;
   commission: string;
   execution: string;
@@ -18,22 +18,22 @@ export const depositHero = {
 };
 
 export const fundingMethods: FundingMethod[] = [
-  { name: "Neteller", logo: { file: "neteller.webp", width: 99, height: 18 }, minimum: "50.00 EUR", commission: "Free", execution: "Instant", kind: "wallet" },
-  { name: "Skrill", logo: { file: "skrill.webp", width: 62, height: 22 }, minimum: "50.00 USD", commission: "Free", execution: "Instant", kind: "wallet" },
-  { name: "Litecoin", logo: { file: "litecoin.webp", width: 173, height: 64 }, minimum: "0.30 LTC", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "Dogecoin", logo: { file: "dogecoin.webp", width: 194, height: 64 }, minimum: "230.00 DOGE", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "USDT (ERC20)", logo: { file: "erc.webp", width: 265, height: 64 }, minimum: "50.00 USDTE", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "USDT (TRC20)", logo: { file: "trc.webp", width: 264, height: 64 }, minimum: "50.00 USDTT", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "Ethereum", logo: { file: "ethe.webp", width: 197, height: 64 }, minimum: "0.020 ETH", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "Bitcoin", logo: { file: "bitcoin.webp", width: 184, height: 40 }, minimum: "0.000370 BTC", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
-  { name: "MasterCard", logo: { file: "mastercard.webp", width: 280, height: 80 }, minimum: "50.00 EUR", commission: "Free", execution: "Instant", kind: "card", requiresVerification: true },
+  { name: "Neteller", brand: { mark: "N", color: "#6a9a2f" }, minimum: "50.00 EUR", commission: "Free", execution: "Instant", kind: "wallet" },
+  { name: "Skrill", brand: { mark: "S", color: "#862165" }, minimum: "50.00 USD", commission: "Free", execution: "Instant", kind: "wallet" },
+  { name: "Litecoin", brand: { mark: "Ł", color: "#345d9d" }, minimum: "0.30 LTC", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "Dogecoin", brand: { mark: "Ð", color: "#b5962c" }, minimum: "230.00 DOGE", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "USDT (ERC20)", brand: { image: "/images/award-2.webp" }, minimum: "50.00 USDTE", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "USDT (TRC20)", brand: { image: "/images/award-2.webp" }, minimum: "50.00 USDTT", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "Ethereum", brand: { image: "/images/award-1.webp" }, minimum: "0.020 ETH", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "Bitcoin", brand: { mark: "₿", color: "#e8850f" }, minimum: "0.000370 BTC", commission: "Free", execution: "3–30 minutes", kind: "crypto" },
+  { name: "MasterCard", brand: { image: "/images/award-3.webp" }, minimum: "50.00 EUR", commission: "Free", execution: "Instant", kind: "card", requiresVerification: true },
 ];
 
 // Payment options page: same rows plus UPI and Bank Transfer. The live page lists Bitcoin at "0.0037 BTC" here (overview says 0.000370).
 export const paymentOptionMethods: FundingMethod[] = [
   ...fundingMethods.map((m) => (m.name === "Bitcoin" ? { ...m, minimum: "0.0037 BTC" } : m)),
-  { name: "UPI", logo: { file: "upi.webp", width: 763, height: 360 }, minimum: "100 USD", commission: "Free", execution: "3–30 minutes", kind: "local" },
-  { name: "Bank Transfer", minimum: "100 USD", commission: "Free", execution: "3–30 minutes", kind: "local" },
+  { name: "UPI", brand: { mark: "UPI", color: "#097939" }, minimum: "100 USD", commission: "Free", execution: "3–30 minutes", kind: "local" },
+  { name: "Bank Transfer", brand: { glyph: "bank" }, minimum: "100 USD", commission: "Free", execution: "3–30 minutes", kind: "local" },
 ];
 
 export const withdrawalInfo = {

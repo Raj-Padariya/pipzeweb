@@ -7,10 +7,10 @@ export const negativeBalanceIntro = {
 };
 
 export const negativeBalanceBenefits = [
-  { title: "Debt prevention", image: { file: "debt-prevention.webp", width: 216, height: 256 } },
-  { title: "No losses beyond initial deposit", image: { file: "no-losses-beyond.webp", width: 300, height: 300 } },
-  { title: "Resets back to zero automatically", image: { file: "resets-back-to.webp", width: 188, height: 188 } },
-];
+  { title: "Debt prevention", glyph: "shield" },
+  { title: "No losses beyond initial deposit", glyph: "wallet" },
+  { title: "Resets back to zero automatically", glyph: "refresh" },
+] as const;
 
 export const negativeBalanceGuarantee = [
   "Pipze guarantees that your risk is limited only to the funds you have deposited into your account.",

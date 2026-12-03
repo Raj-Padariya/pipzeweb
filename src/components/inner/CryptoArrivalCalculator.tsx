@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Glyph } from "@/components/art/Art";
+import { lightCard } from "@/components/inner/FundingFeesArt";
 import { cryptoDepositOptions } from "@/content/funding-payment-options";
 import { links } from "@/content/site";
 
@@ -47,7 +49,7 @@ export function CryptoArrivalCalculator() {
   const status = !entry ? "Loading live rates..." : entry.live ? "Live rates loaded" : "Using fallback rates";
 
   return (
-    <div className="rounded-[28px] border border-line bg-white p-6 sm:p-8">
+    <div className={`p-6 sm:p-8 ${lightCard}`}>
       <label className="block text-xs font-bold tracking-[0.14em] text-muted uppercase">
         Select Payment Method
         <select
@@ -84,7 +86,9 @@ export function CryptoArrivalCalculator() {
             className={`${inputClass} mt-1.5`}
           />
         </label>
-        <span aria-hidden className="mx-auto grid size-10 place-items-center rounded-full bg-brand-700/10 text-brand-700">⇄</span>
+        <span aria-hidden className="mx-auto grid size-10 place-items-center rounded-full bg-gold-400 text-brand-950">
+          <Glyph name="swap" className="size-5" />
+        </span>
         <label className="block text-sm font-semibold text-ink">
           USD
           <input
@@ -102,8 +106,8 @@ export function CryptoArrivalCalculator() {
         </label>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-muted px-4 py-3 text-sm">
-        <span className="font-mono font-semibold text-ink">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface-muted px-4 py-3 text-sm">
+        <span className="font-semibold text-ink tabular-nums">
           1 {option.symbol} = {rate.toLocaleString("en-US", { maximumFractionDigits: 4 })} USD
         </span>
         <span className="text-xs text-muted">Last updated: {entry?.updated ?? "--"}</span>
@@ -111,7 +115,7 @@ export function CryptoArrivalCalculator() {
 
       <a
         href={links.login}
-        className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-gold-400 px-5 font-semibold text-ink transition hover:bg-gold-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+        className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-gold-400 px-5 font-semibold text-brand-950 transition hover:-translate-y-0.5 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
       >
         Deposit to Your Account
       </a>

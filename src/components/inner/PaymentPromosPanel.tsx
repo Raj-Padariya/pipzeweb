@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { Ribbons } from "@/components/home5/Platforms";
+import { purpleFill } from "@/components/inner/FundingFeesArt";
 import { links } from "@/content/site";
 import { paymentPromos } from "@/content/funding-payment-options";
 
@@ -15,14 +16,14 @@ export function PaymentPromosPanel() {
           <li
             key={promo.label}
             style={{ animationDelay: `${i * 120}ms` }}
-            className={`animate-pass-in relative isolate flex flex-wrap items-center gap-4 overflow-hidden rounded-[22px] border p-4 sm:flex-nowrap sm:p-5 ${
-              featured ? "border-transparent text-white" : "glass border-line text-ink"
+            className={`animate-pass-in relative isolate flex flex-wrap items-center gap-4 overflow-hidden rounded-[1.75rem] p-4 sm:flex-nowrap sm:p-5 ${
+              featured ? `text-white shadow-[0_24px_50px_-26px_rgb(61_23_102/0.7)] ${purpleFill}` : "bg-white text-ink shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] ring-1 ring-brand-300/40"
             }`}
           >
-            {featured && <Image src="/images/funding/payment-options/info-ackground.webp" alt="" fill sizes="480px" className="-z-10 object-cover" />}
+            {featured && <Ribbons id="po-promo" tone="dark" className="inset-0 h-full w-full" />}
             <span
-              className={`grid size-[22px] shrink-0 place-items-center rounded-full font-mono text-[11px] font-bold ring-4 ${
-                featured ? "bg-gold-400 text-ink ring-white/15" : "bg-brand-700 text-white ring-white"
+              className={`grid size-[22px] shrink-0 place-items-center rounded-full text-[11px] font-bold ring-4 ${
+                featured ? "bg-gold-400 text-brand-950 ring-white/15" : "bg-gold-400 text-brand-950 ring-white"
               }`}
             >
               {i + 1}
@@ -33,8 +34,8 @@ export function PaymentPromosPanel() {
             </div>
             <a
               href={hrefFor(promo.href)}
-              className={`ml-[38px] inline-flex min-h-10 shrink-0 items-center rounded-xl px-3.5 text-xs font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:ml-0 ${
-                featured ? "bg-white text-brand-700 hover:bg-gold-400 hover:text-ink" : "border border-brand-700/20 text-brand-700 hover:bg-brand-700 hover:text-white"
+              className={`ml-[38px] inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-xs font-bold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 sm:ml-0 ${
+                featured ? "bg-gold-400 text-brand-950 hover:bg-gold-300" : "border border-brand-700/20 text-brand-700 hover:bg-brand-700 hover:text-white"
               }`}
             >
               {promo.cta}

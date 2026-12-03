@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { DepositMethodPanel } from "@/components/inner/DepositMethodPanel";
 import { FundingMethodsSection } from "@/components/inner/FundingMethodsSection";
+import { Chip, ScenePanel, ShieldScene, Tile, lightCard } from "@/components/inner/FundingFeesArt";
+import { Glyph } from "@/components/art/Art";
 import { StartTrading } from "@/components/home/StartTrading";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -15,16 +17,60 @@ import { depositHero, fundingMethods, fundingTestimonials, secureFunding, tradin
 
 export const metadata: Metadata = { title: "Deposit and Withdraw | Pipze", description: depositHero.text };
 
-const img = (file: string) => `/images/funding/overview/${file}`;
+const week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-function InfoBlock({ info, href, image, imageAlt, reverse = false }: { info: typeof withdrawalInfo; href: string; image: string; imageAlt: string; reverse?: boolean }) {
+// Withdrawal request travelling from the client portal / app to the trader's wallet.
+const withdrawalScene = (
+  <ScenePanel id="fo-withdraw" glyph="wallet" className="aspect-square w-full">
+    <div className="flex w-full max-w-xs flex-col items-center gap-4">
+      <div className="flex gap-2">
+        <Chip glyph="laptop">Client portal</Chip>
+        <Chip glyph="phone">Pipze App</Chip>
+      </div>
+      <span className="h-8 w-px bg-gradient-to-b from-white/60 to-gold-400" />
+      <div className="w-full rounded-[1.25rem] bg-white p-5 text-brand-900 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.7)]">
+        <div className="flex items-center gap-3">
+          <Tile glyph="wallet" />
+          <div>
+            <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Withdraw</p>
+            <p className="font-display text-lg font-semibold">Request sent</p>
+          </div>
+        </div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-muted">
+          <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-brand-600 to-gold-400" />
+        </div>
+      </div>
+      <Chip glyph="check" className="self-end">Funds on the way</Chip>
+    </div>
+  </ScenePanel>
+);
+
+// Round-the-clock week strip: every day lit.
+const tradingHoursScene = (
+  <ScenePanel id="fo-hours" glyph="clock" tone="gold" className="aspect-square w-full">
+    <span className="grid size-28 place-items-center rounded-full bg-brand-950 text-gold-400 shadow-[0_24px_40px_-18px_rgb(20_6_40/0.7)] ring-8 ring-white/40">
+      <Glyph name="clock" className="size-14" strokeWidth={1.6} />
+    </span>
+    <p className="mt-5 font-display text-5xl font-semibold tracking-tight">24/7</p>
+    <ol className="mt-5 grid w-full max-w-xs grid-cols-7 gap-1.5">
+      {week.map((d) => (
+        <li key={d} className="flex flex-col items-center gap-1.5 rounded-xl bg-white/70 py-2 text-[11px] font-bold">
+          {d}
+          <span className="size-2 rounded-full bg-brand-700" />
+        </li>
+      ))}
+    </ol>
+  </ScenePanel>
+);
+
+function InfoBlock({ info, href, art, reverse = false }: { info: typeof withdrawalInfo; href: string; art: ReactNode; reverse?: boolean }) {
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
       <div className={reverse ? "lg:order-2" : undefined}>
         <SectionHeading align="left" eyebrow={info.eyebrow} title={info.title} />
         <Reveal className="mt-6 text-base leading-relaxed text-muted">
           <p>{info.text}</p>
-          <hr className="my-5 border-line" />
+          <hr className="my-5 border-brand-300/40" />
           <p className="text-sm">{info.note}</p>
         </Reveal>
         <div className="mt-8">
@@ -34,8 +80,7 @@ function InfoBlock({ info, href, image, imageAlt, reverse = false }: { info: typ
         </div>
       </div>
       <Reveal variant={reverse ? "left" : "right"} className="relative mx-auto w-full max-w-md">
-        <div aria-hidden className="absolute inset-8 -z-10 rounded-[32px] bg-gradient-to-br from-brand-700/15 to-gold-400/25 blur-2xl" />
-        <Image src={img(image)} alt={imageAlt} width={464} height={449} className="h-auto w-full" />
+        {art}
       </Reveal>
     </div>
   );
@@ -66,23 +111,22 @@ export default function DepositOverviewPage() {
             </>
           }
           aside={<DepositMethodPanel />}
-          banner={img("banner.webp")}
         />
 
-        <FundingMethodsSection methods={fundingMethods} imageDir="/images/funding/overview" withdrawalsHref="#withdrawals" />
+        <FundingMethodsSection methods={fundingMethods} withdrawalsHref="#withdrawals" />
 
         <Section tone="light" id="withdrawals">
-          <InfoBlock info={withdrawalInfo} href={links.faq} image="how-to-make-withdrawal.webp" imageAlt="How To Make Withdrawal" />
+          <InfoBlock info={withdrawalInfo} href={links.faq} art={withdrawalScene} />
         </Section>
 
         <Section tone="muted">
-          <InfoBlock info={tradingHoursInfo} href="/forex-trading/instruments" image="what-are-pipze-trading-hours.webp" imageAlt="What Are Pipze Trading Hours" reverse />
+          <InfoBlock info={tradingHoursInfo} href="/forex-trading/instruments" art={tradingHoursScene} reverse />
         </Section>
 
         <Section tone="dark" glow="top">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <Reveal variant="left" className="order-2 overflow-hidden rounded-[28px] lg:order-1">
-              <Image src={img("secure.webp")} alt="Secure Deposits & Withdrawals" width={1635} height={1080} className="h-auto w-full" />
+            <Reveal variant="left" className="order-2 lg:order-1">
+              <ShieldScene id="fo-secure" items={["Secure deposits", "Secure withdrawals", "Transparent", "Efficient"]} className="min-h-[22rem] ring-1 ring-white/10" />
             </Reveal>
             <div className="order-1 lg:order-2">
               <SectionHeading
@@ -112,11 +156,20 @@ export default function DepositOverviewPage() {
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {fundingTestimonials.map((t, i) => (
               <li key={t.name}>
-                <Reveal delay={i * 100} className="flex h-full flex-col rounded-[24px] border border-line bg-white p-6">
-                  <p role="img" aria-label="5 out of 5 stars" className="text-gold-500">★★★★★</p>
+                <Reveal delay={i * 100} className={`flex h-full flex-col p-6 transition hover:-translate-y-1 ${lightCard}`}>
+                  <p role="img" aria-label="5 out of 5 stars" className="flex gap-0.5 text-gold-500">
+                    {Array.from({ length: 5 }, (_, s) => (
+                      <Glyph key={s} name="star" className="size-4 fill-current" />
+                    ))}
+                  </p>
                   <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">“{t.quote}”</blockquote>
-                  <p className="mt-6 font-semibold text-ink">– {t.name}</p>
-                  <p className="text-sm text-muted">{t.role}</p>
+                  <div className="mt-6 flex items-center gap-3 border-t border-brand-300/40 pt-5">
+                    <span aria-hidden className="grid size-10 place-items-center rounded-full bg-gold-400 font-display text-sm font-bold text-brand-950">{t.name.charAt(0)}</span>
+                    <div>
+                      <p className="font-semibold text-ink">– {t.name}</p>
+                      <p className="text-sm text-muted">{t.role}</p>
+                    </div>
+                  </div>
                 </Reveal>
               </li>
             ))}
