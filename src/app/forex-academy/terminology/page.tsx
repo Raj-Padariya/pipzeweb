@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { GlossaryScene, goldBadge, lightCard } from "@/components/academy/AcademyArt";
 import { links } from "@/content/site";
 import { termLetters, terms, type Term } from "@/content/academy";
 
@@ -47,6 +48,7 @@ export default function TerminologyPage() {
               </ButtonLink>
             </>
           }
+          aside={<GlossaryScene />}
         />
 
         <Section tone="light" id="glossary" className="scroll-mt-20">
@@ -59,7 +61,7 @@ export default function TerminologyPage() {
               </>
             }
           />
-          <nav aria-label="Glossary letters" className="sticky top-32 z-10 mt-10 rounded-2xl border border-line bg-white/95 p-2 backdrop-blur">
+          <nav aria-label="Glossary letters" className="sticky top-32 z-10 mt-10 rounded-[1.75rem] bg-white/95 p-2 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] ring-1 ring-brand-300/40 backdrop-blur">
             <ul className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 lg:grid-cols-[repeat(26,minmax(0,1fr))]">
               {termLetters.map((letter) => {
                 const hasTerms = Boolean(termsByLetter[letter]);
@@ -68,12 +70,12 @@ export default function TerminologyPage() {
                     {hasTerms ? (
                       <a
                         href={`#letter-${letter}`}
-                        className="grid h-9 w-full place-items-center rounded-lg font-display text-sm font-bold text-brand-700 transition hover:bg-brand-700 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-700"
+                        className="grid h-9 w-full place-items-center rounded-full font-display text-sm font-bold text-brand-700 transition hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-brand-700"
                       >
                         {letter}
                       </a>
                     ) : (
-                      <span aria-disabled className="grid h-9 w-full place-items-center rounded-lg font-display text-sm font-bold text-muted/40">
+                      <span aria-disabled className="grid h-9 w-full place-items-center rounded-full font-display text-sm font-bold text-muted/40">
                         {letter}
                       </span>
                     )}
@@ -86,17 +88,17 @@ export default function TerminologyPage() {
           <div className="mt-12 space-y-14">
             {lettersWithTerms.map((letter) => (
               <section key={letter} id={`letter-${letter}`} aria-labelledby={`letter-${letter}-title`} className="scroll-mt-64">
-                <h2 id={`letter-${letter}-title`} className="flex items-center gap-4 font-display text-4xl font-bold text-brand-700">
-                  {letter}
+                <h2 id={`letter-${letter}-title`} className="flex items-center gap-4 font-display text-2xl font-bold text-brand-950">
+                  <span className={`size-14 text-2xl shadow-[0_12px_24px_-10px_rgb(253_206_42/0.9)] ${goldBadge}`}>{letter}</span>
                   <span aria-hidden className="h-px flex-1 bg-line" />
                 </h2>
                 <dl className="mt-6 grid gap-4 md:grid-cols-2">
                   {termsByLetter[letter].map((t, i) => (
-                    <Reveal key={t.term} delay={(i % 2) * 60} className="rounded-[24px] border border-line bg-white p-6">
+                    <Reveal key={t.term} delay={(i % 2) * 60} className={`p-6 ${lightCard}`}>
                       <dt className="font-display text-lg font-bold text-ink">{t.term}</dt>
                       <dd className="mt-2 text-sm leading-relaxed text-muted">{t.definition}</dd>
                       {t.example && (
-                        <dd className="mt-4 rounded-xl bg-surface-muted px-4 py-3 text-sm leading-relaxed text-ink">
+                        <dd className="mt-4 rounded-2xl bg-brand-700/[0.06] px-4 py-3 text-sm leading-relaxed text-ink ring-1 ring-brand-300/40">
                           <span className="font-semibold text-brand-700">Example: </span>
                           {t.example}
                         </dd>

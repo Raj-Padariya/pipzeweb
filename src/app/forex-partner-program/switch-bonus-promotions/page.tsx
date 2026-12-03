@@ -8,6 +8,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhySwitchBand } from "@/components/partner/PartnerSections";
+import { IconTile, Line, ScenePanel, darkCard, goldBadge, icons, lightCard, type IconName } from "@/components/academy/AcademyArt";
+import { IconCard } from "@/components/ui/IconCard";
+import { Ribbons } from "@/components/home5/Platforms";
+import { PipzeMark } from "@/components/ui/PipzeMark";
 import { links } from "@/content/site";
 import { partnerBenefits, partnerLive, switchBonus } from "@/content/partner";
 
@@ -16,18 +20,44 @@ export const metadata: Metadata = {
   description: switchBonus.headline,
 };
 
+// Matches switchBonus.requirements order: registration, deposit, trading activity, period.
+const requirementIcons: IconName[] = ["userPlus", "wallet", "signals", "calendar"];
+const stepIcons: IconName[] = ["userPlus", "document", "link", "coins"];
+
+/** Hero aside: old broker → Pipze switch, with the bonus ticket and promotion period. */
 function SwitchBonusCard() {
   return (
-    <div className="rounded-[28px] border border-line bg-white p-7 shadow-xl shadow-black/20">
-      <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Switch Bonus</p>
-      <p className="mt-3 font-display text-5xl font-bold text-ink">$60,000</p>
-      <p className="mt-1 text-sm text-muted">maximum cash bonus</p>
-      <div className="mt-6 rounded-2xl bg-surface-muted p-4">
-        <p className="text-xs text-muted">Promotion period</p>
-        <p className="mt-1 text-sm font-semibold text-ink">{switchBonus.period}</p>
+    <ScenePanel id="switch-bonus" decorative={false}>
+      <div aria-hidden className="flex items-center justify-between gap-3">
+        <span className="grid size-14 place-items-center rounded-2xl bg-white/10 text-white/60 ring-1 ring-white/15">
+          <Line name="building" className="size-7" />
+        </span>
+        <span className="flex flex-1 items-center gap-1.5">
+          <span className="h-px flex-1 border-t border-dashed border-white/30" />
+          <span className={`size-10 ${goldBadge}`}>
+            <Line name="swap" className="size-5" />
+          </span>
+          <span className="h-px flex-1 border-t border-dashed border-gold-400/60" />
+        </span>
+        <span className="grid size-14 place-items-center rounded-2xl bg-gold-400 text-brand-950 shadow-[0_12px_24px_-10px_rgb(253_206_42/0.9)]">
+          <PipzeMark className="size-9" />
+        </span>
       </div>
-      <p className="mt-4 text-xs text-muted">*Terms and conditions apply</p>
-    </div>
+      <div className="relative mt-6 overflow-hidden rounded-[1.4rem] bg-white p-6 text-brand-950 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.8)]">
+        <PipzeMark className="pointer-events-none absolute -right-6 -bottom-8 size-32 text-brand-950/[0.05]" />
+        <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Switch Bonus</p>
+        <p className="mt-3 font-display text-5xl font-bold">$60,000</p>
+        <p className="mt-1 text-sm text-brand-900/70">maximum cash bonus</p>
+        <div className="mt-5 flex items-center gap-3 rounded-2xl bg-gold-400 p-4">
+          <Line name="calendar" className="size-5 shrink-0" />
+          <div>
+            <p className="text-xs text-brand-950/70">Promotion period</p>
+            <p className="mt-0.5 text-sm font-semibold">{switchBonus.period}</p>
+          </div>
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-white/60">*Terms and conditions apply</p>
+    </ScenePanel>
   );
 }
 
@@ -70,14 +100,32 @@ export default function SwitchBonusPage() {
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
             {switchBonus.rewards.map((reward, i) => (
-              <Reveal key={reward.title} delay={i * 90} className="flex flex-col rounded-[28px] border border-line bg-white p-8">
-                <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">{reward.label}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold text-ink">{reward.title}</h3>
-                <p className="mt-2 text-sm text-muted">{reward.text}</p>
+              <Reveal
+                key={reward.title}
+                delay={i * 90}
+                className={`group relative isolate flex flex-col overflow-hidden p-8 ${
+                  i === 0 ? "rounded-[1.75rem] bg-gold-400 text-brand-950 shadow-[0_30px_50px_-30px_rgb(201_143_0/0.8)] transition duration-300 hover:-translate-y-1" : lightCard
+                }`}
+              >
+                <PipzeMark className={`pointer-events-none absolute -right-8 -bottom-10 -z-10 size-44 transition duration-500 group-hover:rotate-6 ${i === 0 ? "text-brand-950/[0.07]" : "text-brand-500/[0.07]"}`} />
+                <div className="flex items-center justify-between gap-3">
+                  <p className={`rounded-full px-3 py-1 text-xs font-bold tracking-[0.16em] uppercase ${i === 0 ? "bg-brand-950 text-gold-400" : "bg-brand-700/10 text-brand-700"}`}>{reward.label}</p>
+                  {i === 0 ? (
+                    <span className="grid size-14 place-items-center rounded-2xl bg-brand-950 text-gold-400">
+                      <Line name="percent" className="size-7" />
+                    </span>
+                  ) : (
+                    <IconTile name="coins" />
+                  )}
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-bold">{reward.title}</h3>
+                <p className={`mt-2 text-sm ${i === 0 ? "text-brand-950/75" : "text-muted"}`}>{reward.text}</p>
                 <ul className="mt-6 space-y-3">
                   {reward.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink">
-                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold-400" />
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed">
+                      <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${i === 0 ? "bg-brand-950 text-gold-400" : "bg-gold-400 text-brand-950"}`}>
+                        <Line name="check" strokeWidth={3} className="size-3" />
+                      </span>
                       {point}
                     </li>
                   ))}
@@ -100,14 +148,15 @@ export default function SwitchBonusPage() {
             }
             text={switchBonus.qualifiedClient}
           />
-          <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {switchBonus.requirements.map((req, i) => (
-              <Reveal key={req.title} delay={i * 70} className="rounded-[24px] border border-line bg-white p-6">
-                <dt className="font-display text-lg font-bold text-ink">{req.title}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-muted">{req.text}</dd>
-              </Reveal>
+              <li key={req.title}>
+                <Reveal delay={i * 70} className="h-full">
+                  <IconCard icon={icons[requirementIcons[i]]} title={req.title} text={req.text} />
+                </Reveal>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Section>
 
         <Section tone="dark" glow="top">
@@ -123,10 +172,14 @@ export default function SwitchBonusPage() {
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {switchBonus.steps.map((step, i) => (
               <li key={step.title}>
-                <Reveal delay={i * 70} className="band-card h-full rounded-[24px] p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-white font-display text-base font-bold text-brand-700">{i + 1}</span>
-                  <h3 className="mt-5 font-display text-xl font-bold text-ink">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+                <Reveal delay={i * 70} className={`group h-full p-6 ${darkCard}`}>
+                  <Ribbons id={`switch-step-${i}`} tone="dark" className="inset-0 h-full w-full" />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={`size-10 text-base ${goldBadge}`}>{i + 1}</span>
+                    <IconTile name={stepIcons[i]} size="sm" tone="dark" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{step.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -154,7 +207,10 @@ export default function SwitchBonusPage() {
           />
           <ul className="mt-12 flex flex-wrap gap-3">
             {partnerBenefits.map((benefit) => (
-              <li key={benefit} className="rounded-full border border-line bg-white px-5 py-3 text-sm font-semibold text-ink">
+              <li key={benefit} className="inline-flex items-center gap-2.5 rounded-full bg-white py-2 pr-5 pl-2 text-sm font-semibold text-ink shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] ring-1 ring-brand-300/40">
+                <span aria-hidden className={`size-7 ${goldBadge}`}>
+                  <Line name="check" strokeWidth={3} className="size-3.5" />
+                </span>
                 {benefit}
               </li>
             ))}

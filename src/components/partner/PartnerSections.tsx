@@ -2,24 +2,42 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { Ribbons } from "@/components/home5/Platforms";
+import { IconTile, Line, ScenePanel, darkCard, goldBadge, type IconName } from "@/components/academy/AcademyArt";
 import { PartnerIncomeCalculator } from "@/components/partner/PartnerIncomeCalculator";
 import { links } from "@/content/site";
 import { partnerFastestGrowing, partnerJourney, partnerStats, whySwitch } from "@/content/partner";
 
-/** Light hero aside: the four-step partner journey from the live hero. */
+const journeyIcons: IconName[] = ["userPlus", "document", "link", "coins"];
+const statIcons: IconName[] = ["users", "dollar", "signals", "globe"];
+
+/** Hero aside: a commission ticket over the four-step partner journey from the live hero. */
 export function PartnerJourneyCard() {
   return (
-    <div className="rounded-[28px] border border-line bg-white p-7 shadow-xl shadow-black/20">
-      <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">How it works</p>
-      <ol className="mt-5 space-y-3">
+    <ScenePanel id="partner-journey" decorative={false}>
+      <div aria-hidden className="relative flex items-center gap-4 rounded-[1.4rem] bg-gold-400 p-5 text-brand-950 shadow-[0_24px_40px_-20px_rgb(201_143_0/0.8)]">
+        <span className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-brand-900" />
+        <span className="absolute top-1/2 -right-3 size-6 -translate-y-1/2 rounded-full bg-brand-900" />
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-950 text-gold-400">
+          <Line name="percent" />
+        </span>
+        <div className="flex-1 border-l border-dashed border-brand-950/30 pl-4">
+          <p className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-70">Commission</p>
+          <p className="font-display text-3xl leading-none font-bold">46%</p>
+        </div>
+        <Line name="signals" className="size-8" />
+      </div>
+      <p className="mt-6 text-xs font-bold tracking-[0.16em] text-gold-400 uppercase">How it works</p>
+      <ol className="mt-4 space-y-2.5">
         {partnerJourney.map((step, i) => (
-          <li key={step} className="flex items-center gap-4 rounded-2xl bg-surface-muted p-4">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-700 font-display text-sm font-bold text-white">{i + 1}</span>
-            <span className="text-sm font-semibold text-ink">{step}</span>
+          <li key={step} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+            <span className={`size-9 text-sm ${goldBadge}`}>{i + 1}</span>
+            <span className="flex-1 text-sm font-semibold text-white">{step}</span>
+            <IconTile name={journeyIcons[i]} size="sm" tone="dark" />
           </li>
         ))}
       </ol>
-    </div>
+    </ScenePanel>
   );
 }
 
@@ -44,10 +62,18 @@ export function PartnerStatsBand() {
         </div>
         <dl className="grid grid-cols-2 gap-4">
           {partnerStats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 70} className="band-card rounded-[24px] p-6">
-              <dt className="text-xs text-muted">{stat.prefix || " "}</dt>
-              <dd className="mt-1 font-display text-2xl font-bold text-accent sm:text-3xl">{stat.value}</dd>
-              <dd className="mt-2 text-sm text-muted">{stat.label}</dd>
+            <Reveal key={stat.label} delay={i * 70} className={`group p-6 ${i === 0 ? "rounded-[1.75rem] bg-gold-400 text-brand-950 transition duration-300 hover:-translate-y-1" : darkCard}`}>
+              {i > 0 && <Ribbons id={`partner-stat-${i}`} tone="dark" className="inset-0 h-full w-full" />}
+              {i === 0 ? (
+                <span className="grid size-10 place-items-center rounded-xl bg-brand-950 text-gold-400">
+                  <Line name={statIcons[i]} className="size-5" />
+                </span>
+              ) : (
+                <IconTile name={statIcons[i]} size="sm" tone="dark" />
+              )}
+              <dt className={`mt-5 text-xs ${i === 0 ? "text-brand-950/70" : "text-white/60"}`}>{stat.prefix || " "}</dt>
+              <dd className={`mt-1 font-display text-2xl font-bold sm:text-3xl ${i === 0 ? "text-brand-950" : "text-gold-400"}`}>{stat.value}</dd>
+              <dd className={`mt-2 text-sm ${i === 0 ? "text-brand-950/70" : "text-white/70"}`}>{stat.label}</dd>
             </Reveal>
           ))}
         </dl>
@@ -92,13 +118,11 @@ export function WhySwitchBand() {
         />
         <div className="grid grid-cols-2 gap-3">
           {whySwitch.points.map((point, i) => (
-            <Reveal key={point} delay={i * 60} className="band-card flex items-center gap-3 rounded-[20px] p-5">
-              <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-brand-700">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="size-4">
-                  <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            <Reveal key={point} delay={i * 60} className={`flex items-center gap-3 p-5 ${darkCard}`}>
+              <span aria-hidden className={`size-8 ${goldBadge}`}>
+                <Line name="check" strokeWidth={3} className="size-4" />
               </span>
-              <span className="text-sm font-semibold text-ink">{point}</span>
+              <span className="text-sm font-semibold text-white">{point}</span>
             </Reveal>
           ))}
         </div>

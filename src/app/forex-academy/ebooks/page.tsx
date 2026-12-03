@@ -7,7 +7,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { AcademyIcon } from "@/components/academy/AcademyIcon";
+import { EbookShelfScene, IconTile, Line, lightCard } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
+import { PipzeMark } from "@/components/ui/PipzeMark";
 import { links } from "@/content/site";
 import { academyLive, ebooks } from "@/content/academy";
 
@@ -40,6 +42,7 @@ export default function EbooksPage() {
               </ButtonLink>
             </>
           }
+          aside={<EbookShelfScene />}
         />
 
         <Section tone="light" id="ebooks" className="scroll-mt-20">
@@ -54,15 +57,11 @@ export default function EbooksPage() {
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {ebooks.map((book, i) => (
-              <Reveal key={book.title} delay={i * 90} className="flex flex-col overflow-hidden rounded-[28px] border border-line bg-white">
-                <div className="relative isolate flex items-end gap-4 overflow-hidden bg-brand-950 p-6 text-white">
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 -z-10 bg-[radial-gradient(18rem_12rem_at_20%_0%,rgb(95_37_158/0.7),transparent_70%),radial-gradient(14rem_10rem_at_100%_100%,rgb(253_206_42/0.18),transparent_70%)]"
-                  />
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-brand-700">
-                    <AcademyIcon name="ebooks" />
-                  </span>
+              <Reveal key={book.title} delay={i * 90} className={`group flex flex-col overflow-hidden ${lightCard}`}>
+                <div className="relative isolate flex items-end gap-4 overflow-hidden bg-[linear-gradient(150deg,#4a1d80_0%,#3d1766_55%,#2a0f50_100%)] p-6 text-white">
+                  <Ribbons id={`ebook-${i}`} tone="dark" className="inset-0 h-full w-full" />
+                  <PipzeMark className="pointer-events-none absolute -top-6 -right-6 -z-10 size-32 text-white/[0.06] transition duration-500 group-hover:rotate-6" />
+                  <IconTile name="ebooks" tone="dark" size="sm" />
                   <div>
                     <p className="text-[11px] font-bold tracking-[0.16em] text-gold-400 uppercase">eBook {i + 1}</p>
                     <h3 className="mt-1 font-display text-xl leading-snug font-bold">{book.title}</h3>
@@ -73,10 +72,8 @@ export default function EbooksPage() {
                   <ul className="mt-4 flex-1 space-y-4">
                     {book.points.map((point) => (
                       <li key={point.title} className="flex gap-3">
-                        <span aria-hidden className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-brand-700 text-white">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="size-3">
-                            <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
+                        <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                          <Line name="check" strokeWidth={3} className="size-3" />
                         </span>
                         <div>
                           <p className="text-sm font-semibold text-ink">{point.title}</p>

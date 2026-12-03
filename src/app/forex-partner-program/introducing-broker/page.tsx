@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { PartnerIncomeSection, PartnerJourneyCard, PartnerStatsBand } from "@/components/partner/PartnerSections";
+import { IconTile, Line, ScenePanel, lightCard, type IconName } from "@/components/academy/AcademyArt";
 import { links } from "@/content/site";
 import { ibHowTo, ibPerks, ibPortal, ibProspectus, partnerIntro, partnerLive } from "@/content/partner";
 
@@ -16,32 +17,46 @@ export const metadata: Metadata = {
   description: partnerIntro.commission,
 };
 
+// Matches ibPerks order: rebates, promo material, account managers, daily payment, portal, customer service.
+const perkIcons: IconName[] = ["coins", "globe", "users", "calendar", "shield", "headset"];
+
 // Code-drawn IB portal preview: referral rows and a rebate bar chart, no screenshot assets.
 function IbPortalArt() {
   const bars = [38, 52, 46, 64, 58, 76, 88];
   return (
-    <div aria-hidden className="rounded-[28px] border border-line bg-white p-6 shadow-xl shadow-brand-950/10">
-      <div className="flex items-center justify-between">
-        <span className="font-display text-sm font-bold text-ink">IB Portal</span>
-        <span className="rounded-full bg-gold-300 px-3 py-1 text-[11px] font-bold text-brand-950">Rebates</span>
+    <ScenePanel id="ib-portal">
+      <div className="rounded-[1.4rem] bg-white p-5 text-brand-950 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.8)]">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-3 font-display text-sm font-bold">
+            <IconTile name="dashboard" size="sm" />
+            IB Portal
+          </span>
+          <span className="rounded-full bg-gold-400 px-3 py-1 text-[11px] font-bold">Rebates</span>
+        </div>
+        <div className="mt-6 flex h-32 items-end gap-2">
+          {bars.map((height, i) => (
+            <span
+              key={i}
+              className={`flex-1 rounded-t-lg ${i === bars.length - 1 ? "bg-gold-400" : "bg-gradient-to-t from-brand-700 to-brand-500"}`}
+              style={{ height: `${height}%` }}
+            />
+          ))}
+        </div>
       </div>
-      <div className="mt-6 flex h-32 items-end gap-2">
-        {bars.map((height, i) => (
-          <span key={i} className="flex-1 rounded-t-lg bg-gradient-to-t from-brand-700 to-brand-500" style={{ height: `${height}%` }} />
-        ))}
-      </div>
-      <div className="mt-6 space-y-2">
+      <div className="mt-4 space-y-2">
         {["Referral · Active", "Referral · KYC done", "Referral · Funded"].map((row, i) => (
-          <div key={row} className="flex items-center justify-between rounded-xl bg-surface-muted px-4 py-3">
+          <div key={row} className="flex items-center justify-between rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/10">
             <span className="flex items-center gap-3">
-              <span className="size-7 rounded-full bg-brand-700/15" />
-              <span className="h-2 w-24 rounded-full bg-ink/15" />
+              <span className="grid size-8 place-items-center rounded-full bg-brand-400/30 text-white">
+                <Line name="users" className="size-4" />
+              </span>
+              <span className="h-2 w-24 rounded-full bg-white/20" />
             </span>
-            <span className={`h-2 rounded-full ${i === 0 ? "w-10 bg-gold-400" : "w-8 bg-brand-700/30"}`} />
+            <span className={`h-2 rounded-full ${i === 0 ? "w-10 bg-gold-400" : "w-8 bg-white/25"}`} />
           </div>
         ))}
       </div>
-    </div>
+    </ScenePanel>
   );
 }
 
@@ -89,9 +104,12 @@ export default function IntroducingBrokerPage() {
           />
           <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ibPerks.map((perk, i) => (
-              <Reveal key={perk.label} delay={(i % 3) * 70} className="rounded-[24px] border border-line bg-white p-6">
-                <dt className="font-display text-2xl font-bold text-brand-700">{perk.value}</dt>
-                <dd className="mt-1.5 text-sm font-semibold text-ink">{perk.label}</dd>
+              <Reveal key={perk.label} delay={(i % 3) * 70} className={`group flex items-center gap-5 p-6 ${lightCard}`}>
+                <IconTile name={perkIcons[i]} />
+                <div>
+                  <dt className="font-display text-2xl font-bold text-brand-700">{perk.value}</dt>
+                  <dd className="mt-1 text-sm font-semibold text-muted">{perk.label}</dd>
+                </div>
               </Reveal>
             ))}
           </dl>
@@ -113,7 +131,7 @@ export default function IntroducingBrokerPage() {
               }
               text={ibPortal.text}
             />
-            <Reveal variant="right" className="theme-light">
+            <Reveal variant="right">
               <IbPortalArt />
             </Reveal>
           </div>
@@ -121,15 +139,17 @@ export default function IntroducingBrokerPage() {
 
         <Section tone="light">
           <div className="grid gap-5 lg:grid-cols-2">
-            <Reveal className="flex flex-col rounded-[28px] border border-line bg-white p-8">
-              <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Introducing Broker Prospectus</p>
+            <Reveal className={`group flex flex-col p-8 ${lightCard}`}>
+              <IconTile name="document" />
+              <p className="mt-6 text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Introducing Broker Prospectus</p>
               <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{ibProspectus}</p>
               <ButtonLink href={partnerLive.ibProspectus} size="lg" className="mt-8 self-start">
                 Download
               </ButtonLink>
             </Reveal>
-            <Reveal delay={90} className="flex flex-col rounded-[28px] border border-line bg-white p-8">
-              <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">How to Become an Introducing Broker</p>
+            <Reveal delay={90} className={`group flex flex-col p-8 ${lightCard}`}>
+              <IconTile name="userPlus" />
+              <p className="mt-6 text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">How to Become an Introducing Broker</p>
               <p className="mt-4 flex-1 text-base leading-relaxed text-muted">{ibHowTo}</p>
               <ButtonLink href={links.register} variant="outline" size="lg" className="mt-8 self-start">
                 Become an IB

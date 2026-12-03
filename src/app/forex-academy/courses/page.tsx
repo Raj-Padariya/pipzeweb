@@ -7,7 +7,8 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { AcademyIcon } from "@/components/academy/AcademyIcon";
+import { CourseStackScene, IconTile, Line, darkCard } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
 import { links } from "@/content/site";
 import { courses } from "@/content/academy";
 
@@ -40,6 +41,7 @@ export default function CoursesPage() {
               </ButtonLink>
             </>
           }
+          aside={<CourseStackScene />}
         />
 
         <Section tone="dark" glow="top" id="courses" className="scroll-mt-20">
@@ -54,23 +56,28 @@ export default function CoursesPage() {
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {courses.map((course, i) => (
-              <Reveal key={course.title} delay={i * 90} className="band-card group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1">
+              <Reveal key={course.title} delay={i * 90} className={`group flex flex-col p-7 ${darkCard}`}>
+                <Ribbons id={`course-${i}`} tone="dark" className="inset-0 h-full w-full" />
                 <div className="flex items-center justify-between gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
-                    <AcademyIcon name="courses" className="size-7" />
-                  </span>
-                  <span className="text-xs font-bold tracking-[0.16em] text-accent uppercase">{course.market}</span>
+                  <IconTile name="courses" tone="dark" />
+                  <span className="rounded-full bg-gold-400/15 px-3 py-1 text-xs font-bold tracking-[0.16em] text-gold-400 uppercase ring-1 ring-gold-400/30">{course.market}</span>
                 </div>
-                <h3 className="mt-6 font-display text-2xl font-bold text-ink">{course.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{course.text}</p>
-                <dl className="mt-6 flex gap-6 border-t border-line pt-5 text-sm">
-                  <div>
-                    <dt className="text-xs text-muted">Level</dt>
-                    <dd className="mt-0.5 font-semibold text-ink">{course.level}</dd>
+                <h3 className="mt-6 font-display text-2xl font-bold text-white">{course.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{course.text}</p>
+                <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
+                  <div className="flex items-center gap-3 rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+                    <Line name="target" className="size-5 text-gold-400" />
+                    <div>
+                      <dt className="text-xs text-white/60">Level</dt>
+                      <dd className="mt-0.5 font-semibold text-white">{course.level}</dd>
+                    </div>
                   </div>
-                  <div>
-                    <dt className="text-xs text-muted">Duration</dt>
-                    <dd className="mt-0.5 font-semibold text-ink">{course.duration}</dd>
+                  <div className="flex items-center gap-3 rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+                    <Line name="clock" className="size-5 text-gold-400" />
+                    <div>
+                      <dt className="text-xs text-white/60">Duration</dt>
+                      <dd className="mt-0.5 font-semibold text-white">{course.duration}</dd>
+                    </div>
                   </div>
                 </dl>
                 <ButtonLink href={links.register} size="lg" className="mt-6 self-start">
