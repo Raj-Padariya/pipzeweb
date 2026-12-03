@@ -1,17 +1,38 @@
+"use client";
+
+import { useMarketData } from "@/components/market/MarketDataProvider";
+
 const STILL = "motion-reduce:[animation:none]";
 
 const PRICES = [
-  { symbol: "EURAUD", name: "Euro vs Aus Dollar", bid: "1.6308", ask: "1.6310" },
-  { symbol: "EURCAD", name: "Euro vs Can Dollar", bid: "1.6167", ask: "1.6169" },
-  { symbol: "EURCHF", name: "Euro vs Swiss Franc", bid: "0.9364", ask: "0.9365" },
-  { symbol: "EURGBP", name: "Euro vs Pound", bid: "0.8552", ask: "0.8554" },
-  { symbol: "EURHKD", name: "Euro vs HK Dollar", bid: "9.0912", ask: "9.0930" },
-  { symbol: "GBPUSD", name: "Pound vs US Dollar", bid: "1.3411", ask: "1.3413" },
+  { symbol: "EURAUD", name: "Euro vs Aus Dollar" },
+  { symbol: "EURCAD", name: "Euro vs Can Dollar" },
+  { symbol: "EURCHF", name: "Euro vs Swiss Franc" },
+  { symbol: "EURGBP", name: "Euro vs Pound" },
+  { symbol: "EURHKD", name: "Euro vs HK Dollar" },
+  { symbol: "GBPUSD", name: "Pound vs US Dollar" },
 ];
 
 const NAV = ["Prices", "Charts", "Trade", "History"];
 
+// Terminal-style quote: the last two digits (the pips) are drawn large.
+function Price({ value, digits, tick }: { value?: number; digits?: number; tick?: number }) {
+  if (value === undefined || digits === undefined) {
+    return <span className="mt-1 block h-7 w-24 animate-pulse rounded bg-white/30" />;
+  }
+  const text = value.toFixed(digits);
+  return (
+    <p key={tick} className={`font-bold tabular-nums leading-none [animation:price-pop_.35s_ease-out] ${STILL}`}>
+      <span className="text-base">{text.slice(0, -2)}</span>
+      <span className="text-[1.9rem]">{text.slice(-2)}</span>
+    </p>
+  );
+}
+
 export function HeroPhone() {
+  const { quotes } = useMarketData();
+  const gold = quotes.find((q) => q.name === "XAUUSD");
+
   return (
     <div className="relative mx-auto h-[25rem] w-full sm:h-[42rem]">
       <div className="absolute top-0 left-1/2 h-[42rem] w-[36rem] -translate-x-1/2 origin-top max-sm:scale-[0.58]">
@@ -28,28 +49,29 @@ export function HeroPhone() {
             <p className="mt-4 text-2xl font-bold text-[#1c0b3a]">Prices</p>
 
             <ul className="mt-3 space-y-2.5">
-              {PRICES.map((row, i) => (
+              {PRICES.map((row) => {
+                const quote = quotes.find((q) => q.name === row.symbol);
+                const flash = quote?.direction === "up" ? "animate-flash-up" : quote?.direction === "down" ? "animate-flash-down" : "";
+                return (
                 <li key={row.symbol} className="flex items-center justify-between gap-2 rounded-2xl border border-[#e6ddf6] bg-[#f6f2fd] px-3.5 py-2.5">
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-[#1c0b3a]">{row.symbol}</p>
                     <p className="truncate text-[0.7rem] text-[#6b5c88]">{row.name}</p>
                   </div>
-                  <div className="flex shrink-0 gap-1.5 text-xs font-semibold">
-                    <span
-                      className={`rounded-md bg-rose-100 px-2 py-1 text-rose-600 [animation:flash-down_3.2s_ease-out_infinite] ${STILL}`}
-                      style={{ animationDelay: `${i * 0.55}s` }}
-                    >
-                      {row.bid}
-                    </span>
-                    <span
-                      className={`rounded-md bg-emerald-100 px-2 py-1 text-emerald-600 [animation:flash-up_3.2s_ease-out_infinite] ${STILL}`}
-                      style={{ animationDelay: `${i * 0.55 + 1.6}s` }}
-                    >
-                      {row.ask}
-                    </span>
-                  </div>
+                  {quote ? (
+                    <div key={quote.tick} className="flex shrink-0 gap-1.5 text-xs font-semibold tabular-nums">
+                      <span className={`rounded-md bg-rose-100 px-2 py-1 text-rose-600 ${flash}`}>{quote.bid.toFixed(quote.digits)}</span>
+                      <span className={`rounded-md bg-emerald-100 px-2 py-1 text-emerald-600 ${flash}`}>{quote.ask.toFixed(quote.digits)}</span>
+                    </div>
+                  ) : (
+                    <div className="flex shrink-0 gap-1.5">
+                      <span className="h-6 w-14 animate-pulse rounded-md bg-rose-100" />
+                      <span className="h-6 w-14 animate-pulse rounded-md bg-emerald-100" />
+                    </div>
+                  )}
                 </li>
-              ))}
+                );
+              })}
             </ul>
 
             <nav aria-hidden className="mt-4 flex justify-between border-t border-[#eee8f8] px-1 pt-3 text-xs font-medium text-[#8a7fa3]">
@@ -70,24 +92,35 @@ export function HeroPhone() {
         </div>
 
         {/* XAUUSD quote */}
-        <div className="absolute top-36 left-0 w-[17rem] overflow-hidden rounded-3xl border border-[#e6ddf6] bg-white p-5 shadow-[0_30px_50px_-20px_rgb(10_2_25/0.7)]">
-          <span aria-hidden className={`absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-card-sheen ${STILL}`} />
-          <div className="flex items-start justify-between">
-            <div>
-              <p className="text-lg font-bold text-[#1c0b3a]">XAUUSD</p>
+        <div className="absolute top-36 left-0 w-[18rem] rounded-3xl border border-[#e6ddf6] bg-white p-4 shadow-[0_30px_50px_-20px_rgb(10_2_25/0.7)]">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffe27a] to-[#e0a800] text-xs font-extrabold text-brand-950 shadow-inner ring-2 ring-amber-200">Au</span>
+            <div className="min-w-0 flex-1">
+              <p className="font-bold leading-tight text-[#1c0b3a]">XAUUSD</p>
               <p className="text-xs text-[#6b5c88]">Gold vs US Dollar</p>
             </div>
-            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">Spread 26</span>
+            <span
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-bold ${
+                gold?.direction === "down" ? "bg-rose-50 text-rose-600" : "bg-emerald-50 text-emerald-600"
+              }`}
+            >
+              <span aria-hidden>{gold?.direction === "down" ? "▼" : "▲"}</span>
+              LIVE
+            </span>
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="rounded-2xl bg-[#f1ecfb] px-3 py-2.5">
-              <p className="text-[0.65rem] font-semibold text-[#6b5c88]">SELL</p>
-              <p className="text-xl font-bold text-[#1c0b3a]">4640.76</p>
+
+          <div className="relative mt-4 grid grid-cols-2 gap-1.5">
+            <div className="rounded-l-2xl rounded-r-md bg-gradient-to-b from-rose-500 to-rose-600 px-3 pt-2 pb-2.5 text-white shadow-[0_10px_20px_-10px_rgb(225_29_72/0.8)]">
+              <p className="text-[0.65rem] font-bold tracking-widest text-white/80">SELL</p>
+              <Price value={gold?.bid} digits={gold?.digits} tick={gold?.tick} />
             </div>
-            <div className="rounded-2xl bg-gold-400 px-3 py-2.5">
-              <p className="text-[0.65rem] font-semibold text-brand-950/70">BUY</p>
-              <p className="text-xl font-bold text-brand-950">4641.02</p>
+            <div className="rounded-l-md rounded-r-2xl bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 pt-2 pb-2.5 text-right text-white shadow-[0_10px_20px_-10px_rgb(5_150_105/0.8)]">
+              <p className="text-[0.65rem] font-bold tracking-widest text-white/80">BUY</p>
+              <Price value={gold?.ask} digits={gold?.digits} tick={gold?.tick} />
             </div>
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#e6ddf6] bg-white px-2 py-0.5 text-[0.65rem] font-bold tabular-nums text-[#3b1d78] shadow">
+              {gold ? gold.spread : "–"}
+            </span>
           </div>
         </div>
 

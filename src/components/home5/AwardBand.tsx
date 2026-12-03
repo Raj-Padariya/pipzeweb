@@ -28,7 +28,7 @@ export function AwardBand() {
           label="Award-winning broker"
           title={
             <>
-              Awarded For <span className="font-serif font-normal italic">Fastest Withdrawals Processing</span> in forex trading market easy deposit, instant access!
+              Awarded For <span>Fastest Withdrawals Processing</span> in forex trading market easy deposit, instant access!
             </>
           }
           text="No delays, no confusion. Simple, straightforward, and quickest deposits & withdrawals. Fund your trading account with a click via wire transfer or credit card."
@@ -63,7 +63,7 @@ export function AwardBand() {
               <dt className="mt-2 text-sm leading-relaxed text-muted">{stat.label}</dt>
               <dd className="font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl lg:text-6xl">
                 {stat.value}
-                <span className="font-serif font-normal text-gold-400 italic">{stat.accent}</span>
+                <span className="text-gold-400">{stat.accent}</span>
               </dd>
             </div>
           );

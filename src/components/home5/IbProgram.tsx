@@ -132,7 +132,7 @@ export function IbProgram() {
                           }`}
                         >
                           {num}
-                          <span className={`ml-1 font-serif font-medium italic ${big ? "text-2xl" : "text-lg"} ${t.tone === "purple" ? "text-gold-400" : "text-brand-700"}`}>
+                          <span className={`ml-1 ${big ? "text-2xl" : "text-lg"} ${t.tone === "purple" ? "text-gold-400" : "text-brand-700"}`}>
                             {accent}
                           </span>
                         </dd>

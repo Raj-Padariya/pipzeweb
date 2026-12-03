@@ -50,7 +50,7 @@ export function WhyChoose() {
             <article className="group relative isolate flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.75rem] bg-gold-400 p-7 text-brand-950 shadow-[0_24px_60px_-28px_rgb(217_154_0/0.6)] sm:min-h-[26rem] sm:p-10">
               <LogoWatermark className="-right-16 -bottom-20 size-72 text-brand-950/[0.07] transition duration-700 group-hover:rotate-12 sm:size-96" />
               <p className="font-display text-[6rem] leading-none font-medium tracking-tighter sm:text-[8.5rem]">
-                0.0<span className="ml-1 font-serif text-5xl font-normal tracking-normal italic sm:text-6xl">pips</span>
+                0.0<span className="ml-1 text-5xl sm:text-6xl">pips</span>
               </p>
               <h3 className="mt-auto pt-10 font-display text-2xl font-semibold sm:text-[1.75rem]">{spreads.title}</h3>
               <p className="mt-2 max-w-sm text-base leading-relaxed text-brand-950/75">{spreads.text}</p>
@@ -71,7 +71,7 @@ export function WhyChoose() {
             <article className="group relative isolate flex h-full min-h-[14rem] flex-col justify-center overflow-hidden rounded-[1.75rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] p-7 text-white shadow-[0_24px_60px_-28px_rgb(61_23_102/0.55)] sm:p-9">
               <LogoWatermark className="-right-10 -bottom-16 size-56 text-white/[0.08] transition duration-700 group-hover:rotate-12 sm:size-64" />
               <p className="font-display text-[5rem] leading-none font-semibold tracking-tighter sm:text-[6.5rem]">
-                99.9<span className="ml-1 font-serif text-4xl font-normal tracking-normal italic sm:text-5xl">%</span>
+                99.9<span className="ml-1 text-4xl sm:text-5xl">%</span>
               </p>
               <h3 className="mt-5 font-display text-xl font-semibold sm:text-2xl">{satisfaction.title}</h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">{satisfaction.text}</p>
