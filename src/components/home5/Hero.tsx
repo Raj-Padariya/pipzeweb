@@ -27,11 +27,11 @@ export function Hero() {
           playsInline
           preload="auto"
           poster="/videos/hero-earth-poster.webp"
-          className="absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden"
+          className="absolute inset-x-0 top-40 bottom-0 -z-10 h-[calc(100%-10rem)] w-full object-contain object-right motion-reduce:hidden"
         >
           <source src="/videos/hero-earth.mp4" type="video/mp4" />
         </video>
-        <div aria-hidden className="absolute inset-0 -z-20 hidden bg-[url(/videos/hero-earth-poster.webp)] bg-cover bg-center motion-reduce:block" />
+        <div aria-hidden className="absolute inset-x-0 top-40 bottom-0 -z-20 hidden bg-[url(/videos/hero-earth-poster.webp)] bg-contain bg-right bg-no-repeat motion-reduce:block" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(0_0_0/0.55),transparent_55%)]" />
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
