@@ -1,0 +1,240 @@
+import type { LegalDoc } from "./types";
+
+// The live page is ~45k characters; only the text up to clause 7.15.2 could be captured (Schedules not included).
+export const ibAgreementHybrid: LegalDoc = {
+  slug: "introducing-broker-agreement-hybrid",
+  title: "Introducing Broker Agreement",
+  summary: "Hybrid Arrangement (CPA + Rebate model)",
+  lastUpdated: "December 03, 2026",
+  partial: true,
+  intro: [
+    {
+      terms: [
+        ["Principal", "Pipze Market Limited, Saint Lucia IBC (Company registration No: 2025-00182)"],
+        ["Counterparty", "The Introducing Broker (Hybrid Partner)"],
+        ["Status", "Confidential · For Partner Execution"],
+      ],
+    },
+  ],
+  sections: [
+    {
+      id: "introduction",
+      heading: "Introduction",
+      blocks: [
+        "A. Pipze carries on the business of providing online derivative trading services and trading-education services to clients globally.",
+        "B. Pipze and the Introducing Broker wish to enter into an Introducing Broker (IB) arrangement.",
+        "C. The Introducing Broker is engaged in the business of providing IB services to various entities and wishes to provide IB / affiliate services to Pipze on the terms set out in this Agreement.",
+        "D. The Introducing Broker wishes to supply information about Pipze to persons and to refer persons to Pipze for financial services in accordance with this Agreement.",
+        "E. Pipze agrees to allow the Introducing Broker to supply its information to persons in accordance with this Agreement.",
+        "Now the parties hereby agree as follows:",
+      ],
+    },
+    {
+      id: "interpretation",
+      heading: "1. Interpretation",
+      blocks: [
+        "1.1 In this Agreement, unless the context otherwise requires:",
+        {
+          terms: [
+            ["Account", "means a Client's trading account opened with Pipze in accordance with the procedure detailed at Schedule 2."],
+            [
+              "Account Currency",
+              "means the currency of the Introducing Broker's commission account, as recorded in Schedule 1. For example, if the account is denominated in USD, the Introducing Broker will be paid in USD by Pipze.",
+            ],
+            ["Agreement", "means this agreement and includes all schedules and annexures."],
+            [
+              "Associate",
+              "means an associate, friend or family member of the Introducing Broker and includes any person who shares the same personal information, IP address, physical or mailing address, telephone number, email address or passport details as the Introducing Broker.",
+            ],
+            [
+              "Authorisation",
+              "means (a) any consent, registration, filing, agreement, notice of non-objection, notarisation, certificate, licence, approval, permit, authority or exemption; or (b) in relation to anything which a governmental agency may prohibit or restrict within a specific period, the expiry of that period without intervention, action or notice of intended intervention or action.",
+            ],
+            ["Business Day", "means Monday to Friday excluding public or statutory holidays in Saint Lucia, deemed to commence at 9:00 am and terminate at 5:00 pm."],
+            ["Churning", "includes, but is not limited to, the practice of executing trades through a Client account in order to generate commissions or rebates."],
+            [
+              "Client",
+              "means a client of Pipze as a result of an introduction by the Introducing Broker, for whom Pipze has opened an Account in accordance with the terms of this Agreement.",
+            ],
+            [
+              "Client Agreement",
+              "means the written agreement between the Client and Pipze (which sets out the terms on which the Client is entitled to use its Account), in the form determined by Pipze and as amended from time to time.",
+            ],
+            ["Client Information", "means all information about the Client, including but not limited to their name, address, contact details, account details and trading history."],
+            ["Commencement Date", "means the date set out in Section A of Schedule 1."],
+            ["Commission", "means the commission payable by Pipze to the Introducing Broker as set out in Section B of Schedule 1."],
+            ["Confirmation", "means a confirmation sent by Pipze to a Client detailing the purchase or sale of financial products by the Client."],
+            ["Derivative Trading", "means the business of facilitating the purchase and sale of over-the-counter derivatives."],
+            ["IB Services", "means the services described in Schedule 2 and any ancillary services as authorised by Pipze."],
+            ["Introducing Broker arrangement", "means the IB services set out in Item A of Schedule 2."],
+            [
+              "Law",
+              "means all laws including rules of common law, principles of equity, statutes, regulations, proclamations, ordinances, by-laws, rules, regulatory principles and requirements, policy statements, practice notes, mandatory codes of conduct, writs, orders, injunctions, judgments, determinations and statutory licence conditions of any applicable jurisdiction.",
+            ],
+            [
+              "Licence",
+              "means any financial services licence, registration or authorisation required under the Law applicable to the Introducing Broker in the jurisdiction(s) in which it operates or solicits Clients.",
+            ],
+            [
+              "Loss",
+              "means, in relation to any person, a damage, loss, cost, expense or liability incurred by the person, or a claim, action, proceeding or demand made against the person, however arising and whether present or future, fixed or unascertained, actual or contingent (including loss of profit or any direct, indirect, consequential or special loss or damage, however caused).",
+            ],
+            [
+              "Marketing Materials",
+              "means any marketing or promotional materials, whether in electronic or hard-copy form, created by or at the direction of Pipze for the purpose of marketing Pipze's business and/or services, and incorporating Pipze's Trade Marks.",
+            ],
+            ["Money Manager Services", "means the IB Services so described in Schedule 2 and elsewhere in this Agreement."],
+            ["Product", "means the Margin FX Contracts, Derivatives or other financial products that Pipze offers Clients under the Client Agreement."],
+            [
+              "Trading Platform",
+              "means the Pipze Trading Platform that we operate to allow Clients to trade Products online, including our billing, support, retention and promotion services and activities.",
+            ],
+            ["Pipze's Trade Marks", "means any trade marks, logos or trading names owned by or licensed to Pipze, whether registered or not."],
+            ["Pipze's Website", "means the website address of Pipze or such website address as Pipze may specify from time to time."],
+          ],
+        },
+        "1.2 Rules for interpreting this document:",
+        "1.2.1 Headings are for convenience only and do not affect interpretation.",
+        "1.2.2 A reference to: (i) legislation is to that legislation as amended, re-enacted or replaced, including any subordinate legislation issued under it; (ii) a document or agreement, or a provision of it, is to that document, agreement or provision as amended, supplemented, replaced or novated; (iii) a party includes a permitted substitute or permitted assign of that party; (iv) a person includes any type of entity or body of persons, incorporated or not, and any executor, administrator or successor in law of the person; and (v) anything (including a right, obligation or concept) includes each part of it.",
+        "1.2.3 A singular word includes the plural, and vice versa.",
+        "1.2.4 A word suggesting one gender includes the other genders.",
+        "1.2.5 If a word is defined, another part of speech has a corresponding meaning.",
+        "1.2.6 If an example is given of anything, the example does not limit the scope of that thing.",
+      ],
+    },
+    {
+      id: "introduction-of-clients",
+      heading: "2. Introduction of Clients & Instructions",
+      blocks: [
+        "2.1 The Introducing Broker will use its best efforts to provide the IB Services to Pipze, and Pipze will pay the Introducing Broker for the IB Services in accordance with Clause 7.",
+        "2.2 Upon request from Pipze or its legal representatives or government regulators, the Introducing Broker must promptly give Pipze access to information to the extent required to satisfy a legal or regulatory requirement.",
+        "2.3 The Introducing Broker must ensure it has arrangements in place that enable it to disclose the Client Information referred to in this Agreement to Pipze in the circumstances contemplated by this Agreement.",
+        "2.4 If requested by Pipze, the Introducing Broker must inform any Clients of any matter Pipze reasonably considers necessary for compliance by either or both parties with any Laws.",
+        "2.5 The parties agree that the relationship between Pipze and the Introducing Broker is not exclusive, and both parties may enter into similar relationships with other persons.",
+      ],
+    },
+    {
+      id: "authority",
+      heading: "3. Authority",
+      blocks: [
+        "3.1 The Introducing Broker must at all times be authorised to provide the relevant financial services in relation to the financial products issued by Pipze, under its own Licence or as otherwise permitted by the Law of the jurisdiction(s) in which it operates.",
+        "3.2 This Agreement does not constitute Authorisation by Pipze for the Introducing Broker to provide financial services under any licence of Pipze.",
+        "3.3 Where the Introducing Broker is of the view that, in providing the IB Services, it does not require a Licence, it must confirm to Pipze in writing that it has received legal advice to that effect.",
+        "3.4 Where the Introducing Broker deals with persons who reside in any jurisdiction, the Introducing Broker will maintain all insurances, authorisations and registrations required by the Laws applicable to the jurisdictions in which the Clients reside.",
+        "3.5 The Introducing Broker must notify Pipze immediately if it ceases to hold any Licence, registration or other authorisation required by any applicable jurisdiction.",
+        '3.6 Pipze authorises the Introducing Broker to provide any person with information about the following ("Information"): (a) the financial and other services provided by Pipze or its representatives and employees; (b) any current marketing or promotional material, documents or information about Pipze that has been issued by Pipze and not withdrawn; and (c) how to contact Pipze.',
+      ],
+    },
+    {
+      id: "obligations",
+      heading: "4. Obligations of the Introducing Broker",
+      blocks: [
+        "4.1 The Introducing Broker must:",
+        {
+          list: [
+            "4.1.1 use its best endeavours to attract potential clients for Pipze;",
+            "4.1.2 use the Marketing Materials provided by Pipze only for the purpose of providing the IB Services, and only in accordance with Pipze's instructions;",
+            "4.1.3 inform Pipze about any information it becomes aware of that may result in adverse consequences for Pipze;",
+            "4.1.4 act in accordance with good business practice;",
+            "4.1.5 carry out any IB Services for Clients honestly, professionally, with due care and skill and in accordance with this Agreement;",
+            "4.1.6 comply with all Laws and reasonable directions and policies that Pipze provides from time to time in respect of this Agreement;",
+            "4.1.7 inform any person it introduces to Pipze: (a) that the Derivative Trading services are offered by or through Pipze and not the Introducing Broker; (b) that the Introducing Broker is not a representative or agent of Pipze; and (c) of any matter Pipze reasonably considers necessary for regulatory compliance;",
+            "4.1.8 inform each Client, when required by law, of the Introducing Broker's fee arrangements with Pipze;",
+            "4.1.9 subject to applicable privacy and data-protection laws, maintain proper business records regarding every referral and provision of IB Services, including a permanent record of: (a) each Client's name, contact details, principal occupation/business and financial condition; (b) each Account and each person holding a Power of Attorney over any Account; and (c) the name of the person who solicited and is responsible for each Client;",
+            "4.1.10 subject to applicable laws, notify its representatives and Clients that Pipze may record telephone conversations;",
+            "4.1.11 co-operate promptly at all times with Pipze's reasonable requests to enable Pipze to: (a) prepare any documents, including disclosure documents, to be provided to Clients; and (b) offer Pipze's Products to Clients;",
+            "4.1.12 promptly notify Pipze in writing of any Client complaints and disputes and provide all written communications and documents that relate to those matters.",
+          ],
+        },
+        "4.2 The Introducing Broker must not at any time:",
+        {
+          list: [
+            "4.2.1 represent that the Introducing Broker or Pipze will guarantee a Client's Loss, or limit the Loss of any Client;",
+            "4.2.2 represent itself as a representative of, or a person authorised by, Pipze, or use the name of Pipze or any related body corporate in its advertising activities without Pipze's prior written consent;",
+            "4.2.3 misrepresent Pipze or the Products or Derivative Trading services offered by Pipze;",
+            "4.2.4 engage in misleading or deceptive conduct or use advertising that is misleading or deceptive;",
+            "4.2.5 prepare letters, publish material or place advertisements that refer to Pipze without Pipze's prior written consent;",
+            "4.2.6 use the Marketing Materials or Pipze's Trade Marks on any third-party website or in any way contrary to Pipze's direction, or for any purpose not related to the Introducing Broker's obligations under this Agreement;",
+            "4.2.7 use the Marketing Materials or Pipze's Trade Marks in any email marketing or promotional activity without Pipze's prior written consent;",
+            "4.2.8 amend or change all or any part of the Marketing Materials without Pipze's prior written consent;",
+            "4.2.9 use unprincipled or inappropriate advertising to solicit clients, including approaching unsophisticated clients, spam, or advertising on websites Pipze considers inappropriate (including pornographic or adult-entertainment websites);",
+            "4.2.10 do anything which might injure the reputation of, or bring discredit to, Pipze;",
+            '4.2.11 use the name "Pipze" or any derivation in a way that might compete with Pipze\'s search engine optimisation without prior written consent, including using "Pipze" in the title tag of the Introducing Broker\'s website;',
+            '4.2.12 register the name "Pipze" for any purpose without prior written consent, including as a domain name or account name;',
+            "4.2.13 hold out that the Introducing Broker is authorised to supply financial services on behalf of Pipze;",
+            "4.2.14 engage in any illegal, improper, misleading or deceptive conduct that may cause loss or damage to Pipze or harm its reputation. In particular, the Introducing Broker must not: (a) engage in any illegal activity, such as displaying illegal content on its website or in subscription emails; (b) actively target (i) any person under the age of 18, regardless of the age of majority where the introducing activity occurs, or (ii) any resident of the United States or any other country where Pipze is restricted from registering Clients;",
+            "4.2.15 log in to Client accounts or conduct trading activities on their behalf;",
+            "4.2.16 operate a website that contains or promotes misleading, defamatory or illegal content, or link to such a website. Misleading content includes making promises in relation to returns, or displaying Pipze's disclaimer, licence or authorisation number without express permission;",
+            "4.2.17 send unsolicited commercial electronic messages (spam);",
+            "4.2.18 place links to Pipze's Website(s) in commercial electronic messages, display-advertising networks, counters, guest books, forums, blogs, chat rooms or similar internet resources;",
+            '4.2.19 enable bad-faith transactions, including via any device, program, robot, IP address, redirect or "bogus" traffic;',
+            "4.2.20 establish any promotion that provides rewards, points or compensation to a Client for registering an Account, including any rebate deal, without Pipze's prior approval; or",
+            "4.2.21 take any action that would dilute or tarnish the value of the Pipze Trade Marks. This clause 4.2.21 survives expiry or termination of this Agreement.",
+          ],
+        },
+        "4.3 The Introducing Broker must not at any time:",
+        {
+          list: [
+            "4.3.1 accept any money, securities or other property (or extend credit) to margin, guarantee or secure any transaction for Products Pipze offers; or",
+            "4.3.2 give instructions to transfer funds out of a Client's Account, and Pipze will not be obliged to comply with any such instructions, unless authorised in writing by the Client.",
+          ],
+        },
+        "4.4 The Introducing Broker must transmit any funds received from Clients that are due and payable to Pipze on the same day the funds are received.",
+      ],
+    },
+    {
+      id: "relationship",
+      heading: "5. Relationship",
+      blocks: [
+        "5.1 Nothing in this Agreement creates a relationship of employer/employee, principal/agent, joint venture or partnership between the parties, and each party is solely responsible for its own action or inaction.",
+        "5.2 The Introducing Broker is the agent of the person it refers to Pipze and, in that capacity, is not the agent of Pipze.",
+        "5.3 In performing the IB Services, the Introducing Broker is an independent contractor and is liable for any taxes, insurance contributions or other assessments incurred by it in the course of business and in relation to this Agreement.",
+        "5.4 Any existing agreements of a similar nature between the Introducing Broker and Pipze are cancelled, except in respect of any pre-existing debts or benefits accrued under them.",
+      ],
+    },
+    {
+      id: "accounts",
+      heading: "6. Accounts",
+      blocks: [
+        "6.1 When introducing a Client to Pipze, the Introducing Broker will request the Client to apply for an Account.",
+        "6.2 Pipze will, at its sole discretion, decide whether or not to accept an application to open an Account.",
+        "6.3 Any errors or discrepancies in an Account that the Introducing Broker is aware of must be immediately called to Pipze's attention and, in all events, within 24 hours of the error or discrepancy occurring.",
+      ],
+    },
+    {
+      id: "remuneration",
+      heading: "7. Remuneration",
+      blocks: [
+        "7.1 Pipze will, throughout the term of this Agreement, pay the Commission in accordance with Schedule 1, to the extent such payments would not cause either party to breach any Laws. The compensation schedule may be changed by Pipze at its discretion after providing the Introducing Broker with at least one (1) day's written notice.",
+        "7.2 The Introducing Broker will only be entitled to payments under Clause 7.1 while the Client engages Pipze to provide financial services to the Client.",
+        "7.3 The Introducing Broker acknowledges that, under no circumstances, will Pipze be liable to a third party for the payment of any commission or fee, and the Introducing Broker indemnifies Pipze for all costs, liability, loss, damage or expense that Pipze incurs as a result of any claim or proceeding made, threatened or commenced against Pipze by any third party.",
+        "7.4 The Commission will only be paid:",
+        { list: ["7.4.1 on completed or closed-out trades; and", "7.4.2 on the trades that Pipze, at its sole discretion, decides to make."] },
+        "7.5 The Commission will not be paid for Accounts opened or traded by an Associate of the Introducing Broker.",
+        "7.6 Pipze will pay the Commission at the end of each calendar month for the month in which the Introducing Broker has qualified for payment.",
+        "7.7 The Commission will be paid in the Introducing Broker's Account Currency to the credit of the bank account set out in Schedule 1.",
+        "7.8 At the end of each calendar month, Pipze will provide written confirmation of the amounts paid. A statement will also be available within the Pipze partner portal and Pipze can provide a copy at any time upon request.",
+        "7.9 The Introducing Broker acknowledges that the Commission received fully compensates it for its obligations under this Agreement.",
+        "7.10 The Introducing Broker is responsible for payment of its own taxes, duties, fees or other governmental levies or charges.",
+        "7.11 All payments made to the Introducing Broker are inclusive of any applicable taxes.",
+        "7.12 The Introducing Broker agrees that it will not engage in Churning, or do anything to intentionally or unintentionally abuse the terms of this Agreement or the affiliate program.",
+        "7.13 The Introducing Broker acknowledges that Pipze has the right to monitor and review its activities regularly.",
+        "7.14 If the Introducing Broker engages in Churning or is deemed (at Pipze's sole determination) to be abusing the affiliate program, Pipze may, in its sole discretion, take one or more of the following actions:",
+        {
+          list: [
+            "7.14.1 refuse to pay Commissions on Accounts where Churning or abuse has occurred;",
+            "7.14.2 charge the Introducing Broker a fee in the same or greater amount than that which resulted from the Churning; or",
+            "7.14.3 terminate this Agreement pursuant to Clause 10.",
+          ],
+        },
+        "7.15 Without prejudice to any other provision, Pipze may, at its sole and exclusive discretion, withhold, delay or refuse payment of the Commission and/or terminate this Agreement pursuant to Clause 10 in any of the following events:",
+        {
+          list: [
+            "7.15.1 Pipze has reason to believe the Introducing Broker's activity is not in compliance with any applicable law;",
+            "7.15.2 Pipze has reason to believe the Introducing Broker's activity is in breach of this Agreement;",
+          ],
+        },
+      ],
+    },
+  ],
+};
