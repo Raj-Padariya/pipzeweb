@@ -1,7 +1,6 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { HeroBackground } from "@/components/home/HeroBackground";
+import { HeroChartMesh } from "@/components/home5/HeroChartMesh";
 
 export type Crumb = { label: string; href?: string };
 
@@ -12,20 +11,17 @@ type PageHeroProps = {
   text?: ReactNode;
   actions?: ReactNode;
   aside?: ReactNode;
-  /** The live page's hero banner; blended into the dark hero as a faint luminosity layer, like the home hero photo. */
-  banner?: string;
 };
 
-// Same dark stage as the home Hero: brand-950 with a purple crown glow, gold floor glow, the animated grid and a gold horizon line.
-export function PageHero({ crumbs, eyebrow, title, text, actions, aside, banner }: PageHeroProps) {
+// Same stage as the home-5 Hero: deep purple with violet crown/side glows, a gold floor glow and the chart-mesh terrain.
+export function PageHero({ crumbs, eyebrow, title, text, actions, aside }: PageHeroProps) {
   return (
-    <section className="theme-dark relative isolate overflow-clip bg-brand-950 pt-40 pb-20 text-ink sm:pb-24 md:pt-52">
-      {banner && <Image src={banner} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-15 mix-blend-luminosity" />}
+    <section className="theme-dark relative isolate overflow-clip bg-[#2a0f50] pt-40 pb-20 text-ink sm:pb-24 md:pt-48">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_30%_0%,rgb(95_37_158/0.55),transparent_60%),radial-gradient(40rem_30rem_at_85%_100%,rgb(253_206_42/0.12),transparent_60%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_50%_0%,rgb(133_71_194/0.6),transparent_60%),radial-gradient(40rem_34rem_at_0%_55%,rgb(110_51_176/0.45),transparent_65%),radial-gradient(40rem_34rem_at_100%_55%,rgb(110_51_176/0.45),transparent_65%),radial-gradient(40rem_30rem_at_50%_90%,rgb(253_206_42/0.12),transparent_60%)]"
       />
-      <HeroBackground />
+      <HeroChartMesh />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/60 to-transparent" />
 
       <div className={`relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:px-8 ${aside ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16" : ""}`}>

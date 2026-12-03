@@ -33,7 +33,7 @@ export function ButtonLink({ href, children, variant = "primary", size = "md", c
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className={`group inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${variants[variant]} ${sizes[size]} ${className}`}
     >
       {children}
       {arrow && (

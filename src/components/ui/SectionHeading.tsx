@@ -12,11 +12,11 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({ eyebrow, title, text, align = "left", label }: SectionHeadingProps) {
-  // Left-aligned inner-page headings borrow the home layout: their eyebrow becomes the muted label over the hairline.
-  const hairlineLabel = label ?? (align === "left" ? eyebrow : undefined);
+  // Inner pages pass only an eyebrow: it becomes the home-style label (flanked rules when centred, hairline when left).
+  const hairlineLabel = label ?? eyebrow;
   const accentEyebrow = label ? eyebrow : undefined;
 
-  if (hairlineLabel && label && align === "center") {
+  if (hairlineLabel && align === "center") {
     // Centred variant: the label sits between two short rules instead of over a full-width hairline.
     return (
       <Reveal className="mx-auto flex max-w-4xl flex-col items-center text-center">
