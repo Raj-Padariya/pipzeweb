@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -10,6 +9,7 @@ import { TradingViewFeatures } from "@/components/platform/TradingViewFeatures";
 import { SupportGuidance } from "@/components/platform/SupportGuidance";
 import { PlatformFaq } from "@/components/platform/PlatformFaq";
 import { StoreBadges } from "@/components/platform/StoreBadges";
+import { AppScreen, ArtPanel, FloatChip, PhoneMock, ScreenMock, TerminalScreen } from "@/components/platform/PlatformArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -24,8 +24,6 @@ export const metadata: Metadata = {
   title: "MT5 Web Trader — Trade from Any Browser | Pipze",
   description: heroText,
 };
-
-const img = (file: string) => `/images/platform/web-trading/${file}`;
 
 export default function WebTradingPage() {
   return (
@@ -62,9 +60,15 @@ export default function WebTradingPage() {
                 Web Trader
               </ButtonLink>
             </div>
-            <Reveal variant="right" className="relative mx-auto w-full max-w-xl">
-              <div aria-hidden className="absolute inset-8 -z-10 rounded-full bg-brand-700/10 blur-2xl" />
-              <Image src={img("pipze-website-image.webp")} alt="Pipze Web Trader" width={1092} height={906} className="h-auto w-full" />
+            <Reveal variant="right" className="mx-auto w-full max-w-xl">
+              <ArtPanel id="wt-web" glyph="browser" className="p-6 sm:p-10">
+                <div role="img" aria-label="Pipze Web Trader" className="relative">
+                  <ScreenMock kind="laptop" title="my.pipze.com/trading">
+                    <TerminalScreen symbol="EURUSD" seed={2} />
+                  </ScreenMock>
+                  <FloatChip glyph="lock" label="Secure login" sub="Encrypted session" className="absolute -top-3 -left-2 sm:-left-6" />
+                </div>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
@@ -72,7 +76,7 @@ export default function WebTradingPage() {
         <TradingViewFeatures tone="dark" />
 
         <Section tone="light">
-          <div className="grid items-center gap-10 overflow-hidden rounded-[32px] bg-brand-700 p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-14">
+          <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] p-6 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:p-14">
             <div>
               <h2 className="font-display text-3xl font-bold sm:text-4xl">Get the most out of web trading</h2>
               <p className="mt-4 max-w-md text-white/80">
@@ -80,7 +84,9 @@ export default function WebTradingPage() {
               </p>
             </div>
             <Reveal variant="right">
-              <Image src={img("platforms-android.webp")} alt="Web Trading Guide" width={600} height={376} className="h-auto w-full rounded-2xl ring-1 ring-white/15" />
+              <ScreenMock kind="browser" title="Web Trading Guide">
+                <AppScreen kind="chart" wide />
+              </ScreenMock>
             </Reveal>
           </div>
         </Section>
@@ -89,9 +95,17 @@ export default function WebTradingPage() {
 
         <Section tone="light">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
-            <Reveal variant="left" className="relative order-last mx-auto w-full max-w-md lg:order-first">
-              <div aria-hidden className="absolute inset-8 -z-10 rounded-full bg-gold-400/20 blur-2xl" />
-              <Image src={img("other.png")} alt="Mobile trading apps" width={678} height={694} className="h-auto w-full" />
+            <Reveal variant="left" className="order-last mx-auto w-full max-w-md lg:order-first">
+              <ArtPanel id="wt-mobile" glyph="phone" tone="gold" className="px-8 pt-10 pb-0">
+                <div role="img" aria-label="Mobile trading apps" className="relative mx-auto h-[24rem] max-w-xs overflow-hidden">
+                  <PhoneMock className="absolute top-8 left-0 w-40 -rotate-6">
+                    <AppScreen kind="markets" />
+                  </PhoneMock>
+                  <PhoneMock className="absolute top-0 right-0 w-44 rotate-3">
+                    <AppScreen kind="trade" />
+                  </PhoneMock>
+                </div>
+              </ArtPanel>
             </Reveal>
             <div className="flex flex-col items-start">
               <SectionHeading

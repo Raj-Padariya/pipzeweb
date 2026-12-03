@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { AppScreen, ArtPanel, FloatChip, PhoneMock, ScreenMock, TerminalScreen } from "@/components/platform/PlatformArt";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -18,8 +18,6 @@ export const metadata: Metadata = {
   title: "Powered by Pipze — Trade Smarter with MT5 | Pipze",
   description: mt5BrokerHero.text,
 };
-
-const img = (file: string) => `/images/platform/mt5-broker/${file}`;
 
 function Check() {
   return (
@@ -81,7 +79,7 @@ export default function Mt5ForexBrokerPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {mt5Stats.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 70} className="rounded-[26px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-700/30 hover:shadow-xl hover:shadow-brand-700/8">
+              <Reveal key={stat.label} delay={i * 70} className="rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] transition hover:-translate-y-1 hover:ring-brand-400/70">
                 <p className="font-display text-3xl font-bold text-brand-700">{stat.value}</p>
                 <p className="mt-3 font-semibold text-ink">{stat.label}</p>
                 <p className="mt-1 inline-flex rounded-full bg-gold-400/20 px-2.5 py-0.5 text-xs font-semibold text-ink">{stat.note}</p>
@@ -114,7 +112,14 @@ export default function Mt5ForexBrokerPage() {
               </div>
             </div>
             <Reveal variant="right" className="mx-auto w-full max-w-lg">
-              <Image src={img("studio-desktop1.webp")} alt="MT5 Features" width={550} height={514} className="h-auto w-full rounded-[32px] border border-line bg-white shadow-xl shadow-brand-700/8" />
+              <ArtPanel id="mt5-features" glyph="desktop" className="p-6 sm:p-10">
+                <div role="img" aria-label="MT5 Features" className="relative">
+                  <ScreenMock kind="desktop" title="Pipze MetaTrader 5">
+                    <TerminalScreen symbol="XAUUSD" seed={4} />
+                  </ScreenMock>
+                  <FloatChip glyph="layers" label="Advanced charting" className="absolute -top-3 -left-2 sm:-left-6" />
+                </div>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
@@ -130,7 +135,7 @@ export default function Mt5ForexBrokerPage() {
             }
             text="While MT4 remains widely used, MT5 is objectively the more powerful, future-proof platform."
           />
-          <Reveal className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-[26px] border border-line bg-white">
+          <Reveal className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-[1.75rem] bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
             <table className="w-full min-w-[34rem] text-left text-sm">
               <thead>
                 <tr className="bg-surface-muted">
@@ -155,7 +160,14 @@ export default function Mt5ForexBrokerPage() {
         <Section tone="muted">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
             <Reveal variant="left" className="mx-auto w-full max-w-md">
-              <Image src={img("why-chose-mt5.webp")} alt="Why Choose MT5" width={531} height={559} className="h-auto w-full" />
+              <ArtPanel id="mt5-why" glyph="rocket" tone="gold" className="p-6 sm:p-8">
+                <div role="img" aria-label="Why Choose MT5" className="relative grid gap-4">
+                  <ScreenMock kind="browser" title="MT5 · Multi-asset">
+                    <AppScreen kind="positions" wide />
+                  </ScreenMock>
+                  <FloatChip glyph="bolt" label="Faster execution" className="absolute -bottom-3 -left-2" />
+                </div>
+              </ArtPanel>
             </Reveal>
             <div>
               <SectionHeading
@@ -170,8 +182,8 @@ export default function Mt5ForexBrokerPage() {
               <p className="mt-2 leading-relaxed text-muted">{whyMt5.text}</p>
               <div className="mt-8 grid gap-3">
                 {whyMt5.points.map((point, i) => (
-                  <Reveal key={point.title} delay={i * 70} className="flex gap-4 rounded-[22px] border border-line bg-white p-5">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold-400 font-display font-bold text-ink">{i + 1}</span>
+                  <Reveal key={point.title} delay={i * 70} className="flex gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-400 font-display font-bold text-brand-950">{i + 1}</span>
                     <div>
                       <h3 className="font-display text-base font-bold text-ink">{point.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted">{point.text}</p>
@@ -195,7 +207,7 @@ export default function Mt5ForexBrokerPage() {
             text="Trade your way, on the device of your choice."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
-            <Reveal className="flex flex-col items-start rounded-[26px] border border-line bg-white p-7">
+            <Reveal className="flex flex-col items-start rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/8 text-brand-700">
                 <DeviceIcon kind="desktop" />
               </span>
@@ -205,7 +217,7 @@ export default function Mt5ForexBrokerPage() {
                 {mt5Devices.desktop.cta}
               </ButtonLink>
             </Reveal>
-            <Reveal delay={80} className="flex flex-col items-start rounded-[26px] border border-line bg-white p-7">
+            <Reveal delay={80} className="flex flex-col items-start rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/8 text-brand-700">
                 <DeviceIcon kind="web" />
               </span>
@@ -215,7 +227,7 @@ export default function Mt5ForexBrokerPage() {
                 {mt5Devices.web.cta}
               </ButtonLink>
             </Reveal>
-            <Reveal delay={160} className="flex flex-col items-start rounded-[26px] border border-line bg-white p-7">
+            <Reveal delay={160} className="flex flex-col items-start rounded-[1.75rem] bg-white p-7 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
               <span className="grid size-12 place-items-center rounded-2xl bg-brand-700/8 text-brand-700">
                 <DeviceIcon kind="mobile" />
               </span>
@@ -227,7 +239,7 @@ export default function Mt5ForexBrokerPage() {
         </Section>
 
         <Section tone="muted">
-          <div className="grid gap-12 overflow-hidden rounded-[32px] bg-white p-6 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:p-14">
+          <div className="grid gap-12 overflow-hidden rounded-[2rem] bg-white p-6 ring-1 ring-brand-300/40 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:p-14">
             <div className="flex flex-col items-start">
               <SectionHeading
                 eyebrow={mt5Vps.eyebrow}
@@ -256,9 +268,15 @@ export default function Mt5ForexBrokerPage() {
                 Apply for VPS Access
               </ButtonLink>
             </div>
-            <Reveal variant="right" className="relative mx-auto w-full max-w-sm">
-              <div aria-hidden className="absolute inset-x-6 top-8 bottom-0 -z-0 rounded-[40px] bg-brand-700/8" />
-              <Image src={img("app-phone1.webp")} alt="VPS Hosting" width={935} height={1080} className="relative h-auto w-full" />
+            <Reveal variant="right" className="mx-auto w-full max-w-sm">
+              <ArtPanel id="mt5-vps" glyph="server" className="px-8 pt-10 pb-8">
+                <div role="img" aria-label="VPS Hosting" className="relative">
+                  <PhoneMock className="mx-auto w-48">
+                    <AppScreen kind="positions" />
+                  </PhoneMock>
+                  <FloatChip glyph="server" label="VPS online" sub="24/7 uptime" className="absolute top-10 -left-6" />
+                </div>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
@@ -277,8 +295,8 @@ export default function Mt5ForexBrokerPage() {
           <ol className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <span aria-hidden className="absolute top-7 right-[10%] left-[10%] hidden h-px bg-[linear-gradient(90deg,transparent,rgb(95_37_158/0.35),transparent)] lg:block" />
             {mt5Transfer.steps.map((step, i) => (
-              <li key={step.title} className="relative flex flex-col items-start rounded-[22px] border border-line bg-white p-5 lg:items-center lg:text-center">
-                <span className="grid size-10 place-items-center rounded-full bg-brand-700 font-display font-bold text-white ring-4 ring-white">{i + 1}</span>
+              <li key={step.title} className="relative flex flex-col items-start rounded-[1.75rem] bg-white p-5 ring-1 ring-brand-300/40 lg:items-center lg:text-center">
+                <span className="grid size-10 place-items-center rounded-full bg-gold-400 font-display font-bold text-brand-950 ring-4 ring-white">{i + 1}</span>
                 <h3 className="mt-4 font-display text-base font-bold text-ink">{step.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
               </li>

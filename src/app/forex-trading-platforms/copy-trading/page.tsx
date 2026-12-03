@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -10,6 +9,7 @@ import { TradersLeaderboard } from "@/components/platform/TradersLeaderboard";
 import { CopyEarningsCalculator } from "@/components/platform/CopyEarningsCalculator";
 import { PlatformFaq } from "@/components/platform/PlatformFaq";
 import { StoreBadges } from "@/components/platform/StoreBadges";
+import { ArtPanel, FloatChip, Glyph, MiniCandles, PhoneMock } from "@/components/platform/PlatformArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -30,8 +30,6 @@ export const metadata: Metadata = {
   title: "Copy Trading — Copy, Trade, and Earn in One Tap | Pipze",
   description: copyHero.text,
 };
-
-const img = (file: string) => `/images/platform/copy-trading/${file}`;
 
 const audienceTabs = [
   { href: "#top-traders", label: "Copy Top Traders", icon: "person" as const },
@@ -106,7 +104,7 @@ export default function CopyTradingPage() {
               />
               <ol className="mt-10 grid gap-4">
                 {copySteps.map((step, i) => (
-                  <li key={step.title} className="group relative flex gap-5 rounded-[24px] border border-line bg-white p-5 transition hover:border-brand-700/30 hover:shadow-lg hover:shadow-brand-700/5 sm:p-6">
+                  <li key={step.title} className="group relative flex gap-5 rounded-[1.75rem] bg-white p-5 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] transition hover:-translate-y-1 hover:ring-brand-400/70 sm:p-6">
                     <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-700 text-white">
                       <CopyIcon name={step.icon} className="size-6" />
                       <span className="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-gold-400 text-xs font-bold text-ink ring-2 ring-white">{i + 1}</span>
@@ -119,9 +117,33 @@ export default function CopyTradingPage() {
                 ))}
               </ol>
             </div>
-            <Reveal variant="right" className="relative mx-auto w-full max-w-md">
-              <div aria-hidden className="absolute inset-6 -z-10 rounded-[40px] bg-brand-700/8" />
-              <Image src={img("copy-banner.png")} alt="Copy Trading Banner" width={637} height={650} className="h-auto w-full" />
+            <Reveal variant="right" className="mx-auto w-full max-w-md">
+              <ArtPanel id="copy-steps" glyph="users" className="p-8 sm:p-10">
+                <div role="img" aria-label="Copy a master trader's positions" className="theme-light relative grid gap-3">
+                  <div className="rounded-[1.25rem] bg-white p-4 text-ink shadow-[0_24px_40px_-20px_rgb(20_6_40/0.7)]">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 place-items-center rounded-full bg-gold-400 font-display text-sm font-bold text-brand-950">MT</span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold">Master trader</p>
+                        <p className="text-xs text-muted">Strategy provider</p>
+                      </div>
+                      <span className="rounded-full bg-brand-700 px-3 py-1 text-xs font-bold text-white">Copy</span>
+                    </div>
+                    <div className="mt-3 rounded-xl bg-surface-muted p-2">
+                      <MiniCandles count={18} seed={12} line className="h-20 w-full" />
+                    </div>
+                  </div>
+                  <div className="mx-auto h-8 w-0.5 rounded-full bg-gradient-to-b from-gold-400 to-white/40" />
+                  <div className="rounded-[1.25rem] bg-white p-4 text-ink shadow-[0_24px_40px_-20px_rgb(20_6_40/0.7)]">
+                    <p className="text-xs font-bold tracking-wide text-muted uppercase">Your account</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <span className="rounded-lg bg-emerald-500/10 px-2 py-1.5 text-xs font-bold text-emerald-700">Buy XAUUSD</span>
+                      <span className="rounded-lg bg-rose-500/10 px-2 py-1.5 text-xs font-bold text-rose-700">Sell EURUSD</span>
+                    </div>
+                  </div>
+                  <FloatChip glyph="swap" label="Auto-copied" className="absolute -top-4 -right-4" />
+                </div>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
@@ -156,7 +178,7 @@ export default function CopyTradingPage() {
               <Reveal
                 key={feature.title}
                 delay={(i % 4) * 60}
-                className="band-card group rounded-[24px] p-6 transition hover:-translate-y-1"
+                className="band-card group p-6 transition hover:-translate-y-1"
               >
                 <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
                   <CopyIcon name={feature.icon} className="size-6" />
@@ -204,15 +226,32 @@ export default function CopyTradingPage() {
               </ul>
               <StoreBadges className="mt-8" />
             </div>
-            <Reveal variant="right" className="relative mx-auto w-full max-w-xs">
-              <div aria-hidden className="absolute inset-x-0 top-1/4 bottom-6 -z-10 rounded-[48px] bg-[linear-gradient(160deg,rgb(95_37_158/0.14),rgb(253_206_42/0.16))]" />
-              <Image src={img("copy-single.png")} alt="Pipze Copy Trading App" width={617} height={1300} className="h-auto w-full motion-safe:animate-[float_6s_ease-in-out_infinite]" />
+            <Reveal variant="right" className="mx-auto w-full max-w-xs">
+              <ArtPanel id="copy-app" glyph="swap" tone="gold" className="px-8 pt-10 pb-8">
+                <PhoneMock className="mx-auto w-52 motion-safe:animate-[float_6s_ease-in-out_infinite]">
+                  <div role="img" aria-label="Pipze Copy Trading App" className="grid gap-2 p-3">
+                    <p className="text-[11px] font-bold">Copy Trading</p>
+                    {[0, 1, 2].map((i) => (
+                      <div key={i} className="rounded-xl bg-surface-muted p-2">
+                        <div className="flex items-center gap-2">
+                          <span className={`grid size-6 place-items-center rounded-full ${i === 0 ? "bg-gold-400 text-brand-950" : "bg-brand-700 text-white"}`}>
+                            <Glyph name="user" className="size-3" />
+                          </span>
+                          <span aria-hidden className="h-1.5 flex-1 rounded-full bg-brand-300/60" />
+                          <span className="rounded-full bg-brand-700 px-1.5 py-0.5 text-[8px] font-bold text-white">Copy</span>
+                        </div>
+                        <MiniCandles count={12} seed={i + 3} line className="mt-1.5 h-8 w-full" />
+                      </div>
+                    ))}
+                  </div>
+                </PhoneMock>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
 
         <Section tone="muted" id="master-trader">
-          <div className="grid gap-10 rounded-[32px] bg-white p-6 sm:p-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14 lg:p-14">
+          <div className="grid gap-10 rounded-[2rem] bg-white p-6 ring-1 ring-brand-300/40 sm:p-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14 lg:p-14">
             <div className="flex flex-col items-start">
               <SectionHeading
                 eyebrow="For Pro Traders"
@@ -245,10 +284,10 @@ export default function CopyTradingPage() {
                 <Reveal
                   key={stat.label}
                   delay={i * 70}
-                  className={`rounded-[24px] p-5 sm:p-6 ${i === 0 ? "bg-brand-700 text-white" : "border border-line bg-white text-ink"}`}
+                  className={`rounded-[1.75rem] p-5 sm:p-6 ${i === 0 ? "bg-gold-400 text-brand-950" : "bg-white text-ink ring-1 ring-brand-300/40"}`}
                 >
                   <p className={`font-display text-2xl font-bold sm:text-3xl ${i === 2 ? "text-emerald-700" : ""}`}>{stat.value}</p>
-                  <p className={`mt-2 text-sm ${i === 0 ? "text-white/80" : "text-muted"}`}>{stat.label}</p>
+                  <p className={`mt-2 text-sm ${i === 0 ? "text-brand-950/75" : "text-muted"}`}>{stat.label}</p>
                 </Reveal>
               ))}
             </div>
@@ -265,7 +304,7 @@ export default function CopyTradingPage() {
         />
 
         <Section tone="light">
-          <div className="relative overflow-hidden rounded-[32px] bg-brand-700 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] px-6 py-12 text-center sm:px-12 sm:py-16">
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
             <div className="relative mx-auto flex max-w-2xl flex-col items-center">
               <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -9,6 +8,7 @@ import { AppPhoneQuotesPanel } from "@/components/platform/AppPhoneQuotesPanel";
 import { JourneySteps } from "@/components/platform/JourneySteps";
 import { PlatformFaq } from "@/components/platform/PlatformFaq";
 import { StoreBadges } from "@/components/platform/StoreBadges";
+import { AppScreen, ArtPanel, FloatChip, GlyphTile, PhoneMock, ScreenMock, type GlyphName } from "@/components/platform/PlatformArt";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -21,25 +21,8 @@ export const metadata: Metadata = {
   description: appHero.text,
 };
 
-const premiumIcons = [
-  "M3 3v18h18M7 15l4-4 3 3 5-6",
-  "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4",
-  "M13 2L4 14h7l-1 8 9-12h-7l1-8z",
-];
-
-const modernIcons = [
-  "M4 5h16v14H4zM8 9h8M8 13h5",
-  "M3 7h18v12H3zM3 11h18M7 15h3",
-  "M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0",
-];
-
-function LineIcon({ d, className = "size-6" }: { d: string; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-      <path d={d} />
-    </svg>
-  );
-}
+const premiumGlyphs: GlyphName[] = ["chart", "shield", "bolt"];
+const modernGlyphs: GlyphName[] = ["news", "card", "bell"];
 
 export default function PipzeAppPage() {
   return (
@@ -78,7 +61,7 @@ export default function PipzeAppPage() {
               <Reveal
                 key={item.title}
                 delay={i * 80}
-                className="flex flex-col overflow-hidden rounded-[32px] border border-line bg-surface-muted"
+                className="flex flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]"
               >
                 <div className="p-6 sm:p-8">
                   <h3 className="font-display text-2xl font-bold text-ink">
@@ -90,20 +73,27 @@ export default function PipzeAppPage() {
                     </p>
                   ))}
                 </div>
-                <div className={`mt-auto flex justify-center px-6 ${i === 0 ? "max-h-80 overflow-hidden" : "pb-6 sm:pb-8"}`}>
-                  <Image
-                    src={item.image}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    className={i === 0 ? "h-auto w-48 sm:w-56" : "h-auto w-full max-w-xl"}
-                  />
-                </div>
+                <ArtPanel id={`app-why-${i}`} glyph={i === 0 ? "phone" : "candles"} className="mx-4 mt-auto mb-4 rounded-[1.5rem]">
+                  {i === 0 ? (
+                    <div className="flex h-72 justify-center overflow-hidden px-6 pt-8">
+                      <PhoneMock className="w-48 sm:w-52">
+                        <AppScreen kind="markets" />
+                      </PhoneMock>
+                    </div>
+                  ) : (
+                    <div className="relative p-6 sm:p-8">
+                      <ScreenMock kind="browser" title="Pipze App">
+                        <AppScreen kind="chart" wide />
+                      </ScreenMock>
+                      <FloatChip glyph="bolt" label="One-tap orders" className="absolute right-3 bottom-3" />
+                    </div>
+                  )}
+                </ArtPanel>
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-5 flex flex-col gap-5 rounded-[28px] bg-brand-700 p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-5 flex flex-col gap-5 rounded-[1.75rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm text-white/75">
                 {appApk.size} <span aria-hidden className="mx-2 text-white/40">|</span> {appApk.downloads}
@@ -153,11 +143,9 @@ export default function PipzeAppPage() {
               <Reveal
                 key={item.title}
                 delay={i * 70}
-                className="band-card group rounded-[24px] p-6 transition hover:-translate-y-1 sm:p-8"
+                className="band-card group p-6 transition hover:-translate-y-1 sm:p-8"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
-                  <LineIcon d={premiumIcons[i]} />
-                </span>
+                <GlyphTile glyph={premiumGlyphs[i]} tone="dark" />
                 <h3 className="mt-5 font-display text-lg font-bold text-ink">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
               </Reveal>
@@ -178,10 +166,8 @@ export default function PipzeAppPage() {
               />
               <div className="mt-8 grid w-full gap-3">
                 {appModern.map((item, i) => (
-                  <div key={item.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
-                      <LineIcon d={modernIcons[i]} className="size-5" />
-                    </span>
+                  <div key={item.title} className="flex gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
+                    <GlyphTile glyph={modernGlyphs[i]} size="sm" />
                     <div>
                       <h3 className="font-display font-bold text-ink">{item.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted">{item.text}</p>
@@ -193,15 +179,23 @@ export default function PipzeAppPage() {
                 Try Demo Account
               </ButtonLink>
             </div>
-            <Reveal variant="right" className="relative mx-auto w-full max-w-md">
-              <div aria-hidden className="absolute inset-8 -z-10 rounded-full bg-brand-700/10 blur-2xl" />
-              <Image src="/images/platform/app/other.png" alt="Pipze App UI" width={678} height={694} className="h-auto w-full" />
+            <Reveal variant="right" className="mx-auto w-full max-w-md">
+              <ArtPanel id="app-modern" glyph="bell" tone="gold" className="px-8 pt-10 pb-0">
+                <div role="img" aria-label="Pipze App UI" className="relative mx-auto h-[24rem] max-w-xs overflow-hidden">
+                  <PhoneMock className="absolute top-8 left-0 w-40 -rotate-6">
+                    <AppScreen kind="news" />
+                  </PhoneMock>
+                  <PhoneMock className="absolute top-0 right-0 w-44 rotate-3">
+                    <AppScreen kind="settings" />
+                  </PhoneMock>
+                </div>
+              </ArtPanel>
             </Reveal>
           </div>
         </Section>
 
         <Section tone="light">
-          <div className="flex flex-col items-center gap-6 rounded-[32px] border border-line bg-surface-muted px-6 py-12 text-center sm:px-12">
+          <div className="flex flex-col items-center gap-6 rounded-[2rem] bg-surface-muted px-6 py-12 text-center ring-1 ring-brand-300/40 sm:px-12">
             <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
               Ready to Start <span className="text-brand-700">Trading?</span>
             </h2>
