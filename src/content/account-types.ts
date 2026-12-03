@@ -6,7 +6,24 @@ import type { FaqItem } from "@/components/inner/Faq";
 
 export type AccountSlug = "standard" | "zero-spread" | "ecn" | "swap-free" | "cent" | "demo";
 
-type Advantage = { title: string; paragraphs: string[]; image: { file: string; width: number; height: number } };
+export type AdvantageArt =
+  | "spreads"
+  | "routing"
+  | "network"
+  | "devices"
+  | "commission"
+  | "transparency"
+  | "execution"
+  | "instruments"
+  | "lot"
+  | "support"
+  | "funding"
+  | "virtual-funds"
+  | "practice"
+  | "experts"
+  | "latency";
+
+type Advantage = { title: string; paragraphs: string[]; art: AdvantageArt };
 
 export type AccountPage = {
   slug: AccountSlug;
@@ -47,7 +64,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Experience unmatched trading conditions with the Pipze Standard STP Account, offering industry-leading spreads that give you a clear advantage in the forex trading world.",
           "Our top-tier liquidity providers ensure deep liquidity levels, enabling us to offer our valued clients the tightest spreads across our genuine Standard STP Accounts. Whether you are trading from Philippines, Thailand, or beyond, gain a competitive edge by trading with us and enjoy the most favourable spreads available in the market.",
         ],
-        image: { file: "zero-commission-and-tight-floating-spreads.webp", width: 843, height: 562 },
+        art: "spreads",
       },
       {
         title: "Trade with no dealing desk",
@@ -55,14 +72,14 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Leveraging the Pipze Standard STP Account ensures that your trades are always conducted with the most prominent liquidity providers through the robust Pipze oneZero MT5 Bridge.",
           "Our firm conviction in providing a more transparent price sets us apart, a feature that is essential for traders. Through our system, we channel rates from a diverse range of independent liquidity providers, enabling us to secure the most competitive prices and narrow spreads.",
         ],
-        image: { file: "trade-with-no-dealing-desk.webp", width: 665, height: 665 },
+        art: "routing",
       },
       {
         title: "Lightning-fast execution through the Equinix Fibre Optic Network",
         paragraphs: [
           "Utilising our advanced fibre optic network, we swiftly connect to our global servers, amplifying the execution speed of your trades. This leading-edge infrastructure underpins all Pipze Standard STP Accounts. Through our Equinix fibre optic network, we ensure traders experience unparalleled rapidity in executing each trade, reinforcing our commitment to providing a superior trading experience.",
         ],
-        image: { file: "lightning-fast-execution-through-the-equinix-fibre-optic-network.webp", width: 948, height: 691 },
+        art: "network",
       },
       {
         title: "Powerful platforms",
@@ -70,7 +87,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "We offer the popular MetaTrader 5 (MT5) platforms that you can fully customize.",
           "These platforms give you quick and easy access to a range of markets and also allow you to trade on the move with our proprietary mobile app.",
         ],
-        image: { file: "powerful-platforms.webp", width: 949, height: 691 },
+        art: "devices",
       },
     ],
     spreadsTitle: "Experience Our STP based Tight Spreads Today",
@@ -118,7 +135,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Experience unmatched trading conditions with the Pipze Standard STP Account, offering industry–leading spreads that give you a clear advantage in the forex trading world.",
           "Our top–tier liquidity providers ensure deep liquidity levels, enabling us to offer our valued clients the tightest spreads across our genuine Standard STP Accounts. Whether you are trading from Philippines, Thailand, or beyond, gain a competitive edge by trading with us and enjoy the most favourable spreads available in the market.",
         ],
-        image: { file: "trade-with-the-lowest-ecn-commission-to-date.webp", width: 362, height: 417 },
+        art: "commission",
       },
       {
         title: "Experience Zero Spread Transparency",
@@ -126,7 +143,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Leveraging the Pipze Standard STP Account ensures that your trades are always conducted with the most prominent liquidity providers through the robust Pipze oneZero MT5 Bridge.",
           "Our top–tier liquidity providers ensure deep liquidity levels, enabling us to offer our valued clients the tightest spreads across our genuine Standard STP Accounts. Whether you are trading from Philippines, Thailand, or beyond, gain a competitive edge by trading with us and enjoy the most favourable spreads available in the market.",
         ],
-        image: { file: "experience-pro-ecn-transparency.webp", width: 434, height: 434 },
+        art: "transparency",
       },
       {
         title: "Trade your Zero Spread account anywhere, anytime",
@@ -134,7 +151,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "At Pipze, we understand the need of our traders to access their trading accounts promptly. Whether you are from Philippines, Thailand, or beyond, you can be ensured quick access to your trading accounts at any time of day. Hence, we provide an array of trading platforms accessible via web, tablet, or mobile.",
           "By integrating the Zero Spread account with the robust MT5 platforms as well as our mobile app, we ensure professional traders secure, speedy, and steadfast access to their accounts whenever and wherever they require it.",
         ],
-        image: { file: "trade-pro-ecn.webp", width: 592, height: 463 },
+        art: "devices",
       },
       {
         title: "Execute your trades with unmatched precision and speed",
@@ -142,7 +159,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "The Pipze Zero Spread account offers traders, including those in Philippines, Thailand, and beyond, direct connectivity to our global Equinix servers through our fiber optic network.",
           "Client orders, regardless of size (1 lot or 40 lots), are filled instantly. Our Zero Spread prioritises prices to facilitate real-time execution of large trades across multiple liquidity providers. This ensures that you obtain the best price and experience no requotes.",
         ],
-        image: { file: "execute-your-trades-with-unmatched-precision-and-speed.webp", width: 470, height: 470 },
+        art: "execution",
       },
     ],
     spreadsTitle: "Experience Our PRO Based Tight Spreads Today",
@@ -190,7 +207,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Experience unmatched trading conditions with the Pipze ECN Account, offering industry–leading spreads that give you a clear advantage in the forex trading world.",
           "Our top–tier liquidity providers ensure deep liquidity levels, enabling us to offer our valued clients the tightest spreads across our genuine ECN Accounts. Whether you are trading from Philippines, Thailand, or beyond, gain a competitive edge by trading with us and enjoy the most favourable spreads available in the market.",
         ],
-        image: { file: "trade-with-the-lowest-ecn-commission-to-date.webp", width: 362, height: 417 },
+        art: "commission",
       },
       {
         title: "Experience ECN Transparency",
@@ -198,7 +215,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Leveraging the Pipze ECN Account ensures that your trades are always conducted with the most prominent liquidity providers through the robust Pipze oneZero MT5 Bridge.",
           "Our top–tier liquidity providers ensure deep liquidity levels, enabling us to offer our valued clients the tightest spreads across our genuine ECN Accounts. Whether you are trading from Philippines, Thailand, or beyond, gain a competitive edge by trading with us and enjoy the most favorable spreads available in the market.",
         ],
-        image: { file: "experience-pro-ecn-transparency.webp", width: 434, height: 434 },
+        art: "transparency",
       },
       {
         title: "Trade your ECN account anywhere, anytime",
@@ -206,7 +223,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "At Pipze, we understand the need of our traders to access their trading accounts promptly. Whether you are from Philippines, Thailand, or beyond, you can be ensured quick access to your trading accounts at any time of day. Hence, we provide an array of trading platforms accessible via web, tablet, or mobile.",
           "By integrating the ECN account with the robust MT5 platforms as well as our mobile app, we ensure professional traders secure, speedy, and steadfast access to their accounts whenever and wherever they require it.",
         ],
-        image: { file: "trade-pro-ecn.webp", width: 592, height: 463 },
+        art: "devices",
       },
       {
         title: "Execute your trades with unmatched precision and speed",
@@ -214,7 +231,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "The Pipze ECN account offers traders, including those in Philippines, Thailand, and beyond, direct connectivity to our global Equinix servers through our fiber optic network.",
           "Client orders, regardless of size (1 lot or 40 lots), are filled instantly. Our ECN prioritises prices to facilitate real-time execution of large trades across multiple liquidity providers. This ensures that you obtain the best price and experience no requotes.",
         ],
-        image: { file: "execute-your-trades-with-unmatched-precision-and-speed.webp", width: 470, height: 470 },
+        art: "execution",
       },
     ],
     spreadsTitle: "Experience Our PRO Based Tight Spreads Today",
@@ -259,7 +276,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
         paragraphs: [
           "Explore our wide range of products, including forex, shares, commodities, ETFs, and bonds. Trade and utilise customisable charts, drawing tools, and indicators to trade and practise effectively.",
         ],
-        image: { file: "over-1-000-instruments.webp", width: 800, height: 500 },
+        art: "instruments",
       },
       {
         title: "Minimum 0.01 lot trading size",
@@ -267,7 +284,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Enjoy a low minimum trade size of just 0.01 lot, empowering you to execute trades with precision and control.",
           "Whether you are a beginner trader or a seasoned trader looking to fine-tune your strategies, our minimum trade size of 0.01 lot ensures that you have the freedom to navigate the markets at your own pace, without being confined by larger trade requirements.",
         ],
-        image: { file: "minimum-0.01-lot-trading-size.webp", width: 593, height: 471 },
+        art: "lot",
       },
       {
         title: "24/7 customer support",
@@ -275,14 +292,14 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "At Pipze, we understand the need of our traders to access their trading accounts promptly. Whether you are from Philippines, Thailand, or beyond, you can be ensured quick access to your trading accounts at any time of day. Hence, we provide an array of trading platforms accessible via web, tablet, or mobile.",
           "By integrating the PRO ECN account with the robust MT5 platforms as well as our mobile app, we ensure professional traders secure, speedy, and steadfast access to their accounts whenever and wherever they require it.",
         ],
-        image: { file: "24-7-customer-support.webp", width: 556, height: 482 },
+        art: "support",
       },
       {
         title: "Multiple ways to fund your account",
         paragraphs: [
           "Fund your Pipze account easily with bank transfers, cards, e-wallets, and more — all with zero deposit fees and fast processing.",
         ],
-        image: { file: "multiple-ways-to-fund-your-account.webp", width: 666, height: 489 },
+        art: "funding",
       },
     ],
     spreadsTitle: "Experience Our Tight Spreads Today",
@@ -331,7 +348,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "With Pipze, you can enjoy the utmost flexibility in your trading, as we offer a low minimum trade size of just 0.01 lot, empowering you to execute trades with precision and control.",
           "Whether you are a beginner trader taking your first steps into the world of trading or a seasoned trader looking to fine-tune your strategies, our minimum trade size of 0.01 lot ensures that you have the freedom to navigate the markets at your own pace, without being confined by larger trade requirements.",
         ],
-        image: { file: "minimum-0.01-lot-trading-size.webp", width: 593, height: 471 },
+        art: "lot",
       },
       {
         title: "Low spreads and commissions",
@@ -339,7 +356,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "We are committed to providing transparent pricing and competitive fees, allowing traders to understand the costs associated with their trades. With tight spreads starting from 0.0, trade all our products at minimal cost.",
           "Our commitment to transparent pricing and competitive fees empowers traders to understand the costs associated with their trades enabling them to make informed trading decisions.",
         ],
-        image: { file: "low-spreads-and-commissions.webp", width: 843, height: 562 },
+        art: "spreads",
       },
       {
         title: "Available on multiple platforms (pc, mobile)",
@@ -347,7 +364,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Be empowered to execute trades anytime, anywhere, both on our website and through our convenient mobile application.",
           "Our user-friendly interface is designed to provide a seamless trading experience across various platforms and devices.",
         ],
-        image: { file: "available-on-multiple-platforms-pc-mobile-.png", width: 1072, height: 544 },
+        art: "devices",
       },
       {
         title: "Low latency trading",
@@ -355,7 +372,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "With lightning-fast execution speeds, traders from Thailand, Philippines, or other regions can seize market opportunities quickly and efficiently.",
           "No matter your trading style, you will be amazed with our trade execution speed on all Pipze Cent trading accounts.",
         ],
-        image: { file: "low-latency-trading.webp", width: 775, height: 775 },
+        art: "latency",
       },
     ],
     spreadsTitle: "Experience Our Tight Spreads Today",
@@ -387,7 +404,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Take your time and hone your trading skills in a demo environment with virtual funds of up to $100,000 before making the decision to switch to a live account.",
           "Learn and get acquainted with the trading platform before moving on to trade on a live account. When you’re ready, you can seamlessly transition to live trading by simply switching to your live account.",
         ],
-        image: { file: "up-to-100-000-virtual-funds.webp", width: 490, height: 490 },
+        art: "virtual-funds",
       },
       {
         title: "Practise trading till you’re ready",
@@ -395,7 +412,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Practising trading on a demo account allows new traders to better understand the platform, build their strategy, and grow in confidence without risking any real capital.",
           "Demo accounts are not limited to beginners. Experienced traders can also trade on demo accounts to try out new trading strategies, tools or ideas, without incurring any real-world losses.",
         ],
-        image: { file: "practise-trading-till-you-re-ready.webp", width: 949, height: 691 },
+        art: "practice",
       },
       {
         title: "Expert advisors (EAs)",
@@ -403,7 +420,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Enhance your trading experience by connecting your demo account to the MetaTrader 4 platform and leveraging the power of the Expert Advisors.",
           "The power of Expert Advisors allows you to utilise automated trading algorithms, saving you time and maximising efficiency. Let the Expert Advisors guide your trading strategies and provide you with the insights to navigate the markets confidently and effectively.",
         ],
-        image: { file: "expert-advisors-eas-.webp", width: 560, height: 389 },
+        art: "experts",
       },
       {
         title: "Access to 1,000+ instruments",
@@ -411,7 +428,7 @@ export const accountPages: Record<AccountSlug, AccountPage> = {
           "Explore our wide range of products, including forex, shares, commodities, ETFs, bonds and more, even with a demo account. Trade and utilise customisable charts, drawing tools, and indicators to trade and practise effectively, catering to traders in Philippines, and other regions.",
           "The demo account offers a user-friendly platform for traders to learn how to analyse market trends of different products and understand the dynamics of each asset.",
         ],
-        image: { file: "over-1-000-instruments.webp", width: 438, height: 438 },
+        art: "instruments",
       },
     ],
     spreadsTitle: "Experience Our Tight Spreads Today",

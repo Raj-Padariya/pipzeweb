@@ -30,7 +30,7 @@ export function AccountFinderPanel() {
   const tier = accountTiers.find((t) => t.name === need.account) ?? accountTiers[0];
 
   return (
-    <div className="relative rounded-[28px] border border-white bg-white/90 p-6 shadow-[0_32px_64px_-32px_rgb(95_37_158/0.45)] backdrop-blur sm:p-8">
+    <div className="relative rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_32px_64px_-32px_rgb(61_23_102/0.55)] sm:p-8">
       <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">Account finder</p>
       <h2 className="mt-1 font-display text-xl font-bold text-ink">Which account fits you?</h2>
 
@@ -54,7 +54,7 @@ export function AccountFinderPanel() {
         })}
       </div>
 
-      <div key={tier.name} aria-live="polite" className="mt-6 animate-pass-in rounded-2xl border border-line bg-surface-muted p-5">
+      <div key={tier.name} aria-live="polite" className="mt-6 animate-pass-in rounded-[1.25rem] bg-surface-muted p-5 ring-1 ring-brand-300/30">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs text-muted">{tier.level}</p>
