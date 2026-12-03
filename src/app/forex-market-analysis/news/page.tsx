@@ -8,6 +8,8 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { IconTile, NewsDeskScene, darkCard, lightCard } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
 import { links } from "@/content/site";
 import { marketAnalysisLive, marketArticles, marketTools } from "@/content/market-analysis";
 
@@ -42,6 +44,7 @@ export default function MarketNewsPage() {
               </ButtonLink>
             </>
           }
+          aside={<NewsDeskScene id="market-news" label="Daily Articles" headline={marketArticles[2].title} date={marketArticles[2].date} />}
         />
 
         <Section tone="light" id="daily" className="scroll-mt-20">
@@ -62,9 +65,12 @@ export default function MarketNewsPage() {
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {marketArticles.map((article, i) => (
               <li key={article.title}>
-                <Reveal delay={(i % 2) * 80} className="group flex h-full flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-brand-700/30">
-                  <time className="text-xs font-semibold tracking-wider text-brand-700 uppercase">{article.date}</time>
-                  <h3 className="mt-3 font-display text-xl leading-snug font-bold text-ink">{article.title}</h3>
+                <Reveal delay={(i % 2) * 80} className={`group flex h-full flex-col p-7 ${lightCard}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <IconTile name="news" size="sm" />
+                    <time className="rounded-full bg-brand-700/10 px-3 py-1 text-xs font-bold tracking-wider text-brand-700 uppercase">{article.date}</time>
+                  </div>
+                  <h3 className="mt-5 font-display text-xl leading-snug font-bold text-ink">{article.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{article.excerpt}</p>
                   <a
                     href={marketAnalysisLive.news}
@@ -90,8 +96,12 @@ export default function MarketNewsPage() {
               </>
             }
           />
-          <Reveal className="band-card mt-10 flex flex-col items-start gap-5 rounded-[28px] p-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-base text-muted">No upcoming event analysis is available right now. Check the economic calendar for scheduled releases.</p>
+          <Reveal className={`mt-10 flex flex-col items-start gap-5 p-8 sm:flex-row sm:items-center sm:justify-between ${darkCard}`}>
+            <Ribbons id="upcoming-event" tone="dark" className="inset-0 h-full w-full" />
+            <div className="flex items-center gap-5">
+              <IconTile name="calendar" tone="dark" />
+              <p className="text-base text-white/70">No upcoming event analysis is available right now. Check the economic calendar for scheduled releases.</p>
+            </div>
             <ButtonLink href="/forex-market-analysis" variant="outline" size="lg">
               Market Overview
             </ButtonLink>
@@ -110,8 +120,9 @@ export default function MarketNewsPage() {
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {otherTools.map((tool, i) => (
-              <Reveal key={tool.key} delay={i * 80} className="group flex flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-brand-700/30">
-                <h3 className="font-display text-xl font-bold text-ink">{tool.title}</h3>
+              <Reveal key={tool.key} delay={i * 80} className={`group flex flex-col p-7 ${lightCard}`}>
+                <IconTile name={tool.key} />
+                <h3 className="mt-6 font-display text-xl font-bold text-ink">{tool.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{tool.text}</p>
                 <Link href={tool.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition group-hover:gap-2.5">
                   Learn more <span aria-hidden>→</span>

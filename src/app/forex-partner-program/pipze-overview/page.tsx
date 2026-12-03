@@ -8,6 +8,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { PartnerIncomeSection, PartnerJourneyCard, PartnerStatsBand } from "@/components/partner/PartnerSections";
+import { IconTile, Line, darkCard, goldBadge, icons, type IconName } from "@/components/academy/AcademyArt";
+import { IconCard } from "@/components/ui/IconCard";
+import { Ribbons } from "@/components/home5/Platforms";
+import { PipzeMark } from "@/components/ui/PipzeMark";
 import { links } from "@/content/site";
 import { partnerInstruments, partnerIntro, partnerModels, partnerReasons, partnerSteps } from "@/content/partner";
 
@@ -15,6 +19,11 @@ export const metadata: Metadata = {
   title: "Pipze Forex Partner Program | Overview",
   description: partnerIntro.commission,
 };
+
+const stepIcons: IconName[] = ["layers", "megaphone", "dashboard", "wallet"];
+// Matches partnerInstruments order: metals, crypto, shares, commodities, forex.
+const instrumentIcons: IconName[] = ["gold", "bitcoin", "building", "oil", "currency"];
+const reasonIcons: IconName[] = ["coins", "dashboard", "megaphone", "award", "headset", "banners"];
 
 export default function PartnerOverviewPage() {
   return (
@@ -61,10 +70,8 @@ export default function PartnerOverviewPage() {
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {partnerSteps.map((step, i) => (
               <li key={step.title}>
-                <Reveal delay={i * 70} className="h-full rounded-[24px] border border-line bg-white p-6">
-                  <span className="font-display text-sm font-bold text-brand-700">Step {i + 1}</span>
-                  <h3 className="mt-3 font-display text-lg font-bold text-ink">{step.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.text}</p>
+                <Reveal delay={i * 70} className="h-full">
+                  <IconCard icon={icons[stepIcons[i]]} badge={`Step ${i + 1}`} title={step.title} text={step.text} />
                 </Reveal>
               </li>
             ))}
@@ -87,19 +94,38 @@ export default function PartnerOverviewPage() {
           />
           <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
             {partnerModels.map((model, i) => (
-              <Reveal key={model.title} delay={i * 90} className="band-card flex flex-col rounded-[28px] p-8">
-                <p className="text-xs font-bold tracking-[0.16em] text-accent uppercase">{model.title}</p>
-                <h3 className="mt-3 font-display text-2xl font-bold text-ink">{model.headline}</h3>
+              <Reveal
+                key={model.title}
+                delay={i * 90}
+                className={`group relative isolate flex flex-col overflow-hidden rounded-[1.75rem] p-8 transition duration-300 hover:-translate-y-1 ${
+                  i === 0 ? "bg-gold-400 text-brand-950 shadow-[0_30px_50px_-30px_rgb(201_143_0/0.8)]" : "bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] text-white ring-1 ring-white/10"
+                }`}
+              >
+                {i > 0 && <Ribbons id="partner-model-ib" tone="dark" className="inset-0 h-full w-full" />}
+                <PipzeMark className={`pointer-events-none absolute -right-8 -bottom-10 -z-10 size-44 transition duration-500 group-hover:rotate-6 ${i === 0 ? "text-brand-950/[0.07]" : "text-white/[0.07]"}`} />
+                <div className="flex items-center justify-between gap-3">
+                  <p className={`rounded-full px-3 py-1 text-xs font-bold tracking-[0.16em] uppercase ${i === 0 ? "bg-brand-950 text-gold-400" : "bg-gold-400 text-brand-950"}`}>{model.title}</p>
+                  {i === 0 ? (
+                    <span className="grid size-12 place-items-center rounded-2xl bg-brand-950 text-gold-400">
+                      <Line name="userPlus" />
+                    </span>
+                  ) : (
+                    <IconTile name="percent" tone="dark" size="sm" />
+                  )}
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-bold">{model.headline}</h3>
                 <ul className="mt-6 flex-1 space-y-2.5">
                   {model.audience.map((who) => (
-                    <li key={who} className="flex items-center gap-2.5 text-sm text-muted">
-                      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-gold-400" />
+                    <li key={who} className={`flex items-center gap-2.5 text-sm ${i === 0 ? "text-brand-950/80" : "text-white/75"}`}>
+                      <span aria-hidden className={`grid size-5 shrink-0 place-items-center rounded-full ${i === 0 ? "bg-brand-950 text-gold-400" : "bg-gold-400 text-brand-950"}`}>
+                        <Line name="check" strokeWidth={3} className="size-3" />
+                      </span>
                       {who}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 border-t border-line pt-5 font-display text-lg font-bold text-ink">{model.highlight}</p>
-                <ButtonLink href={links.register} size="lg" className="mt-6 self-start">
+                <p className={`mt-6 border-t pt-5 font-display text-lg font-bold ${i === 0 ? "border-brand-950/15" : "border-white/15"}`}>{model.highlight}</p>
+                <ButtonLink href={links.register} size="lg" variant={i === 0 ? "white" : "primary"} className="mt-6 self-start">
                   Signup Now
                 </ButtonLink>
               </Reveal>
@@ -120,9 +146,8 @@ export default function PartnerOverviewPage() {
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {partnerInstruments.map((item, i) => (
               <li key={item.title}>
-                <Reveal delay={i * 60} className="h-full rounded-[24px] border border-line bg-white p-6">
-                  <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                <Reveal delay={i * 60} className="h-full">
+                  <IconCard icon={icons[instrumentIcons[i]]} title={item.title} text={item.text} />
                 </Reveal>
               </li>
             ))}
@@ -142,12 +167,17 @@ export default function PartnerOverviewPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {partnerReasons.map((reason, i) => (
-              <Reveal key={reason.title} delay={(i % 3) * 70} className="band-card rounded-[24px] p-6">
-                <h3 className="font-display text-lg font-bold text-ink">{reason.title}</h3>
+              <Reveal key={reason.title} delay={(i % 3) * 70} className={`group p-6 ${darkCard}`}>
+                <Ribbons id={`partner-reason-${i}`} tone="dark" className="inset-0 h-full w-full" />
+                <div className="flex items-center justify-between gap-3">
+                  <IconTile name={reasonIcons[i]} tone="dark" />
+                  <span aria-hidden className={`size-8 text-sm ${goldBadge}`}>{i + 1}</span>
+                </div>
+                <h3 className="mt-6 font-display text-lg font-bold text-white">{reason.title}</h3>
                 {reason.points.length > 0 && (
                   <ul className="mt-3 space-y-1.5">
                     {reason.points.map((point) => (
-                      <li key={point} className="text-sm text-muted">
+                      <li key={point} className="text-sm text-white/70">
                         {point}
                       </li>
                     ))}

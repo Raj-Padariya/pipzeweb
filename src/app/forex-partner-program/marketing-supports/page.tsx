@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
@@ -9,6 +8,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhySwitchBand } from "@/components/partner/PartnerSections";
+import { IconTile, Line, ScenePanel, darkCard, goldBadge, lightCard, type IconName } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
+import { PipzeMark } from "@/components/ui/PipzeMark";
 import { links } from "@/content/site";
 import { funnelSupport, marketingAssets, marketingInsights, partnerLive } from "@/content/partner";
 
@@ -17,44 +19,41 @@ export const metadata: Metadata = {
   description: "Banners, landing pages, brand assets and campaign guidance for Pipze affiliates and IBs.",
 };
 
-const assetIcons: Record<(typeof marketingAssets)[number]["key"], ReactNode> = {
-  banners: (
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 15 5-4 4 3 3-2 6 4" />
-      <circle cx="15.5" cy="9" r="1.5" />
-    </>
-  ),
-  landing: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M3 8h18M7 12h6M7 15.5h10" />
-    </>
-  ),
-  brand: (
-    <>
-      <path d="m12 3 2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3Z" />
-    </>
-  ),
-};
+// Matches funnelSupport order: content, social, paid ads, promo materials.
+const funnelIcons: IconName[] = ["document", "users", "signals", "megaphone"];
 
+/** Hero aside: a banner mock-up and landing-page frame over the three kit items. */
 function MarketingKitCard() {
   return (
-    <div className="rounded-[28px] border border-line bg-white p-7 shadow-xl shadow-black/20">
-      <p className="text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">Partner marketing kit</p>
-      <ul className="mt-5 space-y-3">
+    <ScenePanel id="marketing-kit" decorative={false}>
+      <div aria-hidden className="relative h-40">
+        <div className="absolute inset-y-0 right-0 w-3/5 rotate-3 rounded-[1.25rem] bg-white p-3 shadow-[0_24px_40px_-20px_rgb(20_6_40/0.8)]">
+          <div className="flex gap-1">
+            <span className="size-1.5 rounded-full bg-brand-950/20" />
+            <span className="size-1.5 rounded-full bg-brand-950/20" />
+            <span className="size-1.5 rounded-full bg-brand-950/20" />
+          </div>
+          <span className="mt-3 block h-14 rounded-lg bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)]" />
+          <span className="mt-2 block h-2 w-3/4 rounded-full bg-brand-950/10" />
+          <span className="mt-1.5 block h-2 w-1/2 rounded-full bg-brand-950/10" />
+          <span className="mt-2 block h-4 w-14 rounded-full bg-gold-400" />
+        </div>
+        <div className="absolute top-4 left-0 flex w-1/2 -rotate-6 flex-col justify-between overflow-hidden rounded-[1.25rem] bg-gold-400 p-4 text-brand-950 shadow-[0_24px_40px_-16px_rgb(201_143_0/0.7)]">
+          <PipzeMark className="size-8" />
+          <span className="mt-6 block h-2.5 w-4/5 rounded-full bg-brand-950/80" />
+          <span className="mt-1.5 block h-2 w-1/2 rounded-full bg-brand-950/30" />
+        </div>
+      </div>
+      <p className="mt-6 text-xs font-bold tracking-[0.16em] text-gold-400 uppercase">Partner marketing kit</p>
+      <ul className="mt-4 space-y-2.5">
         {marketingAssets.map((asset) => (
-          <li key={asset.key} className="flex items-center gap-4 rounded-2xl bg-surface-muted p-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
-              <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-5">
-                {assetIcons[asset.key]}
-              </svg>
-            </span>
-            <span className="text-sm font-semibold text-ink">{asset.title}</span>
+          <li key={asset.key} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] p-3 ring-1 ring-white/10">
+            <IconTile name={asset.key} size="sm" tone="dark" />
+            <span className="text-sm font-semibold text-white">{asset.title}</span>
           </li>
         ))}
       </ul>
-    </div>
+    </ScenePanel>
   );
 }
 
@@ -97,18 +96,17 @@ export default function MarketingSupportPage() {
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {marketingAssets.map((asset, i) => (
-              <Reveal key={asset.key} delay={i * 90} className="group flex flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-brand-700/30">
-                <span className="grid size-14 place-items-center rounded-2xl bg-brand-700/10 text-brand-700 transition group-hover:bg-gold-300">
-                  <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-7">
-                    {assetIcons[asset.key]}
-                  </svg>
-                </span>
+              <Reveal key={asset.key} delay={i * 90} className={`group relative isolate flex flex-col overflow-hidden p-7 ${lightCard}`}>
+                <Line name={asset.key} strokeWidth={1.6} className="pointer-events-none absolute -top-3 -right-3 -z-10 size-32 text-brand-500/[0.08] transition duration-500 group-hover:-rotate-6 group-hover:text-brand-500/[0.14]" />
+                <IconTile name={asset.key} />
                 <h3 className="mt-6 font-display text-2xl font-bold text-ink">{asset.title}</h3>
                 <p className="mt-2 text-sm text-muted">{asset.intro}</p>
                 <ul className="mt-5 space-y-2.5">
                   {asset.points.map((point) => (
                     <li key={point} className="flex gap-3 text-sm leading-relaxed text-ink">
-                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-gold-400" />
+                      <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-400 text-brand-950">
+                        <Line name="check" strokeWidth={3} className="size-3" />
+                      </span>
                       {point}
                     </li>
                   ))}
@@ -133,8 +131,18 @@ export default function MarketingSupportPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {funnelSupport.map((item, i) => (
-              <Reveal key={item.title} delay={i * 70} className={`rounded-[24px] border border-line p-6 ${i === 0 ? "bg-brand-700 text-white sm:col-span-2 lg:col-span-1" : "bg-white"}`}>
-                <h3 className={`font-display text-lg font-bold ${i === 0 ? "text-white" : "text-ink"}`}>{item.title}</h3>
+              <Reveal
+                key={item.title}
+                delay={i * 70}
+                className={`group relative isolate overflow-hidden p-6 ${
+                  i === 0
+                    ? "rounded-[1.75rem] bg-[linear-gradient(135deg,#6e33b0_0%,#4a1d80_50%,#2a0f50_100%)] text-white transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1"
+                    : lightCard
+                }`}
+              >
+                {i === 0 && <Ribbons id="funnel-content" tone="dark" className="inset-0 h-full w-full" />}
+                <IconTile name={funnelIcons[i]} tone={i === 0 ? "dark" : "light"} />
+                <h3 className={`mt-6 font-display text-lg font-bold ${i === 0 ? "text-white" : "text-ink"}`}>{item.title}</h3>
                 {item.text && <p className="mt-2 text-sm leading-relaxed text-white/80">{item.text}</p>}
               </Reveal>
             ))}
@@ -154,10 +162,14 @@ export default function MarketingSupportPage() {
           <ul className="mt-12 grid gap-4 md:grid-cols-3">
             {marketingInsights.map((insight, i) => (
               <li key={insight.title}>
-                <Reveal delay={i * 80} className="band-card flex h-full flex-col rounded-[24px] p-6">
-                  <time className="text-xs font-semibold tracking-wider text-accent uppercase">{insight.date}</time>
-                  <h3 className="mt-3 font-display text-lg leading-snug font-bold text-ink">{insight.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{insight.text}</p>
+                <Reveal delay={i * 80} className={`group flex h-full flex-col p-6 ${darkCard}`}>
+                  <Ribbons id={`insight-${i}`} tone="dark" className="inset-0 h-full w-full" />
+                  <div className="flex items-center justify-between gap-3">
+                    <span aria-hidden className={`size-10 text-sm ${goldBadge}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <time className="text-xs font-semibold tracking-wider text-gold-400 uppercase">{insight.date}</time>
+                  </div>
+                  <h3 className="mt-5 font-display text-lg leading-snug font-bold text-white">{insight.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{insight.text}</p>
                 </Reveal>
               </li>
             ))}

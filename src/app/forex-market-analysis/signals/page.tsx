@@ -9,6 +9,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { IconTile, SignalScene, lightCard, type IconName } from "@/components/academy/AcademyArt";
 import { links } from "@/content/site";
 import { marketAnalysisLive, marketTools, signalFaqs, tradeSignalIntro } from "@/content/market-analysis";
 
@@ -17,11 +18,11 @@ export const metadata: Metadata = {
   description: "Daily forex trading signals from Trading Central — entry and exit levels, stop-loss and market direction.",
 };
 
-const signalParts = [
-  { label: "Direction", value: "Buy / Sell bias" },
-  { label: "Entry & exit", value: "Suggested levels" },
-  { label: "Stop-loss", value: "Risk level per idea" },
-  { label: "Languages", value: "English · Hindi · Arabic" },
+const signalParts: { label: string; value: string; icon: IconName }[] = [
+  { label: "Direction", value: "Buy / Sell bias", icon: "swap" },
+  { label: "Entry & exit", value: "Suggested levels", icon: "target" },
+  { label: "Stop-loss", value: "Risk level per idea", icon: "shield" },
+  { label: "Languages", value: "English · Hindi · Arabic", icon: "globe" },
 ];
 
 const otherTools = marketTools.filter((tool) => tool.key !== "signals");
@@ -50,6 +51,7 @@ export default function TradingSignalsPage() {
               </ButtonLink>
             </>
           }
+          aside={<SignalScene />}
         />
 
         <Section tone="light">
@@ -67,8 +69,9 @@ export default function TradingSignalsPage() {
             <Reveal variant="right">
               <dl className="grid gap-3 sm:grid-cols-2">
                 {signalParts.map((part) => (
-                  <div key={part.label} className="rounded-[24px] border border-line bg-white p-6">
-                    <dt className="text-xs font-semibold tracking-wider text-brand-700 uppercase">{part.label}</dt>
+                  <div key={part.label} className={`group p-6 ${lightCard}`}>
+                    <IconTile name={part.icon} size="sm" />
+                    <dt className="mt-5 text-xs font-semibold tracking-wider text-brand-700 uppercase">{part.label}</dt>
                     <dd className="mt-2 font-display text-lg font-bold text-ink">{part.value}</dd>
                   </div>
                 ))}
@@ -112,8 +115,9 @@ export default function TradingSignalsPage() {
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {otherTools.map((tool, i) => (
-              <Reveal key={tool.key} delay={i * 80} className="group flex flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-brand-700/30">
-                <h3 className="font-display text-xl font-bold text-ink">{tool.title}</h3>
+              <Reveal key={tool.key} delay={i * 80} className={`group flex flex-col p-7 ${lightCard}`}>
+                <IconTile name={tool.key} />
+                <h3 className="mt-6 font-display text-xl font-bold text-ink">{tool.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{tool.text}</p>
                 <Link href={tool.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 transition group-hover:gap-2.5">
                   Learn more <span aria-hidden>→</span>

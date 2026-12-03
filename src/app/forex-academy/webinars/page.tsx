@@ -7,7 +7,8 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { AcademyIcon } from "@/components/academy/AcademyIcon";
+import { IconTile, Line, WebinarScene, darkCard, lightCard } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
 import { links } from "@/content/site";
 import { academyAreas } from "@/content/academy";
 
@@ -42,6 +43,7 @@ export default function WebinarsPage() {
               </ButtonLink>
             </>
           }
+          aside={<WebinarScene />}
         />
 
         <Section tone="light" id="upcoming" className="scroll-mt-20">
@@ -54,10 +56,9 @@ export default function WebinarsPage() {
               </>
             }
           />
-          <Reveal className="mt-10 flex flex-col items-center rounded-[28px] border border-dashed border-line bg-white px-6 py-14 text-center">
-            <span className="grid size-16 place-items-center rounded-2xl bg-brand-700/10 text-brand-700">
-              <AcademyIcon name="webinars" className="size-8" />
-            </span>
+          <Reveal className={`relative isolate mt-10 flex flex-col items-center overflow-hidden px-6 py-14 text-center ${lightCard}`}>
+            <Line name="calendar" strokeWidth={1.4} className="pointer-events-none absolute -top-6 -right-6 -z-10 size-44 text-brand-500/[0.07]" />
+            <IconTile name="webinars" />
             <h3 className="mt-6 font-display text-2xl font-bold text-ink">No webinars scheduled right now</h3>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
               New live sessions are announced here. Meanwhile, keep learning with our free courses, e-books and trading glossary.
@@ -80,12 +81,11 @@ export default function WebinarsPage() {
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {otherAreas.map((area, i) => (
-              <Reveal key={area.key} delay={i * 80} className="band-card group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1">
-                <span className="grid size-14 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
-                  <AcademyIcon name={area.key} className="size-7" />
-                </span>
-                <h3 className="mt-6 font-display text-xl font-bold text-ink">{area.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{area.text}</p>
+              <Reveal key={area.key} delay={i * 80} className={`group flex flex-col p-7 ${darkCard}`}>
+                <Ribbons id={`webinar-area-${area.key}`} tone="dark" className="inset-0 h-full w-full" />
+                <IconTile name={area.key} tone="dark" />
+                <h3 className="mt-6 font-display text-xl font-bold text-white">{area.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{area.text}</p>
                 <ButtonLink href={area.href} variant="outline" size="lg" className="mt-6 self-start">
                   Learn more
                 </ButtonLink>

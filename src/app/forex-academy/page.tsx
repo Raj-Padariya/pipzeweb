@@ -8,7 +8,8 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { AcademyIcon } from "@/components/academy/AcademyIcon";
+import { AcademyHubScene, IconTile, Line, darkCard, lightCard } from "@/components/academy/AcademyArt";
+import { Ribbons } from "@/components/home5/Platforms";
 import { links } from "@/content/site";
 import { academyAreas, academyArticles, academyLive, terms } from "@/content/academy";
 
@@ -43,6 +44,7 @@ export default function AcademyOverviewPage() {
               </ButtonLink>
             </>
           }
+          aside={<AcademyHubScene />}
         />
 
         <Section tone="light">
@@ -58,9 +60,12 @@ export default function AcademyOverviewPage() {
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {academyArticles.map((article, i) => (
               <li key={article.title}>
-                <Reveal delay={i * 70} className="group flex h-full flex-col rounded-[24px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand-700/30">
-                  <span className="text-xs font-semibold tracking-wider text-brand-700 uppercase">Guides</span>
-                  <h3 className="mt-3 font-display text-lg leading-snug font-bold text-ink">{article.title}</h3>
+                <Reveal delay={i * 70} className={`group flex h-full flex-col p-6 ${lightCard}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <IconTile name="ebooks" size="sm" />
+                    <span className="rounded-full bg-brand-700/10 px-3 py-1 text-xs font-bold tracking-[0.14em] text-brand-700 uppercase">Guides</span>
+                  </div>
+                  <h3 className="mt-5 font-display text-lg leading-snug font-bold text-ink">{article.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{article.excerpt}</p>
                   <a
                     href={academyLive.newsEvents}
@@ -88,13 +93,13 @@ export default function AcademyOverviewPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {academyAreas.map((area, i) => (
-              <Reveal key={area.key} delay={(i % 2) * 80} className="band-card group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1">
-                <span className="grid size-14 place-items-center rounded-2xl bg-white text-brand-700 transition group-hover:bg-gold-300">
-                  <AcademyIcon name={area.key} className="size-7" />
-                </span>
-                <h3 className="mt-6 font-display text-2xl font-bold text-ink">{area.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{area.text}</p>
-                <Link href={area.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition group-hover:gap-2.5">
+              <Reveal key={area.key} delay={(i % 2) * 80} className={`group flex flex-col p-7 ${darkCard}`}>
+                <Ribbons id={`academy-area-${area.key}`} tone="dark" className="inset-0 h-full w-full" />
+                <Line name={area.key} strokeWidth={1.6} className="pointer-events-none absolute -right-3 -bottom-3 -z-10 size-32 text-white/[0.06] transition duration-500 group-hover:-rotate-6 group-hover:text-gold-400/[0.12]" />
+                <IconTile name={area.key} tone="dark" />
+                <h3 className="mt-6 font-display text-2xl font-bold text-white">{area.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{area.text}</p>
+                <Link href={area.href} className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 transition group-hover:gap-2.5">
                   Learn more <span aria-hidden>→</span>
                 </Link>
               </Reveal>
@@ -121,8 +126,11 @@ export default function AcademyOverviewPage() {
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
               {termPreview.map((t, i) => (
-                <Reveal key={t.term} delay={i * 50} className="rounded-2xl border border-line bg-white p-5">
-                  <dt className="font-display text-base font-bold text-ink">{t.term}</dt>
+                <Reveal key={t.term} delay={i * 50} className={`p-5 ${lightCard}`}>
+                  <dt className="flex items-center gap-3 font-display text-base font-bold text-ink">
+                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-gold-400 text-sm text-brand-950">{t.term[0]}</span>
+                    {t.term}
+                  </dt>
                   <dd className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-muted">{t.definition}</dd>
                 </Reveal>
               ))}
