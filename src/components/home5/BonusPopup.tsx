@@ -50,7 +50,7 @@ export function BonusPopup() {
         {/* Art side */}
         <div className="relative order-1 aspect-[934/1164] max-h-[22rem] w-full md:order-2 md:aspect-auto md:max-h-none md:min-h-[32rem]">
           <Image
-            src="/images/home/bonus/christmas-bonus-trees.webp"
+            src="/images/home/bonus/christmas-bonus-popup.webp"
             alt="Christmas Bonus: 100% bonus on every deposit, up to $25,000 extra trading margin"
             fill
             sizes="(min-width: 768px) 420px, 100vw"
