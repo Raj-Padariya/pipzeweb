@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/inner/PageHero";
 import { AccountHeroPanel } from "@/components/inner/AccountHeroPanel";
+import { AdvantageArtPanel } from "@/components/inner/AccountArt";
 import { AccountSpreadsTabs } from "@/components/inner/AccountSpreadsTabs";
 import { Faq } from "@/components/inner/Faq";
 import { StartTrading } from "@/components/home/StartTrading";
@@ -33,8 +33,10 @@ function AdvantageRow({ page, index }: { page: AccountPage; index: number }) {
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
       <Reveal variant={imageFirst ? "right" : "left"} className={imageFirst ? "lg:order-2" : ""}>
-        <span className="font-display text-5xl font-bold text-gold-400">{String(index + 1).padStart(2, "0")}</span>
-        <h3 className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">{advantage.title}</h3>
+        <span className="grid size-12 place-items-center rounded-full bg-gold-400 font-display text-lg font-bold text-brand-950">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3 className="mt-5 font-display text-2xl font-bold text-ink sm:text-3xl">{advantage.title}</h3>
         <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
           {advantage.paragraphs.map((p) => (
             <p key={p}>{p}</p>
@@ -42,14 +44,7 @@ function AdvantageRow({ page, index }: { page: AccountPage; index: number }) {
         </div>
       </Reveal>
       <Reveal variant={imageFirst ? "left" : "right"} className="relative mx-auto w-full max-w-lg">
-        <div aria-hidden className="absolute inset-6 -z-10 rounded-[32px] bg-gradient-to-br from-brand-700/15 to-gold-400/25 blur-2xl" />
-        <Image
-          src={`/images/accounts/${page.slug}/${advantage.image.file}`}
-          alt={advantage.title}
-          width={advantage.image.width}
-          height={advantage.image.height}
-          className="h-auto w-full rounded-[28px]"
-        />
+        <AdvantageArtPanel page={page} index={index} />
       </Reveal>
     </div>
   );
@@ -85,12 +80,11 @@ export function AccountDetailView({ page }: { page: AccountPage }) {
               </>
             }
             aside={<AccountHeroPanel slug={page.slug} />}
-            banner={`/images/accounts/${page.slug}/banner.webp`}
           />
 
           <Section tone="light" className="pt-2!">
             <nav aria-label="Account types" className="-mx-4 overflow-x-auto px-4 pb-2">
-              <ul className="flex min-w-max gap-2 rounded-2xl border border-line bg-white p-1.5">
+              <ul className="flex min-w-max gap-2 rounded-full bg-white p-1.5 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] ring-1 ring-brand-300/40">
                 {accountTabs.map((tab) => {
                   const current = tab.slug === page.slug;
                   return (
@@ -98,8 +92,8 @@ export function AccountDetailView({ page }: { page: AccountPage }) {
                       <Link
                         href={tab.href}
                         aria-current={current ? "page" : undefined}
-                        className={`flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
-                          current ? "bg-brand-700 text-white" : "text-muted hover:bg-surface-muted hover:text-ink"
+                        className={`flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
+                          current ? "bg-brand-700 text-white shadow-[0_12px_24px_-12px_rgb(95_37_158/0.6)]" : "text-muted hover:bg-surface-muted hover:text-ink"
                         }`}
                       >
                         {tab.tab}
@@ -112,9 +106,17 @@ export function AccountDetailView({ page }: { page: AccountPage }) {
 
             <dl className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
               {page.stats.map((stat, i) => (
-                <Reveal key={stat.label} delay={i * 80} className="rounded-[24px] border border-line bg-surface-muted p-4 text-center sm:p-6">
-                  <dd className="font-display text-3xl font-bold text-brand-700 sm:text-5xl">{stat.value}</dd>
-                  <dt className="mt-1 text-xs text-muted capitalize sm:text-sm">{stat.label}</dt>
+                <Reveal
+                  key={stat.label}
+                  delay={i * 80}
+                  className={`rounded-[1.75rem] p-4 text-center transition duration-300 hover:-translate-y-1 sm:p-6 ${
+                    i === 0
+                      ? "bg-gold-400 text-brand-950"
+                      : "bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]"
+                  }`}
+                >
+                  <dd className={`font-display text-3xl font-bold sm:text-5xl ${i === 0 ? "text-brand-950" : "text-brand-700"}`}>{stat.value}</dd>
+                  <dt className={`mt-1 text-xs capitalize sm:text-sm ${i === 0 ? "text-brand-950/70" : "text-muted"}`}>{stat.label}</dt>
                 </Reveal>
               ))}
             </dl>
@@ -130,16 +132,21 @@ export function AccountDetailView({ page }: { page: AccountPage }) {
                   ))}
                 </Reveal>
               </div>
-              <Reveal variant="right" className="h-fit rounded-[24px] border border-line bg-white p-6 lg:sticky lg:top-28">
+              <Reveal
+                variant="right"
+                className="h-fit rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)] lg:sticky lg:top-28"
+              >
                 <p className="text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase">On this page</p>
                 <ol className="mt-4 space-y-1">
                   {sections.map((s, i) => (
                     <li key={s.id}>
                       <a
                         href={`#${s.id}`}
-                        className="flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm text-ink transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-700"
+                        className="flex min-h-10 items-center gap-3 rounded-full px-3 text-sm text-ink transition hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-700"
                       >
-                        <span className="font-mono text-xs text-gold-500">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold-400 text-[10px] font-bold text-brand-950">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
                         {s.label}
                       </a>
                     </li>

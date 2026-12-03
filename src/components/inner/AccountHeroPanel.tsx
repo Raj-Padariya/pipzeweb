@@ -17,7 +17,7 @@ const costModels = {
 
 const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 
-const shell = "relative rounded-[28px] border border-white bg-white/90 p-6 shadow-[0_32px_64px_-32px_rgb(95_37_158/0.45)] backdrop-blur sm:p-8";
+const shell = "relative rounded-[1.75rem] bg-white p-6 ring-1 ring-brand-300/40 shadow-[0_32px_64px_-32px_rgb(61_23_102/0.55)] sm:p-8";
 const eyebrow = "text-[11px] font-bold tracking-[0.16em] text-brand-700 uppercase";
 const slider = "mt-3 w-full accent-brand-700";
 
@@ -155,7 +155,7 @@ function DemoPanel() {
               role="radio"
               aria-checked={selected}
               onClick={() => setBalance(amount)}
-              className={`min-h-10 rounded-xl border px-2 py-2 font-mono text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
+              className={`min-h-10 rounded-full border px-2 py-2 font-mono text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
                 selected ? "border-brand-700 bg-brand-700 text-gold-400" : "border-line bg-white text-ink hover:border-brand-500/40"
               }`}
             >

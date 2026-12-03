@@ -13,41 +13,41 @@ export const accountTiers = [
 ] as const;
 
 export const accountFeatures = [
-  { title: "Minimum Trading Size", text: "Start trading from just 0.01 lot per trade.", image: "pipze-icon" },
+  { title: "Minimum Trading Size", text: "Start trading from just 0.01 lot per trade.", glyph: "scale" },
   {
     title: "Variety of Currencies Available",
     text: "Conveniently fund your trading account with a range of base currencies including USD, EUR, and more.",
-    image: "variety-of-currencies-available",
+    glyph: "coins",
   },
   {
     title: "1,000+ Tradable Instruments",
     text: "Access over 1,000+ CFD assets including forex, stocks, indices, commodities, and more.",
-    image: "tradeble-instruments",
+    glyph: "layers",
   },
-  { title: "Low Spreads & Commissions", text: "Trade all the products at minimal cost with tight spreads starting from 0.0.", image: "low-spreads-commissions" },
-  { title: "Transparency", text: "Stay in control with transparent pricing and commissions on all trading accounts.", image: "transperncy" },
-  { title: "Leverage", text: "Open larger trading positions using leverage for more flexible trading opportunities.", image: "leverage" },
+  { title: "Low Spreads & Commissions", text: "Trade all the products at minimal cost with tight spreads starting from 0.0.", glyph: "percent" },
+  { title: "Transparency", text: "Stay in control with transparent pricing and commissions on all trading accounts.", glyph: "document" },
+  { title: "Leverage", text: "Open larger trading positions using leverage for more flexible trading opportunities.", glyph: "rocket" },
   {
     title: "Desktop & Mobile Platforms",
     text: "Respond instantly to market news and trade anywhere, anytime using our diverse platforms (MT5).",
-    image: "desktop-mobile-platforms",
+    glyph: "laptop",
   },
   {
     title: "Expert Advisors (EA)",
     text: "Effortlessly integrate your expert advisors with our MT5 platforms for automated trading.",
-    image: "expert-advisors-ea-",
+    glyph: "refresh",
   },
   {
     title: "Low Latency Trading",
     text: "Optimise your trading performance and reduce slippage with Pipze's cutting-edge technology.",
-    image: "low-latency-trading",
+    glyph: "bolt",
   },
   {
     title: "24/7 Customer Support",
     text: "Our dedicated customer support team is available 24/7 to provide assistance for all your account queries.",
-    image: "24-7-customer-support",
+    glyph: "headset",
   },
-];
+] as const;
 
 export const comparisonIntro =
   "Move forward confidently and trade like a pro. Pipze brings you a modern trading platform that simplifies forex trading with powerful features, swift execution and excellent customer support. Get started in less than 5 minutes!";

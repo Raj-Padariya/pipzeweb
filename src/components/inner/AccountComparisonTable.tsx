@@ -10,7 +10,7 @@ type AccountComparisonTableProps = {
 
 export function AccountComparisonTable({ accounts, recommended, rows }: AccountComparisonTableProps) {
   return (
-    <Reveal className="mt-12 overflow-x-auto rounded-[28px] border border-line bg-white shadow-sm">
+    <Reveal className="mt-12 overflow-x-auto rounded-[2rem] bg-white ring-1 ring-brand-300/40 shadow-[0_18px_40px_-28px_rgb(61_23_102/0.35)]">
       <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
         <caption className="sr-only">Trading Account Comparison</caption>
         <thead>
@@ -21,11 +21,11 @@ export function AccountComparisonTable({ accounts, recommended, rows }: AccountC
             {accounts.map((name) => {
               const isRecommended = name === recommended;
               return (
-                <th key={name} scope="col" className={`p-5 align-bottom ${isRecommended ? "bg-brand-700/[0.06]" : ""}`}>
+                <th key={name} scope="col" className={`p-5 align-bottom ${isRecommended ? "bg-brand-700 text-white" : ""}`}>
                   {isRecommended && (
                     <span className="mb-2 inline-block rounded-full bg-gold-400 px-2.5 py-0.5 text-[11px] font-bold text-brand-950">Recommended</span>
                   )}
-                  <span className="block font-display text-lg font-bold text-ink">{name}</span>
+                  <span className={`block font-display text-lg font-bold ${isRecommended ? "text-white" : "text-ink"}`}>{name}</span>
                 </th>
               );
             })}
@@ -33,7 +33,7 @@ export function AccountComparisonTable({ accounts, recommended, rows }: AccountC
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-t border-line">
+            <tr key={row.label} className="border-t border-line transition-colors hover:bg-surface-muted/60">
               <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-3.5 font-medium text-ink">
                 {row.label}
               </th>
